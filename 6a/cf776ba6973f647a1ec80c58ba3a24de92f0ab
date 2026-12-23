@@ -1,0 +1,44 @@
+scripts/verify-site.py
+  h_6d5d227c7546e9 1-139
+src/app/globals.css
+  h_6d5d227c7546e9 34-57
+src/app/layout.tsx
+  h_6d5d227c7546e9 5-9,12-24,32-40,43-51
+src/app/page.tsx
+  h_6d5d227c7546e9 1-8,11-49
+src/components/hero/DeliveryBus.tsx
+  h_6d5d227c7546e9 1-357
+src/components/hero/NodeInspector.tsx
+  h_6d5d227c7546e9 1-55
+src/components/hero/pipelines.ts
+  h_6d5d227c7546e9 162
+src/components/home/DeliveryProof.tsx
+  h_6d5d227c7546e9 1-38
+src/components/home/FlagshipGallery.tsx
+  h_6d5d227c7546e9 1-230
+src/components/home/PhoneMockup.tsx
+  h_6d5d227c7546e9 1-28
+src/components/home/SecondaryPractices.tsx
+  h_6d5d227c7546e9 1-21
+src/components/home/ServiceScenarios.tsx
+  h_6d5d227c7546e9 1-32
+src/components/layout/ContactSection.tsx
+  h_6d5d227c7546e9 1-131
+src/components/layout/SiteFooter.tsx
+  h_6d5d227c7546e9 1-21
+src/components/layout/SiteHeader.tsx
+  h_6d5d227c7546e9 1-106
+src/components/ui/Icons.tsx
+  h_6d5d227c7546e9 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6acf776ba6973f647a1ec80c58ba3a24de92f0ab",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
