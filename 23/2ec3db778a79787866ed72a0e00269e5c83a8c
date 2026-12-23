@@ -1,0 +1,42 @@
+.gitignore
+  h_6d5d227c7546e9 1-7
+README.md
+  h_6d5d227c7546e9 1-11
+eslint.config.mjs
+  h_6d5d227c7546e9 1-11
+next-env.d.ts
+  h_6d5d227c7546e9 1-7
+next.config.ts
+  h_6d5d227c7546e9 1-9
+package.json
+  h_6d5d227c7546e9 1-33
+pnpm-lock.yaml
+  h_6d5d227c7546e9 1-4657
+postcss.config.mjs
+  h_6d5d227c7546e9 1-7
+src/app/globals.css
+  h_6d5d227c7546e9 1-43
+src/app/layout.tsx
+  h_6d5d227c7546e9 1-21
+src/app/page.tsx
+  h_6d5d227c7546e9 1-7
+src/app/projects/[slug]/page.tsx
+  h_6d5d227c7546e9 1-19
+tests/sanity.test.ts
+  h_6d5d227c7546e9 1-7
+tsconfig.json
+  h_6d5d227c7546e9 1-41
+vitest.config.mts
+  h_6d5d227c7546e9 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "232ec3db778a79787866ed72a0e00269e5c83a8c",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
