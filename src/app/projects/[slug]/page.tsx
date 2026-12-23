@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { getCaseStudy } from "@/content/projects";
 import { CaseLayout } from "@/components/case-study/CaseLayout";
+import { getSiteUrl } from "@/lib/base-path";
 
 export const dynamicParams = false;
 
@@ -20,14 +21,15 @@ export async function generateMetadata({
   if (!meta) {
     return { title: "未找到项目" };
   }
+  const siteUrl = getSiteUrl();
   return {
     title: meta.name,
     description: meta.summary,
-    alternates: { canonical: `/projects/${slug}/` },
+    alternates: { canonical: `${siteUrl}/projects/${slug}/` },
     openGraph: {
       title: meta.name,
       description: meta.summary,
-      images: [{ url: `/og/${slug}.png`, width: 1200, height: 630, alt: meta.name }],
+      images: [{ url: `${siteUrl}/og/${slug}.png`, width: 1200, height: 630, alt: meta.name }],
     },
   };
 }

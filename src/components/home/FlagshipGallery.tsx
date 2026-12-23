@@ -1,5 +1,6 @@
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
 import { PhoneMockup } from "./PhoneMockup";
 
 function BrowserFrame({ src, alt, label }: { src: string; alt: string; label: string; sizes?: string }) {
@@ -13,7 +14,7 @@ function BrowserFrame({ src, alt, label }: { src: string; alt: string; label: st
         </div>
         <span className="truncate">{label}</span>
       </div>
-      <img src={src} alt={alt} width={1600} height={1000} loading="lazy" decoding="async" className="h-auto w-full" />
+      <img src={withBasePath(src)} alt={alt} width={1600} height={1000} loading="lazy" decoding="async" className="h-auto w-full" />
     </div>
   );
 }
@@ -67,7 +68,7 @@ export function FlagshipGallery() {
           </ul>
           <div className="mt-6"><TechChips items={mall.tags} /></div>
           <div className="mt-8">
-            <a href={mall.href} className="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+            <a href={withBasePath(mall.href)} className="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
               查看商城完整案例
             </a>
           </div>
@@ -102,7 +103,7 @@ export function FlagshipGallery() {
             <div className="border-b border-line bg-[#F8FAF9] px-4 py-2.5 text-xs text-muted">
               配套微信小程序 · 教务工作台 / 课表 / 学员档案（演示界面）
             </div>
-            <img src="/projects/mingrui-edu/images/miniprogram-board.webp"
+            <img src={withBasePath("/projects/mingrui-edu/images/miniprogram-board.webp")}
               alt="明睿教育微信小程序蓝色海盐四联屏"
               width={1680}
               height={1140} className="h-auto w-full" />
@@ -121,10 +122,10 @@ export function FlagshipGallery() {
           </ul>
           <div className="mt-6"><TechChips items={edu.tags} /></div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a href={edu.href} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+            <a href={withBasePath(edu.href)} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
               查看明睿重构案例
             </a>
-            <a href="/projects/mr-harness/" className="text-sm font-medium text-accent underline-offset-4 hover:underline">
+            <a href={withBasePath("/projects/mr-harness/")} className="text-sm font-medium text-accent underline-offset-4 hover:underline">
               配套 AI 案例：小睿助手
             </a>
           </div>
@@ -148,7 +149,7 @@ export function FlagshipGallery() {
         <div className="grid gap-8 px-6 pb-8 sm:px-10 sm:pb-10 lg:grid-cols-12 lg:px-12 lg:pb-12">
           <div className="lg:col-span-8">
             <div className="overflow-hidden rounded-xl border border-white/12 bg-white shadow-2xl">
-              <img src={harness.heroImage}
+              <img src={withBasePath(harness.heroImage)}
                 alt={harness.heroImageAlt}
                 width={1600}
                 height={910} className="h-auto w-full" />
@@ -171,7 +172,7 @@ export function FlagshipGallery() {
                 <div className="mt-1 text-xs leading-relaxed text-[#A8BCB7]">profile / preset / skill / tool / session / guard 轻量运行时</div>
               </div>
             </div>
-            <a href={harness.href} className="mt-2 inline-flex justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
+            <a href={withBasePath(harness.href)} className="mt-2 inline-flex justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
               深入拆解小睿 Agent 架构
             </a>
           </div>
@@ -207,7 +208,7 @@ export function FlagshipGallery() {
           <p className="max-w-[44em] text-xs leading-relaxed text-muted">
             首页展示的是按平台布局重绘的界面骨架与虚构数据；完整案例内含脱敏后的真实后台 Posts 页截图，以及可上手筛选、自定义列的交互式多维报表组件。
           </p>
-          <a href={ads.href} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+          <a href={withBasePath(ads.href)} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
             进入交互报表与案例详情
           </a>
         </div>

@@ -1,4 +1,6 @@
 
+import { withBasePath } from "@/lib/base-path";
+
 interface PhoneMockupProps {
   src: string;
   alt: string;
@@ -13,7 +15,7 @@ export function PhoneMockup({ src, alt, className = "", priority = false }: Phon
     >
       <div className="overflow-hidden rounded-[24px] bg-white">
         <img
-          src={src}
+          src={withBasePath(src)}
           alt={alt}
           width={780}
           height={1688}

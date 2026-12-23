@@ -1,4 +1,5 @@
 import { serviceScenarios } from "@/data/projects";
+import { withBasePath } from "@/lib/base-path";
 
 export function ServiceScenarios() {
   return (
@@ -19,7 +20,7 @@ export function ServiceScenarios() {
               <p className="mt-4 text-[15px] leading-relaxed text-ink">{s.approach}</p>
             </div>
             <div className="mt-6 pt-2">
-              <a href={`/projects/${s.projectSlug}/`} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
+              <a href={withBasePath(`/projects/${s.projectSlug}/`)} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
                 {s.linkLabel}
               </a>
             </div>

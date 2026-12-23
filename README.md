@@ -21,28 +21,37 @@ node scripts/audit-content.mjs   # 敏感信息、图片体积与首屏 JS gzip 
 python3 scripts/verify-site.py   # 对 out/ 跑完整 Playwright 端到端交互与响应式检查（需先 build）
 ```
 
-`out/` 目录可以直接用 `python3 -m http.server 8080 --directory out` 或任意静态服务器/Nginx 预览。
+`pnpm dev` 仍挂在站点根路径 `http://localhost:3000`。生产构建 `pnpm build` 会把静态资源与路由前缀设为 `/opc-my-projects/`，用于 GitHub Pages 项目站。预览 `out/` 时需要把该目录挂到对应子路径，例如：
 
-## 上线前必改的三处配置
+```bash
+mkdir -p /tmp/pages-preview
+ln -sfn "$PWD/out" /tmp/pages-preview/opc-my-projects
+python3 -m http.server 8080 --directory /tmp/pages-preview
+# 打开 http://localhost:8080/opc-my-projects/
+```
 
-目前按需求**未配置联系方式、未绑定域名、未做远程发布**。正式上线前：
+也可以用任意静态服务器/Nginx，按 `/opc-my-projects/` 提供 `out/`。
+
+## 上线前配置
+
+目前**未配置联系方式**。GitHub Pages 发布地址为 `https://aaronleb.github.io/opc-my-projects/`。正式上线前：
 
 1. **联系方式（不放任何假值）**：编辑 `src/data/site.ts` 顶部的 `contactConfig`：
    - `wechat`：真实微信号字符串。填好后页面会自动渲染「复制微信号」按钮（`src/components/layout/WechatCopyButton.tsx`）。
    - `email`：对外个人邮箱。填好后自动渲染 `mailto:` 直达链接。
    - `qrImage`：微信二维码图片路径（把图片放到 `public/contact/qr.webp` 后填 `"/contact/qr.webp"`）。
    - 三个字段保持默认空字符串时，页面只显示「联系方式配置位」说明和真实的 GitHub 主页链接，不放假号码、假邮箱或假二维码。
-2. **站点域名（影响 OG 分享图、canonical、sitemap.xml）**：构建时传入环境变量 `SITE_URL`：
+2. **站点域名（影响 OG 分享图、canonical、sitemap.xml）**：生产默认使用 GitHub Pages 地址 `https://aaronleb.github.io/opc-my-projects`。若以后换正式域名，构建时传入环境变量 `SITE_URL`：
    ```bash
    SITE_URL=https://你的正式域名 pnpm build
    ```
-   未传时默认使用 `http://localhost:3000`（仅用于本地构建验证）。
-3. **推送公开 GitHub 前的 git 作者**：本机当前 git `user.email` 是公司邮箱。如需推送到公开个人仓库（GitHub `Aaronleb`），建议先执行：
+   本地 `pnpm dev` 未设置 `SITE_URL` 时仍使用 `http://localhost:3000`。
+3. **GitHub Pages**：合并到 `main` 后，`.github/workflows/deploy-pages.yml` 会构建静态导出并发布到 `https://aaronleb.github.io/opc-my-projects/`。仓库需在 Settings → Pages 把 Source 设为 **GitHub Actions**，并允许 workflow 使用 `pages: write` 与 `id-token: write`。
+4. **推送公开 GitHub 前的 git 作者**：本机当前 git `user.email` 是公司邮箱。如需推送到公开个人仓库（GitHub `Aaronleb`），建议先执行：
    ```bash
    git config user.name "你的个人署名"
    git config user.email "你的个人邮箱"
    ```
-   （本次开发所有提交仅保留在本地，未执行任何 `git push`。）
 
 ## 四个旗舰案例详情页
 
