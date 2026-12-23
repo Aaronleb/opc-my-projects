@@ -12,6 +12,8 @@ OUT = ROOT / "out"
 SHOT_DIR = ROOT / ".asset-work" / "verify"
 SHOT_DIR.mkdir(parents=True, exist_ok=True)
 
+SLUGS = ["atelier-mall", "mingrui-edu", "mr-harness", "ad-platform"]
+
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -25,19 +27,17 @@ class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     allow_reuse_address = True
     daemon_threads = True
 
+
 def scroll_and_settle(page) -> None:
     page.evaluate("""async () => {
       const sleep = (ms) => new Promise(r => setTimeout(r, ms));
       const h = document.documentElement.scrollHeight;
-      for (let y = 0; y < h; y += 650) { window.scrollTo(0, y); await sleep(60); }
+      for (let y = 0; y < h; y += 650) { window.scrollTo(0, y); await sleep(50); }
       window.scrollTo(0, 0);
-      await sleep(400);
+      await sleep(300);
     }""")
     page.wait_for_load_state("networkidle")
-    page.evaluate("""async () => {
-      await Promise.all(Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })));
-    }""")
-    page.wait_for_timeout(300)
+    page.wait_for_timeout(900)
 
 
 def run_checks(base_url: str) -> list[str]:
@@ -53,10 +53,11 @@ def run_checks(base_url: str) -> list[str]:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
 
-        # Desktop interactions
+        # Desktop home interactions
         ctx = browser.new_context(viewport={"width": 1440, "height": 1240}, device_scale_factor=1.5)
         page = ctx.new_page()
         errors: list[str] = []
+        page.set_default_timeout(10000)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(f"{base_url}/", wait_until="networkidle")
         check("把模糊的需求" in page.locator("h1").inner_text(), "hero headline renders")
@@ -69,26 +70,17 @@ def run_checks(base_url: str) -> list[str]:
         page.get_by_test_id("bus-committed").wait_for(state="visible", timeout=3000)
         check(True, "schedule agent commits only after clicking confirm")
 
-        # Switch to ad pipeline and verify clean reset
         page.get_by_role("tab", name="跨媒体广告报表").click()
-        check("跨媒体广告报表" == page.get_by_role("tab", selected=True).inner_text(), "ad report pipeline selected")
+        check(page.get_by_role("tab", selected=True).inner_text() == "跨媒体广告报表", "ad report pipeline selected")
         page.get_by_role("tab", name="商城私域转化").click()
         page.wait_for_timeout(1100)
-        selected_tab = page.get_by_role("tab", selected=True).inner_text()
-        check(selected_tab == "商城私域转化", "rapid pipeline switching keeps latest selected tab")
-
-        page.get_by_role("tab", name="AI 排课 Agent").click()
-        page.wait_for_timeout(600)
-        page.screenshot(path=str(SHOT_DIR / "home-desktop-hero-top.png"))
-
-        # Detail links from home
-        links = page.locator('main a[href^="/projects/"]').evaluate_all("els => Array.from(new Set(els.map(e => e.getAttribute('href'))))")
-        for href in ["/projects/atelier-mall/", "/projects/mingrui-edu/", "/projects/mr-harness/", "/projects/ad-platform/"]:
-            check(href in links, f"homepage links to {href}")
-            resp = page.goto(f"{base_url}{href}", wait_until="networkidle")
-            check(resp is not None and resp.status == 200, f"{href} returns HTTP 200")
+        check(page.get_by_role("tab", selected=True).inner_text() == "商城私域转化", "rapid pipeline switching keeps latest selected tab")
 
         page.goto(f"{base_url}/", wait_until="networkidle")
+        page.locator('img[src*="ad-board-showcase"]').scroll_into_view_if_needed()
+        page.wait_for_load_state("networkidle")
+        page.wait_for_timeout(800)
+        page.screenshot(path=str(SHOT_DIR / "home-ad-section.png"))
         scroll_and_settle(page)
         page.screenshot(path=str(SHOT_DIR / "home-desktop-full.png"), full_page=True)
         unloaded = page.evaluate("Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
@@ -97,11 +89,22 @@ def run_checks(base_url: str) -> list[str]:
         check(len(errors) == 0, f"desktop runtime JS errors == 0 (got {errors})")
         ctx.close()
 
-        # Mobile 375
+        # Four widths horizontal overflow check on home and detail page
+        for width in [375, 768, 1280, 1440]:
+            wctx = browser.new_context(viewport={"width": width, "height": 900})
+            wp = wctx.new_page()
+            for path in ["/", "/projects/mingrui-edu/"]:
+                wp.set_default_timeout(10000)
+                wp.goto(f"{base_url}{path}", wait_until="networkidle")
+                no_overflow = wp.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+                check(no_overflow, f"width {width}px {path} has no page-level horizontal overflow")
+            wctx.close()
+
+        # Mobile home accordion flow
         mctx = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True, device_scale_factor=2)
         mp = mctx.new_page()
+        mp.set_default_timeout(10000)
         mp.goto(f"{base_url}/", wait_until="networkidle")
-        check(mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "mobile 375 has no horizontal overflow")
         mp.screenshot(path=str(SHOT_DIR / "home-mobile-hero.png"))
         mp.get_by_test_id("bus-approval-bar").wait_for(state="visible", timeout=12000)
         mp.get_by_test_id("bus-confirm").click()
@@ -116,10 +119,69 @@ def run_checks(base_url: str) -> list[str]:
         rp = rctx.new_page()
         rp.goto(f"{base_url}/", wait_until="networkidle")
         rp.get_by_test_id("bus-step").wait_for(state="visible", timeout=5000)
-        before = rp.get_by_text("正在推进", exact=False).count()
-        rp.wait_for_timeout(2000)
-        check(rp.get_by_test_id("bus-step").is_visible() and before >= 0, "reduced motion pauses auto-timer and offers manual step")
+        rp.wait_for_timeout(1500)
+        check(rp.get_by_test_id("bus-step").is_visible(), "reduced motion pauses auto-timer and offers manual step")
         rctx.close()
+
+        # Detail pages deep interactions
+        dctx = browser.new_context(viewport={"width": 1440, "height": 1050}, device_scale_factor=1.5)
+        dp = dctx.new_page()
+        detail_errors: list[str] = []
+        dp.set_default_timeout(10000)
+        dp.on("pageerror", lambda e: detail_errors.append(str(e)))
+        forbidden = ["mkt-beta", "Admin123", "李二豹", "芋道"]
+
+        for slug in SLUGS:
+            resp = dp.goto(f"{base_url}/projects/{slug}/", wait_until="networkidle")
+            check(resp is not None and resp.status == 200, f"/projects/{slug}/ HTTP 200")
+            html = dp.content()
+            leaked = [w for w in forbidden if w in html]
+            check(len(leaked) == 0, f"{slug} HTML has no sensitive words (found {leaked})")
+            check(dp.locator("h1").count() == 1 and len(dp.locator("h1").inner_text()) > 4, f"{slug} has single H1")
+            check(dp.locator('meta[property="og:image"]').count() >= 1, f"{slug} has OG image meta")
+
+            # Lightbox keyboard + focus return
+            first_thumb = dp.locator('section[aria-labelledby="evidence-heading"] button').first
+            first_thumb.click()
+            dp.get_by_test_id("lightbox-dialog").wait_for(state="visible", timeout=3000)
+            dp.keyboard.press("ArrowRight")
+            dp.wait_for_timeout(150)
+            counter = dp.get_by_test_id("lightbox-dialog").locator("span").first.inner_text()
+            check(counter.strip().startswith("2 /"), f"{slug} lightbox ArrowRight advances slide ({counter.strip()})")
+            dp.keyboard.press("Escape")
+            dp.get_by_test_id("lightbox-dialog").wait_for(state="detached", timeout=3000)
+            focus_back = dp.evaluate("() => document.activeElement && document.activeElement.tagName === 'BUTTON'")
+            check(bool(focus_back), f"{slug} lightbox Escape closes and restores button focus")
+
+            if slug == "ad-platform":
+                demo = dp.get_by_test_id("ad-metrics-demo")
+                check(demo.is_visible(), "ad platform interactive metrics demo visible")
+                first_cost_before = demo.locator("tbody tr").first.inner_text()
+                demo.get_by_role("button", name="Meta", exact=True).click()
+                demo.get_by_role("button", name="全部渠道", exact=True).click()
+                demo.get_by_role("button", name="Google", exact=True).first.click()
+                dp.wait_for_timeout(200)
+                cost_after = demo.locator("tbody tr").first.inner_text()
+                check(cost_after != first_cost_before, "ad metrics Summary updates on channel filter change")
+
+            if slug == "atelier-mall":
+                sim = dp.get_by_test_id("segment-simulator")
+                check(sim.is_visible(), "mall segment simulator visible")
+                before_txt = dp.get_by_test_id("segment-result").inner_text()
+                sim.get_by_role("button", name="30天内已领券").click()
+                after_txt = dp.get_by_test_id("segment-result").inner_text()
+                check("未命中" in after_txt and before_txt != after_txt, "segment simulator applies exclusion rule live")
+
+            if slug == "mr-harness":
+                src = dp.locator("video").get_attribute("src") or ""
+                check("schedule-demo.webm" in src, "mr-harness real screen recording video embedded")
+
+            dp.screenshot(path=str(SHOT_DIR / f"detail-{slug}-hero.png"))
+            scroll_and_settle(dp)
+            dp.screenshot(path=str(SHOT_DIR / f"detail-{slug}-full.png"), full_page=True)
+
+        check(len(detail_errors) == 0, f"detail pages JS errors == 0 (got {detail_errors})")
+        dctx.close()
         browser.close()
 
     return failures

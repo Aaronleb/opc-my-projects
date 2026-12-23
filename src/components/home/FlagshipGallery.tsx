@@ -1,10 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { PhoneMockup } from "./PhoneMockup";
 
-function BrowserFrame({ src, alt, label, sizes }: { src: string; alt: string; label: string; sizes: string }) {
+function BrowserFrame({ src, alt, label }: { src: string; alt: string; label: string; sizes?: string }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-24px_rgba(21,35,33,0.25)]">
       <div className="flex items-center gap-3 border-b border-line bg-[#F8FAF9] px-4 py-2.5 text-xs text-muted">
@@ -15,7 +13,7 @@ function BrowserFrame({ src, alt, label, sizes }: { src: string; alt: string; la
         </div>
         <span className="truncate">{label}</span>
       </div>
-      <Image src={src} alt={alt} width={1600} height={1000} sizes={sizes} className="h-auto w-full" />
+      <img src={src} alt={alt} width={1600} height={1000} loading="lazy" decoding="async" className="h-auto w-full" />
     </div>
   );
 }
@@ -55,8 +53,8 @@ export function FlagshipGallery() {
       </div>
 
       {/* 1. 杯间酒里商城：三手机错落画廊 + 私域运营后台横图 */}
-      <article className="grid gap-12 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-        <div className="lg:col-span-5">
+      <article className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
+        <div className="min-w-0 lg:col-span-5">
           <p className="text-sm font-medium text-accent">{mall.categoryLabel}</p>
           <h3 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{mall.shortName}</h3>
           <p className="mt-5 text-lg font-medium leading-relaxed text-ink">{mall.headline}</p>
@@ -69,13 +67,13 @@ export function FlagshipGallery() {
           </ul>
           <div className="mt-6"><TechChips items={mall.tags} /></div>
           <div className="mt-8">
-            <Link href={mall.href} className="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+            <a href={mall.href} className="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
               查看商城完整案例
-            </Link>
+            </a>
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 pt-4 no-scrollbar sm:grid sm:grid-cols-3 sm:items-center sm:overflow-visible sm:px-2">
             <PhoneMockup src="/projects/atelier-mall/images/phone-detail.webp" alt="酒款风土详情页" className="w-[210px] shrink-0 snap-center sm:w-auto sm:translate-y-8" />
             <PhoneMockup src="/projects/atelier-mall/images/phone-home.webp" alt="杯间酒里小程序品牌首页" className="w-[210px] shrink-0 snap-center sm:w-auto" priority />
@@ -86,38 +84,32 @@ export function FlagshipGallery() {
               src="/projects/atelier-mall/images/admin-showcase.webp"
               alt="ATELIER 品牌私域运营后台演示"
               label="ATELIER 私域运营后台 · 演示数据"
-              sizes="(max-width: 1024px) 100vw, 680px"
-            />
+              />
           </div>
           <p className="mt-3 text-xs text-muted">手机界面取自项目实机验收截图，后台看板按真实功能模块重绘演示；商品与品牌图仅作功能演示用途。</p>
         </div>
       </article>
 
       {/* 2. 明睿教育：左双图视觉 + 右文案，附姊妹案例互链 */}
-      <article className="grid gap-12 border-t border-line py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-        <div className="order-2 lg:order-1 lg:col-span-7">
+      <article className="grid grid-cols-1 gap-12 border-t border-line py-16 lg:grid-cols-12 lg:items-center lg:py-24">
+        <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
           <BrowserFrame
             src={edu.heroImage}
             alt={edu.heroImageAlt}
             label="明睿教育管理系统 · 学员管理（重绘演示界面）"
-            sizes="(max-width: 1024px) 100vw, 680px"
-          />
+            />
           <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_14px_32px_-22px_rgba(21,35,33,0.25)]">
             <div className="border-b border-line bg-[#F8FAF9] px-4 py-2.5 text-xs text-muted">
               配套微信小程序 · 教务工作台 / 课表 / 学员档案（演示界面）
             </div>
-            <Image
-              src="/projects/mingrui-edu/images/miniprogram-board.webp"
+            <img src="/projects/mingrui-edu/images/miniprogram-board.webp"
               alt="明睿教育微信小程序蓝色海盐四联屏"
               width={1680}
-              height={1140}
-              sizes="(max-width: 1024px) 100vw, 680px"
-              className="h-auto w-full"
-            />
+              height={1140} className="h-auto w-full" />
           </div>
         </div>
 
-        <div className="order-1 lg:order-2 lg:col-span-5">
+        <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
           <p className="text-sm font-medium text-accent">{edu.categoryLabel}</p>
           <h3 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{edu.shortName}重构</h3>
           <p className="mt-5 text-lg font-medium leading-relaxed text-ink">老系统还在跑业务，新系统怎么安全地换上去？</p>
@@ -129,12 +121,12 @@ export function FlagshipGallery() {
           </ul>
           <div className="mt-6"><TechChips items={edu.tags} /></div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href={edu.href} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+            <a href={edu.href} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
               查看明睿重构案例
-            </Link>
-            <Link href="/projects/mr-harness/" className="text-sm font-medium text-accent underline-offset-4 hover:underline">
+            </a>
+            <a href="/projects/mr-harness/" className="text-sm font-medium text-accent underline-offset-4 hover:underline">
               配套 AI 案例：小睿助手
-            </Link>
+            </a>
           </div>
         </div>
       </article>
@@ -142,12 +134,12 @@ export function FlagshipGallery() {
       {/* 3. mr-harness：深岩青 AI 舞台，嵌真实工作台运行截图 */}
       <article className="my-16 overflow-hidden rounded-[28px] bg-ink text-white lg:my-24">
         <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-end lg:p-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-sm font-medium text-[#8DA6FF]">{harness.categoryLabel}</p>
             <h3 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{harness.shortName}</h3>
             <p className="mt-4 max-w-[30em] text-lg font-medium leading-relaxed text-[#E6EFEA]">{harness.headline}</p>
           </div>
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="text-[15px] leading-[1.8] text-[#BCCBC7]">{harness.summary}</p>
             <div className="mt-5"><TechChips items={harness.tags} dark /></div>
           </div>
@@ -156,14 +148,10 @@ export function FlagshipGallery() {
         <div className="grid gap-8 px-6 pb-8 sm:px-10 sm:pb-10 lg:grid-cols-12 lg:px-12 lg:pb-12">
           <div className="lg:col-span-8">
             <div className="overflow-hidden rounded-xl border border-white/12 bg-white shadow-2xl">
-              <Image
-                src={harness.heroImage}
+              <img src={harness.heroImage}
                 alt={harness.heroImageAlt}
                 width={1600}
-                height={910}
-                sizes="(max-width: 1024px) 100vw, 780px"
-                className="h-auto w-full"
-              />
+                height={910} className="h-auto w-full" />
             </div>
             <p className="mt-3 text-xs text-[#8FA6A0]">截图来自本地启动的 mr-harness mock 工作台：自然语言触发排课 → 冲突检测通过 → 生成待确认卡片。</p>
           </div>
@@ -183,9 +171,9 @@ export function FlagshipGallery() {
                 <div className="mt-1 text-xs leading-relaxed text-[#A8BCB7]">profile / preset / skill / tool / session / guard 轻量运行时</div>
               </div>
             </div>
-            <Link href={harness.href} className="mt-2 inline-flex justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
+            <a href={harness.href} className="mt-2 inline-flex justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
               深入拆解小睿 Agent 架构
-            </Link>
+            </a>
           </div>
         </div>
       </article>
@@ -213,16 +201,15 @@ export function FlagshipGallery() {
             src={ads.heroImage}
             alt={ads.heroImageAlt}
             label="跨媒体广告投放平台 · 多维报表骨架演示（虚构数据）"
-            sizes="(max-width: 1024px) 100vw, 1150px"
-          />
+            />
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-[44em] text-xs leading-relaxed text-muted">
             首页展示的是按平台布局重绘的界面骨架与虚构数据；完整案例内含脱敏后的真实后台 Posts 页截图，以及可上手筛选、自定义列的交互式多维报表组件。
           </p>
-          <Link href={ads.href} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+          <a href={ads.href} className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
             进入交互报表与案例详情
-          </Link>
+          </a>
         </div>
       </article>
     </section>

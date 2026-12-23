@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { CloseIcon } from "@/components/ui/Icons";
@@ -38,27 +37,27 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-7 lg:px-12">
-        <Link href="/" className="flex items-baseline gap-3 rounded-md">
+        <a href="/" className="flex items-baseline gap-3 rounded-md">
           <span className="text-xl font-bold tracking-tight text-ink">{siteConfig.name}</span>
           <span className="hidden text-sm text-muted sm:inline">{siteConfig.englishName}</span>
-        </Link>
+        </a>
 
         <nav aria-label="主导航" className="hidden items-center gap-8 md:flex">
           {NAV_ITEMS.map((item) => (
-            <Link
+            <a
               key={item.href}
               href={item.href}
               className="text-[15px] text-muted transition-colors hover:text-ink"
             >
               {item.label}
-            </Link>
+            </a>
           ))}
-          <Link
+          <a
             href="/#contact"
             className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1F49E0]"
           >
             联系我
-          </Link>
+          </a>
         </nav>
 
         <button
@@ -82,23 +81,23 @@ export function SiteHeader() {
           <ul className="flex flex-col divide-y divide-line">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <Link
+                <a
                   href={item.href}
                   className="block py-3.5 text-base font-medium text-ink"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
-          <Link
+          <a
             href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-4 block rounded-lg bg-ink py-3 text-center text-sm font-medium text-white"
           >
             联系我
-          </Link>
+          </a>
         </nav>
       )}
     </header>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { serviceScenarios } from "@/data/projects";
 
 export function ServiceScenarios() {
@@ -20,9 +19,9 @@ export function ServiceScenarios() {
               <p className="mt-4 text-[15px] leading-relaxed text-ink">{s.approach}</p>
             </div>
             <div className="mt-6 pt-2">
-              <Link href={`/projects/${s.projectSlug}/`} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
+              <a href={`/projects/${s.projectSlug}/`} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
                 {s.linkLabel}
-              </Link>
+              </a>
             </div>
           </div>
         ))}

@@ -1,24 +1,9 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
 import { contactConfig, getActiveContactChannels, hasQrCode, siteConfig } from "@/data/site";
-import { CheckIcon, CopyIcon } from "@/components/ui/Icons";
+import { WechatCopyButton } from "./WechatCopyButton";
 
 export function ContactSection() {
   const channels = getActiveContactChannels();
   const qr = hasQrCode();
-  const [copied, setCopied] = useState<string | null>(null);
-
-  async function handleCopy(value: string) {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(value);
-      setTimeout(() => setCopied(null), 2200);
-    } catch {
-      setCopied(null);
-    }
-  }
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="bg-ink text-white">
@@ -73,14 +58,7 @@ export function ContactSection() {
                         <div className="text-xs text-[#9EB3AD]">{ch.label}</div>
                         <div className="mt-0.5 font-mono text-base text-white">{ch.value}</div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(ch.value)}
-                        className="inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-[#E6ECFC]"
-                      >
-                        {copied === ch.value ? <CheckIcon className="h-4 w-4 text-ok" /> : <CopyIcon className="h-4 w-4" />}
-                        {copied === ch.value ? "已复制微信号" : "复制微信号"}
-                      </button>
+                      <WechatCopyButton value={ch.value} />
                     </div>
                   ) : (
                     <a
@@ -101,7 +79,7 @@ export function ContactSection() {
 
             {qr && (
               <div className="mt-6 flex items-center gap-4 rounded-xl border border-white/12 bg-white p-4">
-                <Image
+                <img
                   src={contactConfig.qrImage}
                   alt="李朝阳微信二维码"
                   width={120}

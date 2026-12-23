@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { DeliveryBus } from "@/components/hero/DeliveryBus";
 import { FlagshipGallery } from "@/components/home/FlagshipGallery";
 import { ServiceScenarios } from "@/components/home/ServiceScenarios";
@@ -18,18 +17,18 @@ export default function HomePage() {
             {siteConfig.summary}支持远程技术合作与项目制独立交付。
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <Link
-              href="/#contact"
+            <a
+              href="#contact"
               className="rounded-xl bg-accent px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#183DBF]"
             >
               直接聊需求
-            </Link>
-            <Link
-              href="/#cases"
+            </a>
+            <a
+              href="#cases"
               className="rounded-xl border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink/30"
             >
               看交付案例
-            </Link>
+            </a>
           </div>
           <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-2 text-xs font-medium text-muted sm:text-sm">
             <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />10+ 年软件研发与系统架构</li>
