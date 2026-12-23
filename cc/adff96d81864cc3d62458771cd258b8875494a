@@ -1,0 +1,75 @@
+src/app/layout.tsx
+  s_894e3ed5804fca::t_2797ec5f33db3f 8,10,13,24
+.github/workflows/deploy-pages.yml
+  s_894e3ed5804fca::t_443322dbc485b8 1-59
+src/components/layout/SiteHeader.tsx
+  s_894e3ed5804fca::t_b78e5d8946a241 6
+  s_894e3ed5804fca::t_5c6457a0497587 57
+  s_894e3ed5804fca::t_280bbea6c5c45d 41
+  s_894e3ed5804fca::t_4afe42c68efaed 50
+  s_894e3ed5804fca::t_dad2596280c5a1 86
+  s_894e3ed5804fca::t_701103657bd5b8 96
+src/components/layout/SiteFooter.tsx
+  s_894e3ed5804fca::t_3e31b2af569e64 2
+  s_894e3ed5804fca::t_7b265fdd3445bb 13-14
+src/components/home/FlagshipGallery.tsx
+  s_894e3ed5804fca::t_074e1170b76827 106
+  s_894e3ed5804fca::t_e095ed2ef9b0e4 125,128
+  s_894e3ed5804fca::t_b61b4951aaa85d 17
+  s_894e3ed5804fca::t_d051485ef98622 175
+  s_894e3ed5804fca::t_b5ff8b15ed98b5 71
+  s_894e3ed5804fca::t_d94c46480730a9 211
+  s_894e3ed5804fca::t_ce2230a63c062c 152
+  s_894e3ed5804fca::t_a3c9f8d858fc08 3
+src/lib/base-path.ts
+  s_894e3ed5804fca::t_65ca9b2f02b4f1 1-19
+next.config.ts
+  s_894e3ed5804fca::t_0b4d2abcb86838 2,4,6-24
+src/app/sitemap.ts
+  s_894e3ed5804fca::t_a55e025c1327f1 3,8
+src/components/case-study/CaseLayout.tsx
+  s_894e3ed5804fca::t_2c7ef237beae50 10
+  s_894e3ed5804fca::t_2cd15cecdd04f9 57
+  s_894e3ed5804fca::t_58cb2f90672b98 153-154
+tests/base-path.test.ts
+  s_894e3ed5804fca::t_04206c9dd150b6 1-55
+src/components/layout/ContactSection.tsx
+  s_894e3ed5804fca::t_3697599756791a 84
+  s_894e3ed5804fca::t_ba619d894a8593 2
+src/components/home/PhoneMockup.tsx
+  s_894e3ed5804fca::t_9a68d81f20e529 2-3
+  s_894e3ed5804fca::t_aab03696e8ef03 18
+src/components/case-study/ScreenshotLightbox.tsx
+  s_894e3ed5804fca::t_6f32853ba768a4 132
+  s_894e3ed5804fca::t_189c49cf24f218 70
+  s_894e3ed5804fca::t_68efc6fccd88dc 6
+README.md
+  s_894e3ed5804fca::t_e16e0239b75fce 34
+  s_894e3ed5804fca::t_471b4b37a6f019 35,37
+  s_894e3ed5804fca::t_08ebd592591957 24,26-33
+  s_894e3ed5804fca::t_5c86456ad53fae 44,48-50
+src/app/robots.ts
+  s_894e3ed5804fca::t_a03d6dc387ef47 2,7
+src/app/projects/[slug]/page.tsx
+  s_894e3ed5804fca::t_7f3de19e28d91b 6
+  s_894e3ed5804fca::t_36cf3f91195bae 24,28,32
+src/components/home/ServiceScenarios.tsx
+  s_894e3ed5804fca::t_069ed7c62c0656 23
+  s_894e3ed5804fca::t_4bf17d15f3f768 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ccadff96d81864cc3d62458771cd258b8875494a",
+  "prompts": {},
+  "sessions": {
+    "s_894e3ed5804fca": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bc-93c2f72d-3045-5333-a1cf-9f8f4ae81c55",
+        "model": "default"
+      },
+      "human_author": null
+    }
+  }
+}
