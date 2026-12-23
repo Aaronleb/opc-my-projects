@@ -1,0 +1,30 @@
+src/components/case-study/metrics.ts
+  h_6d5d227c7546e9 1-193
+src/components/case-study/segment.ts
+  h_6d5d227c7546e9 1-30
+src/components/hero/pipelines.ts
+  h_6d5d227c7546e9 1-408
+src/data/projects.ts
+  h_6d5d227c7546e9 1-168
+src/data/site.ts
+  h_6d5d227c7546e9 1-54
+tests/metrics.test.ts
+  h_6d5d227c7546e9 1-51
+tests/pipelines.test.ts
+  h_6d5d227c7546e9 1-50
+tests/segment.test.ts
+  h_6d5d227c7546e9 1-21
+tests/site.test.ts
+  h_6d5d227c7546e9 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "59806ca6325a8d519beff63b16e2fef97ba4bd5c",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
