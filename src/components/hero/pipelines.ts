@@ -159,7 +159,7 @@ export const PIPELINES: PipelineDefinition[] = [
         summary: "必须点击确认或明确确认短句才触发写回；commit 前再次执行整批冲突复检，并校验当前用户必须是该学员所属教务。",
         toolName: "mrp.edu.lessons.commit",
         badge: "人审闸门",
-        payloadLabel: "点击左侧「确认排课」后查看真实写回结果",
+        payloadLabel: "点击下方「确认排课」后查看写回结果 JSON",
         payload: JSON.stringify(
           {
             awaiting_human_approval: true,

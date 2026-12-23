@@ -31,6 +31,30 @@ body {
   outline-offset: 3px;
 }
 
+::selection {
+  background: #1F49E0;
+  color: #FFFFFF;
+}
+
+@keyframes bus-dash-flow {
+  from { background-position: 0 0; }
+  to { background-position: 48px 0; }
+}
+
+.bus-rail-active {
+  background-image: linear-gradient(90deg, #1F49E0 0%, #6B93FF 50%, #1F49E0 100%);
+  background-size: 48px 2px;
+  animation: bus-dash-flow 1.4s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
