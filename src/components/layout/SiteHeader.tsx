@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { CloseIcon } from "@/components/ui/Icons";
+import { withBasePath } from "@/lib/base-path";
 
 const NAV_ITEMS = [
   { label: "案例", href: "/#cases" },
@@ -37,7 +38,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-7 lg:px-12">
-        <a href="/" className="flex items-baseline gap-3 rounded-md">
+        <a href={withBasePath("/")} className="flex items-baseline gap-3 rounded-md">
           <span className="text-xl font-bold tracking-tight text-ink">{siteConfig.name}</span>
           <span className="hidden text-sm text-muted sm:inline">{siteConfig.englishName}</span>
         </a>
@@ -46,14 +47,14 @@ export function SiteHeader() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={withBasePath(item.href)}
               className="text-[15px] text-muted transition-colors hover:text-ink"
             >
               {item.label}
             </a>
           ))}
           <a
-            href="/#contact"
+            href={withBasePath("/#contact")}
             className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1F49E0]"
           >
             联系我
@@ -82,7 +83,7 @@ export function SiteHeader() {
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={withBasePath(item.href)}
                   className="block py-3.5 text-base font-medium text-ink"
                   onClick={() => setOpen(false)}
                 >
@@ -92,7 +93,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <a
-            href="/#contact"
+            href={withBasePath("/#contact")}
             onClick={() => setOpen(false)}
             className="mt-4 block rounded-lg bg-ink py-3 text-center text-sm font-medium text-white"
           >

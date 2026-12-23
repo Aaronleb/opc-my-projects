@@ -5,11 +5,12 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { siteConfig } from "@/data/site";
+import { getSiteUrl } from "@/lib/base-path";
 
-const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(`${siteUrl}/`),
   title: {
     default: "李朝阳 · 把模糊的需求，做成跑起来的系统",
     template: "%s | 李朝阳作品集",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "zh_CN",
     siteName: "李朝阳的项目作品集",
-    images: [{ url: "/og/default.png", width: 1200, height: 630, alt: "李朝阳个人作品集" }],
+    images: [{ url: `${siteUrl}/og/default.png`, width: 1200, height: 630, alt: "李朝阳个人作品集" }],
   },
 };
 

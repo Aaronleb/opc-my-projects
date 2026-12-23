@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CloseIcon } from "@/components/ui/Icons";
+import { withBasePath } from "@/lib/base-path";
 
 export interface GalleryItem {
   src: string;
@@ -66,7 +67,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
           >
             <div className={`overflow-hidden bg-[#ECEFEE] ${item.portrait ? "aspect-[4/5]" : "aspect-[16/10]"}`}>
               <Image
-                src={item.src}
+                src={withBasePath(item.src)}
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
@@ -128,7 +129,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={current.src}
+              src={withBasePath(current.src)}
               alt={current.alt}
               className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
             />

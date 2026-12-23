@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
+import { getSiteUrl } from "@/lib/base-path";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const base = getSiteUrl();
   const lastModified = new Date();
   return [
     { url: `${base}/`, lastModified },

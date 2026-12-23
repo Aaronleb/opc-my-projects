@@ -1,4 +1,5 @@
 import { contactConfig, getActiveContactChannels, hasQrCode, siteConfig } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
 import { WechatCopyButton } from "./WechatCopyButton";
 
 export function ContactSection() {
@@ -80,7 +81,7 @@ export function ContactSection() {
             {qr && (
               <div className="mt-6 flex items-center gap-4 rounded-xl border border-white/12 bg-white p-4">
                 <img
-                  src={contactConfig.qrImage}
+                  src={withBasePath(contactConfig.qrImage)}
                   alt="李朝阳微信二维码"
                   width={120}
                   height={120}

@@ -7,6 +7,7 @@ import { PhoneMockup } from "@/components/home/PhoneMockup";
 import { ArrowLeftIcon, CheckIcon } from "@/components/ui/Icons";
 import { ArchDiagram } from "./ArchDiagram";
 import { ScreenshotLightbox } from "./ScreenshotLightbox";
+import { withBasePath } from "@/lib/base-path";
 import { AdMetricsDemo } from "./AdMetricsDemo";
 import { SegmentSimulator } from "./SegmentSimulator";
 
@@ -53,7 +54,7 @@ export function CaseLayout({ meta, content }: { meta: ProjectMeta; content: Case
             <div>
               <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_-32px_rgba(21,35,33,0.3)]">
                 <Image
-                  src={meta.heroImage}
+                  src={withBasePath(meta.heroImage)}
                   alt={meta.heroImageAlt}
                   width={content.heroImageSize?.width ?? 1600}
                   height={content.heroImageSize?.height ?? 1000}
@@ -149,8 +150,8 @@ export function CaseLayout({ meta, content }: { meta: ProjectMeta; content: Case
               muted
               loop
               preload="none"
-              poster={content.videoDemo.poster}
-              src={content.videoDemo.src}
+              poster={withBasePath(content.videoDemo.poster)}
+              src={withBasePath(content.videoDemo.src)}
               className="aspect-[16/10] w-full bg-ink object-contain"
             />
             <p className="px-5 py-4 text-sm leading-relaxed text-muted">{content.videoDemo.caption}</p>
