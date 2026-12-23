@@ -139,8 +139,9 @@ def capture_mr(browser) -> None:
 def capture_ad() -> None:
     user = os.environ.get("MKT_USER", "")
     pwd = os.environ.get("MKT_PASSWORD", "")
-    if not user or not pwd:
-        print("skip ad live capture: MKT_USER / MKT_PASSWORD not set")
+    base_url = os.environ.get("MKT_BASE_URL", "")
+    if not user or not pwd or not base_url:
+        print("skip ad live capture: set MKT_USER, MKT_PASSWORD and MKT_BASE_URL env vars")
         return
     with sync_playwright() as pw:
         local_browser = pw.chromium.launch(headless=True)
@@ -151,7 +152,7 @@ def capture_ad() -> None:
                 ignore_https_errors=True,
             )
             page = ctx.new_page()
-            target = "https://mkt-beta.joybuy.com/m/ads-manager/facebook/post"
+            target = base_url
             page.goto(target, wait_until="networkidle", timeout=30000)
             page.wait_for_timeout(2000)
             if "login" in page.url:
@@ -163,7 +164,7 @@ def capture_ad() -> None:
             page.wait_for_timeout(10000)
             print("ad url:", page.url)
 
-            result = page.evaluate("""() => {
+            result = page.evaluate(r"""() => {
               const cleanNames = ['Creator Alpha', 'Studio Beta', 'UGC Studio C', 'Media Partner D', 'Creator Echo', 'KOL Partner F'];
               const rows = Array.from(document.querySelectorAll('tr, [role="row"]'));
               const cellSel = ':scope > td, :scope > th, :scope > [role="cell"], :scope > [role="gridcell"], :scope > [role="columnheader"]';
@@ -202,12 +203,31 @@ def capture_ad() -> None:
                   .replace(/influencer_\\d+/g, 'creator_demo')
                   .replace(/(adcode|fbadcode)-[A-Za-z0-9_-]+/g, 'code-***')
                   .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g, 'demo@example.com')
-                  .replace(/\\b(luohao\\.\\d+|wentao\\d+|xueyuelang\\.\\d+|lixudong\\d+)\\b/gi, 'team.user')
+                  .replace(/\\b[A-Za-z]{3,}\\.\\d{2,4}\\b/g, 'team.user')
+
                   .replace(/\\b\\d{16,19}\\b/g, 'DEMO-ID');
               });
               const text = document.body.innerText;
-              const markers = ['luohao', 'wenta', 'xueyu', 'lixudong', 'zhangyuany', 'BRENDA', 'Kelly Whitaker', 'Abbie-May', 'adcode-', 'fbadcode-', 'influencer_'];
-              return { sensCount: sens.length, dataRowsMasked: rowNum, leftover: markers.filter(m => text.toLowerCase().includes(m.toLowerCase())), hasLongDigits: /\\b\\d{16,19}\\b/.test(text) };
+              const markers = ['adcode-', 'fbadcode-', 'influencer_'];
+              const invalidCells = [];
+              for (const r of rows) {
+                if (r.querySelector('th, [role="columnheader"]')) continue;
+                const cells = Array.from(r.querySelectorAll(cellSel));
+                const first = (cells[0]?.innerText || '').trim();
+                if (!first.startsWith('DEMO-')) continue;
+                cells.forEach((c, ci) => {
+                  const item = sens.find(s => s.i === ci);
+                  if (!item) return;
+                  const v = (c.innerText || '').trim();
+                  const h = item.h;
+                  const ok = h.includes('Influencer Name') ? /^(Creator|Studio|UGC|Media|KOL) /.test(v)
+                    : h.includes('Url') ? v === 'View post'
+                    : h.includes('Boost') ? v === 'Team A'
+                    : true;
+                  if (!ok) invalidCells.push({ h, v });
+                });
+              }
+              return { sensCount: sens.length, dataRowsMasked: rowNum, leftoverMarkers: markers.filter(m => text.toLowerCase().includes(m.toLowerCase())), invalidCells: invalidCells.slice(0, 5), hasLongDigits: /\b\d{16,19}\b/.test(text) };
             }""")
             print("ad masking audit:", result)
             page.wait_for_timeout(600)

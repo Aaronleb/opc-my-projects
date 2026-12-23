@@ -23,6 +23,7 @@ export async function generateMetadata({
   return {
     title: meta.name,
     description: meta.summary,
+    alternates: { canonical: `/projects/${slug}/` },
     openGraph: {
       title: meta.name,
       description: meta.summary,

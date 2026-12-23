@@ -26,7 +26,7 @@ export function NodeInspector({ pipeline, node, nodeIndex, state }: NodeInspecto
             <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-medium text-emerald-300">已确认写回</span>
           )}
         </div>
-        <h3 className="mt-2 text-lg font-semibold text-white">{node.title}</h3>
+        <p className="mt-2 text-lg font-semibold text-white">{node.title}</p>
         {node.toolName && (
           <div className="mt-3 inline-flex max-w-full items-center rounded-md bg-[#1F49E0]/15 px-2.5 py-1 font-mono text-xs text-[#8DA6FF]">
             {node.toolName}

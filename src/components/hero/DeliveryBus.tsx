@@ -46,7 +46,7 @@ export function DeliveryBus() {
     const timer = setTimeout(() => {
       setSelectedOverride(null);
       setState((prev) => advanceBus(prev));
-    }, 900);
+    }, 350);
     return () => clearTimeout(timer);
   }, [reducedMotion, state.status, state.stepIndex, state.pipelineId]);
 
