@@ -1,0 +1,18 @@
+scripts/capture-live-shots.py
+  h_6d5d227c7546e9 1-234
+scripts/prepare-assets.mjs
+  h_6d5d227c7546e9 1-54
+scripts/render-static-shots.py
+  h_6d5d227c7546e9 1-547
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3f3f6a645f8abf0018c111cc467568e96a245b78",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
