@@ -89,7 +89,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
           aria-modal="true"
           aria-label="截图大图预览"
           data-testid="lightbox-dialog"
-          className="fixed inset-0 z-50 flex flex-col bg-[#0D1715]/92 backdrop-blur-sm"
+          className="lb-backdrop fixed inset-0 z-50 flex flex-col bg-[#0D1715]/92 backdrop-blur-sm"
           onClick={() => setActiveIndex(null)}
         >
           <div
@@ -128,11 +128,13 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
             className="flex min-h-0 flex-1 items-center justify-center px-4 pb-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={withBasePath(current.src)}
-              alt={current.alt}
-              className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
-            />
+            <div key={current.src} className="lb-panel lb-slide flex max-h-full max-w-full items-center justify-center">
+              <img
+                src={withBasePath(current.src)}
+                alt={current.alt}
+                className="max-h-[76vh] max-w-full rounded-lg object-contain shadow-2xl"
+              />
+            </div>
           </div>
           <p
             className="mx-auto max-w-3xl px-5 pb-6 text-center text-sm leading-relaxed text-[#C6D5D1]"

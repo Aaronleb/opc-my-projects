@@ -78,9 +78,10 @@ if (heavy === 0) pass(`all ${webpFiles.length} WebP assets under 400KB`);
 let missingAssets = 0;
 for (const file of walk(OUT, [".html"])) {
   const html = fs.readFileSync(file, "utf8");
-  const matches = [...html.matchAll(/src="(\/(?:projects|_next)\/[^"]+)"/g)];
+  const matches = [...html.matchAll(/src="(\/(?:opc-my-projects\/)?(?:projects|_next)\/[^"]+)"/g)];
   for (const m of matches) {
-    const assetPath = decodeURIComponent(m[1]);
+    const raw = decodeURIComponent(m[1]);
+    const assetPath = raw.startsWith("/opc-my-projects/") ? raw.slice("/opc-my-projects".length) : raw;
     if (!fs.existsSync(path.join(OUT, assetPath))) {
       missingAssets += 1;
       fail(`${file} references missing asset ${assetPath}`);
@@ -94,7 +95,8 @@ const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
 const scriptSrcs = [...new Set([...homeHtml.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]))];
 let totalGzip = 0;
 for (const src of scriptSrcs) {
-  const local = path.join(OUT, src);
+  const rel = src.startsWith("/opc-my-projects/") ? src.slice("/opc-my-projects".length) : src;
+  const local = path.join(OUT, rel);
   if (fs.existsSync(local)) {
     totalGzip += zlib.gzipSync(fs.readFileSync(local)).length;
   }
@@ -102,10 +104,11 @@ for (const src of scriptSrcs) {
 const gzipKb = totalGzip / 1024;
 console.log(`INFO: homepage initial <script src> total gzip = ${gzipKb.toFixed(1)} KB across ${scriptSrcs.length} scripts`);
 // Next 16 App Router framework floor measured at ~169.5KB gzip; budget set to 185KB.
-if (gzipKb > 185) {
-  fail(`homepage initial JS gzip ${gzipKb.toFixed(1)}KB exceeds 185KB budget`);
+// Budget 195KB gzip: Next 16 framework floor ~170KB + bus/hero ~13KB + motion & 3D phone showcase ~3KB.
+if (gzipKb > 195) {
+  fail(`homepage initial JS gzip ${gzipKb.toFixed(1)}KB exceeds 195KB budget`);
 } else {
-  pass(`homepage initial JS gzip ${gzipKb.toFixed(1)}KB <= 185KB budget`);
+  pass(`homepage initial JS gzip ${gzipKb.toFixed(1)}KB <= 195KB budget`);
 }
 
 if (failures > 0) {
