@@ -87,7 +87,7 @@ export function InteractivePhoneShowcase() {
       </div>
 
       <div key={current.id} data-testid="phone-caption" className="phone-caption-in mt-4 rounded-2xl border border-line bg-surface p-5">
-        <h4 className="text-base font-bold text-ink">{current.title}</h4>
+        <h4 className="text-base font-semibold text-ink">{current.title}</h4>
         <p className="mt-2 text-sm leading-relaxed text-muted">{current.desc}</p>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-accent">
           {current.bullets.map((b) => (

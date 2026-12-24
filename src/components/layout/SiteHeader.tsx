@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/data/site";
-import { CloseIcon } from "@/components/ui/Icons";
+import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { withBasePath } from "@/lib/base-path";
 
 const NAV_ITEMS = [
@@ -37,13 +37,13 @@ export function SiteHeader() {
           : "border-b border-transparent bg-[#F2F4F2]"
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-7 lg:px-12">
-        <a href={withBasePath("/")} className="flex items-baseline gap-3 rounded-md">
-          <span className="text-xl font-bold tracking-tight text-ink">{siteConfig.name}</span>
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-7 lg:px-12">
+        <a href={withBasePath("/")} className="flex items-baseline gap-2.5 rounded-md sm:gap-3">
+          <span className="text-[17px] font-semibold tracking-tight text-ink sm:text-xl">{siteConfig.name}</span>
           <span className="hidden text-sm text-muted sm:inline">{siteConfig.englishName}</span>
         </a>
 
-        <nav aria-label="主导航" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="主导航" className="hidden items-center gap-7 md:flex">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -63,13 +63,13 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-ink md:hidden"
+          className="flex h-10 min-w-10 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-medium text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "关闭" : "菜单"}
-          {open ? <CloseIcon className="h-4 w-4" /> : <span aria-hidden="true">≡</span>}
+          {open ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
         </button>
       </div>
 
@@ -77,11 +77,11 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="移动端导航"
-          className="border-t border-line bg-base px-5 pb-6 pt-3 md:hidden"
+          className="border-t border-line bg-base px-5 pb-6 pt-2 md:hidden"
         >
-          <ul className="flex flex-col divide-y divide-line">
+          <ul className="flex flex-col">
             {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="border-b border-line/80">
                 <a
                   href={withBasePath(item.href)}
                   className="block py-3.5 text-base font-medium text-ink"
