@@ -13,7 +13,7 @@ export function DeliveryProof() {
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {deliveryMilestones.map((m) => (
-            <li key={m.step} className="relative rounded-2xl border border-line bg-base p-6">
+            <li key={m.step} data-spotlight className="spotlight-lift relative rounded-2xl border border-line bg-base p-6 hover:-translate-y-1 hover:border-accent/40">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink font-mono text-sm font-semibold text-white">
                 {m.step}
               </span>
@@ -25,7 +25,7 @@ export function DeliveryProof() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-3">
           {deliveryPrinciples.map((p) => (
-            <div key={p.title} className="border-t-2 border-ink pt-6">
+            <div key={p.title} className="border-t-2 border-ink pt-6 transition-colors duration-300 hover:border-accent">
               <h3 className="text-lg font-bold text-ink">{p.title}</h3>
               <p className="mt-3 text-sm leading-[1.8] text-muted">{p.description}</p>
               <p className="mt-4 rounded-lg bg-surface px-3.5 py-2.5 font-mono text-xs leading-relaxed text-accent">{p.evidenceLabel}</p>

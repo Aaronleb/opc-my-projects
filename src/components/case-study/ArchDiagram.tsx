@@ -97,8 +97,9 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
                   x2={toBoxes[toBoxes.length - 1]!.x + toBoxes[toBoxes.length - 1]!.w / 2}
                   y2={midY}
                   stroke="#1F49E0"
-                  strokeOpacity={0.45}
-                  strokeWidth={1.6}
+                  strokeOpacity={li === activeBox.layerIndex || li === activeBox.layerIndex - 1 ? 1 : 0.28}
+                  strokeWidth={li === activeBox.layerIndex ? 2.2 : 1.4}
+                  className={li === activeBox.layerIndex ? "arch-dash-active" : ""}
                   strokeDasharray="5 4"
                 />
                 {toBoxes.map((tb) => (

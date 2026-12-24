@@ -13,7 +13,7 @@ export function ServiceScenarios() {
 
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         {serviceScenarios.map((s) => (
-          <div key={s.title} className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-7 lg:p-8">
+          <div key={s.title} data-spotlight className="spotlight-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-7 lg:p-8 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_20px_44px_-26px_rgba(31,73,224,0.28)]">
             <div>
               <h3 className="text-xl font-bold text-ink">{s.title}</h3>
               <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-muted">{s.symptom}</p>

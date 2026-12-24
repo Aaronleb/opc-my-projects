@@ -88,3 +88,13 @@ python3 -m http.server 8080 --directory /tmp/pages-preview
   - 移动端：Performance **95** / Accessibility **100** / Best Practices **100** / SEO **100**（LCP 2.4s，CLS 0）。
   - 桌面端：Performance **100** / Accessibility **100** / Best Practices **100** / SEO **100**。
   - 交叉验证：用 Chrome `PerformanceObserver` 在 4x CPU + 1.6Mbps + 150ms RTT 限速下测得真实 LCP 为 **1.67s**（默认 Lantern 模拟模式会把多 chunk 依赖链估算偏高，实测以真实浏览器观察值和 devtools 模式为准）。
+
+## 动效与表现力升级（2026-12-24）
+
+- **首屏编排**：主标题遮罩上滑揭示（纯 transform 位移，不影响首绘）、需求文字打字机与闪烁光标、总线舞台顶部扫光与鼠标跟随的环境网格辉光。
+- **系统总线 2.0**：能量进度轨道与流动光彗、当前/待人审节点双层波纹扩散、节点卡片 3D 微倾与局部追光、点击确认后的高光扫过与 SVG 对勾描边动画、检视面板切换平滑过渡。
+- **商城 3D 手机展台**：CoverFlow 式可点选手机界面切换（点击手机或下方胶囊标签触发位置/旋转/缩放弹性重排，下方业务解说同步切换）。
+- **全站触感交互**：磁吸按钮（鼠标靠近轻微吸附、离开弹性回位）、鼠标追光卡片光晕、顶部钴蓝滚动进度条、原生滚动视差景深（`@supports` + `prefers-reduced-motion` 渐进增强）。
+- **跨页与详情页过渡**：开启跨文档 View Transitions（`@view-transition { navigation: auto; }`，支持浏览器自动平滑切换页面）；灯箱打开缩放淡入与左右切图滑动、SVG 架构图选中层数据链路流光。
+- **无障碍与降级**：所有动画默认保留最终可见终态，`prefers-reduced-motion: reduce` 时停用自动播放、脉冲、视差和位移并保留非运动色彩过渡（无全局 0.01ms 截断）。
+- 交互实现集中在 `src/components/motion/MotionDirector.tsx`（事件委托 + rAF + CSS 变量，零 React 重渲染）与各组件自身状态机，未引入额外动画库。

@@ -4,6 +4,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MotionDirector } from "@/components/motion/MotionDirector";
 import { siteConfig } from "@/data/site";
 import { getSiteUrl } from "@/lib/base-path";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <MotionDirector />
         <SiteHeader />
         {children}
         <SiteFooter />

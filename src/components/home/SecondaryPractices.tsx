@@ -9,7 +9,7 @@ export function SecondaryPractices() {
       </div>
       <div className="mt-5 grid gap-6 sm:grid-cols-3">
         {secondaryPractices.map((item) => (
-          <div key={item.name} className="rounded-xl border border-line bg-surface px-5 py-4">
+          <div key={item.name} data-spotlight className="rounded-xl border border-line bg-surface px-5 py-4 transition-colors duration-200 hover:border-accent/40">
             <div className="text-sm font-semibold text-ink">{item.name}</div>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.description}</p>
             <div className="mt-2 text-[11px] font-medium text-accent">{item.tags}</div>

@@ -13,7 +13,7 @@ export function NodeInspector({ pipeline, node, nodeIndex, state }: NodeInspecto
 
   return (
     <div className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 lg:grid-cols-12 lg:items-start">
-      <div className="lg:col-span-5">
+      <div key={`text-${node.id}`} className="reveal-panel lg:col-span-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#8FA6A0]">
           <span>当前查看：第 {nodeIndex + 1} 步</span>
           {node.badge && (
@@ -35,15 +35,15 @@ export function NodeInspector({ pipeline, node, nodeIndex, state }: NodeInspecto
         <p className="mt-3 text-sm leading-relaxed text-[#BCCBC7]">{node.summary}</p>
       </div>
 
-      <div className="lg:col-span-7">
+      <div key={`code-${node.id}-${isCommittedLast}`} className="lb-slide lg:col-span-7">
         <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0D1715]">
           <div className="flex items-center justify-between border-b border-white/8 px-4 py-2.5 text-xs text-[#8FA6A0]">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-white/15" />
               <span className="h-2 w-2 rounded-full bg-white/15" />
-              <span className="h-2 w-2 rounded-full bg-[#1F49E0]" />
+              <span className={`h-2 w-2 rounded-full ${isCommittedLast ? "bg-emerald-400" : "bg-[#1F49E0]"}`} />
             </div>
-            <span className="truncate pl-3">{node.payloadLabel}</span>
+            <span className="truncate pl-3">{isCommittedLast ? "commit 写回成功结果 JSON" : node.payloadLabel}</span>
           </div>
           <pre className="max-h-56 overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-[#D3E6E1]">
             <code>{payload}</code>

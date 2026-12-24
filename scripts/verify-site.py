@@ -19,6 +19,14 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(OUT), **kwargs)
 
+    def translate_path(self, path):
+        prefix = "/opc-my-projects"
+        if path.startswith(prefix + "/"):
+            path = path[len(prefix):]
+        elif path == prefix:
+            path = "/"
+        return super().translate_path(path)
+
     def log_message(self, fmt, *args):
         pass
 
@@ -69,6 +77,29 @@ def run_checks(base_url: str) -> list[str]:
         page.get_by_test_id("bus-confirm").click()
         page.get_by_test_id("bus-committed").wait_for(state="visible", timeout=3000)
         check(True, "schedule agent commits only after clicking confirm")
+
+        # Motion & expressiveness checks
+        page.wait_for_timeout(1200)
+        check(page.locator('a[href="#contact"][data-magnetic]').first.count() == 1, "hero primary CTA is magnetic-enabled")
+        page.evaluate("window.scrollTo(0, 1800)")
+        page.wait_for_timeout(350)
+        progress_transform = page.get_by_test_id("scroll-progress").evaluate("el => getComputedStyle(el).transform")
+        check(progress_transform not in ("none", "matrix(1, 0, 0, 1, 0, 0)") and "matrix(" in progress_transform, f"scroll progress bar advances ({progress_transform})")
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(300)
+
+        showcase = page.get_by_test_id("phone-showcase")
+        showcase.scroll_into_view_if_needed()
+        showcase.get_by_role("button", name="杯间礼赠", exact=True).click()
+        page.wait_for_timeout(500)
+        cap_text = page.get_by_test_id("phone-caption").inner_text()
+        check("送礼人支付留祝福" in cap_text, "interactive phone showcase switches caption on tab click")
+        detail_card = showcase.get_by_role("button", name="查看风土详情界面")
+        detail_card.click()
+        page.wait_for_timeout(500)
+        check("pos-center" in (detail_card.get_attribute("class") or ""), "clicking side phone brings it to center position")
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(200)
 
         page.get_by_role("tab", name="跨媒体广告报表").click()
         check(page.get_by_role("tab", selected=True).inner_text() == "跨媒体广告报表", "ad report pipeline selected")
@@ -121,6 +152,8 @@ def run_checks(base_url: str) -> list[str]:
         rp.get_by_test_id("bus-step").wait_for(state="visible", timeout=5000)
         rp.wait_for_timeout(1500)
         check(rp.get_by_test_id("bus-step").is_visible(), "reduced motion pauses auto-timer and offers manual step")
+        hero_transform = rp.locator(".hero-line-inner").first.evaluate("el => getComputedStyle(el).transform")
+        check(hero_transform == "none", f"reduced motion keeps hero lines in final visible state ({hero_transform})")
         rctx.close()
 
         # Detail pages deep interactions
@@ -189,7 +222,7 @@ def run_checks(base_url: str) -> list[str]:
 
 if __name__ == "__main__":
     with ReusableTCPServer(("127.0.0.1", 0), QuietHandler) as httpd:
-        base_url = f"http://127.0.0.1:{httpd.server_address[1]}"
+        base_url = f"http://127.0.0.1:{httpd.server_address[1]}/opc-my-projects"
         thread = threading.Thread(target=httpd.serve_forever, daemon=True)
         thread.start()
         try:

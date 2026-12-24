@@ -83,7 +83,7 @@ export function CaseLayout({ meta, content }: { meta: ProjectMeta; content: Case
         <h2 id="problem-heading" className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">业务问题与约束</h2>
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {content.problems.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-line bg-surface p-6">
+            <div key={p.title} data-spotlight className="rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40">
               <h3 className="text-base font-bold leading-snug text-ink">{p.title}</h3>
               <p className="mt-3 text-sm leading-[1.8] text-muted">{p.body}</p>
             </div>
@@ -98,7 +98,7 @@ export function CaseLayout({ meta, content }: { meta: ProjectMeta; content: Case
         </div>
         <div className="mt-10 space-y-8">
           {content.decisions.map((d) => (
-            <article key={d.title} className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:p-10">
+            <article key={d.title} data-spotlight className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:p-10">
               <h3 className="text-xl font-bold text-ink sm:text-2xl">{d.title}</h3>
               <div className="mt-7 grid gap-6 md:grid-cols-2">
                 <div>
@@ -185,7 +185,7 @@ export function CaseLayout({ meta, content }: { meta: ProjectMeta; content: Case
               <h2 className="text-2xl font-bold text-ink sm:text-3xl">也有类似的业务场景或系统需求？</h2>
               <p className="mt-2 text-sm text-muted">可以把你的现状简单说说，我帮你拆解可行的技术路径与交付里程碑。</p>
             </div>
-            <Link href="/#contact" className="inline-flex shrink-0 justify-center rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#183DBF]">
+            <Link href="/#contact" data-magnetic className="inline-flex shrink-0 justify-center rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#183DBF]">
               联系李朝阳聊需求
             </Link>
           </div>
