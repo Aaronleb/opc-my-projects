@@ -1,0 +1,19 @@
+AGENTS.md
+  s_894e3ed5804fca::t_5401c9fe7c4e4f 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2963df8f32d3a9f0c3c72c55f7cc4ed5e0cb2730",
+  "prompts": {},
+  "sessions": {
+    "s_894e3ed5804fca": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bc-93c2f72d-3045-5333-a1cf-9f8f4ae81c55",
+        "model": "default"
+      },
+      "human_author": null
+    }
+  }
+}
