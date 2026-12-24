@@ -129,17 +129,17 @@ export function DeliveryBus() {
       data-stage-spot
       className="bus-stage overflow-hidden rounded-[24px] border border-white/10 bg-ink text-white shadow-[0_28px_70px_-30px_rgba(21,35,33,0.45)]"
     >
-      <div className="stage-top-sheen flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
-        <div className="flex items-center gap-3">
-          <span className="node-ping-wrap flex h-2.5 w-2.5" aria-hidden="true">
+      <div className="stage-top-sheen flex flex-col gap-2 border-b border-white/10 px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-7">
+        <div className="flex min-w-0 items-start gap-3 sm:items-center">
+          <span className="node-ping-wrap mt-1.5 flex h-2.5 w-2.5 shrink-0 sm:mt-0" aria-hidden="true">
             {state.status === "running" && !reducedMotion && (
               <span className="node-ping-ring" />
             )}
             <span className={`h-2.5 w-2.5 rounded-full ${state.status === "committed" ? "bg-emerald-400" : "bg-[#4D7CFF]"}`} />
           </span>
-          <span className="text-sm font-medium text-[#D7E4E0]">{pipeline.contextLabel}</span>
+          <span className="min-w-0 text-[13px] font-medium leading-snug text-[#D7E4E0] sm:text-sm">{pipeline.contextLabel}</span>
         </div>
-        <span className="text-xs text-[#8FA6A0]">本地交互演示 · 不连接线上业务库</span>
+        <span className="pl-5 text-xs text-[#A8BCB7] sm:pl-0">本地交互演示 · 不连接线上业务库</span>
       </div>
 
       <div className="px-5 pt-5 sm:px-7">

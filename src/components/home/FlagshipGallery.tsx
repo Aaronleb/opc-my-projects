@@ -50,7 +50,7 @@ export function FlagshipGallery() {
       <div className="pt-8 lg:pt-12">
         <div className="h-px bg-line scroll-line-grow" />
         <div className="mt-12 lg:mt-16">
-          <h2 id="cases-heading" className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h2 id="cases-heading" className="text-[32px] font-semibold tracking-tight text-ink sm:text-4xl lg:text-[42px]">
             精选交付案例
           </h2>
           <p className="mt-4 max-w-[38em] text-base leading-relaxed text-muted">
@@ -64,10 +64,10 @@ export function FlagshipGallery() {
         <article className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
             <p className="text-sm font-medium text-accent">{mall.categoryLabel}</p>
-            <h3 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{mall.shortName}</h3>
-            <p className="mt-5 text-lg font-medium leading-relaxed text-ink">{mall.headline}</p>
+            <h3 className="mt-3 text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">{mall.shortName}</h3>
+            <p className="mt-4 text-lg font-medium leading-relaxed text-ink">{mall.headline}</p>
             <p className="mt-4 text-[15px] leading-[1.8] text-muted">{mall.summary}</p>
-            <ul className="mt-6 space-y-2.5 text-sm text-ink">
+            <ul className="mt-6 space-y-2.5 text-sm text-ink break-keep">
               <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />礼赠下单分享、收礼人填址、双方信息严格隔离</li>
               <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />动态画像问卷自动打标，支持跨组标签组合圈选</li>
               <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />积分兑券扣减与发券同事务，异常自动回滚</li>
@@ -75,7 +75,7 @@ export function FlagshipGallery() {
             </ul>
             <div className="mt-6"><TechChips items={mall.tags} /></div>
             <div className="mt-8">
-              <a href={withBasePath(mall.href)} data-magnetic className="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+              <a href={withBasePath(mall.href)} data-magnetic className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
                 查看商城完整案例
               </a>
             </div>
@@ -124,17 +124,17 @@ export function FlagshipGallery() {
 
         <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
           <p className="text-sm font-medium text-accent">{edu.categoryLabel}</p>
-          <h3 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{edu.shortName}重构</h3>
-          <p className="mt-5 text-lg font-medium leading-relaxed text-ink">老系统还在跑业务，新系统怎么安全地换上去？</p>
+          <h3 className="mt-3 text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">{edu.shortName}重构</h3>
+          <p className="mt-4 text-lg font-medium leading-relaxed text-ink">老系统还在跑业务，新系统怎么安全地换上去？</p>
           <p className="mt-4 text-[15px] leading-[1.8] text-muted">{edu.summary}</p>
-          <ul className="mt-6 space-y-2.5 text-sm text-ink">
+          <ul className="mt-6 space-y-2.5 text-sm text-ink break-keep">
             <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />新老系统共用同一 MySQL，逐模块灰度替换不停机</li>
             <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />JWT + Redis 会话白名单，兼顾接口性能与账号管控</li>
             <li className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />ArchUnit 架构守护 + 单元测试，约束长期可维护性</li>
           </ul>
           <div className="mt-6"><TechChips items={edu.tags} /></div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a href={withBasePath(edu.href)} data-magnetic className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+            <a href={withBasePath(edu.href)} data-magnetic className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
               查看明睿重构案例
             </a>
             <a href={withBasePath("/projects/mr-harness/")} className="text-sm font-medium text-accent underline-offset-4 hover:underline">
@@ -149,7 +149,7 @@ export function FlagshipGallery() {
         <div className="grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-end lg:p-12">
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-[#8DA6FF]">{harness.categoryLabel}</p>
-            <h3 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{harness.shortName}</h3>
+            <h3 className="mt-3 text-[28px] font-semibold tracking-tight text-white sm:text-[32px]">{harness.shortName}</h3>
             <p className="mt-4 max-w-[30em] text-lg font-medium leading-relaxed text-[#E6EFEA]">{harness.headline}</p>
           </div>
           <div className="lg:col-span-5">
@@ -189,7 +189,7 @@ export function FlagshipGallery() {
                 <div className="mt-1 text-xs leading-relaxed text-[#A8BCB7]">profile / preset / skill / tool / session / guard 轻量运行时</div>
               </div>
             </div>
-            <a href={withBasePath(harness.href)} data-magnetic className="mt-2 inline-flex justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
+            <a href={withBasePath(harness.href)} data-magnetic className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
               深入拆解小睿 Agent 架构
             </a>
           </div>
@@ -201,7 +201,7 @@ export function FlagshipGallery() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-accent">{ads.categoryLabel}</p>
-            <h3 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{ads.name}</h3>
+            <h3 className="mt-3 text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">{ads.name}</h3>
             <p className="mt-4 text-[15px] leading-[1.8] text-muted">{ads.summary}</p>
             <p className="mt-3 inline-block rounded-md bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent">{siteConfig.adRoleLabel}</p>
           </div>
@@ -225,7 +225,7 @@ export function FlagshipGallery() {
           <p className="max-w-[44em] text-xs leading-relaxed text-muted">
             首页展示的是按平台布局重绘的界面骨架与虚构数据；完整案例内含脱敏后的真实后台 Posts 页截图，以及可上手筛选、自定义列的交互式多维报表组件。
           </p>
-          <a href={withBasePath(ads.href)} data-magnetic className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
+          <a href={withBasePath(ads.href)} data-magnetic className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
             进入交互报表与案例详情
           </a>
         </div>

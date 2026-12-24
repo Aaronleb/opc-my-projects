@@ -47,6 +47,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <a href="#main-content" className="skip-link">
+          跳到主要内容
+        </a>
         <MotionDirector />
         <SiteHeader />
         {children}

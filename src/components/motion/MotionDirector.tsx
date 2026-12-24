@@ -109,7 +109,7 @@ export function MotionDirector() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-[71px] z-50 h-[2px]"
+      className="pointer-events-none fixed inset-x-0 top-16 z-50 h-[2px]"
     >
       <div
         ref={barRef}
