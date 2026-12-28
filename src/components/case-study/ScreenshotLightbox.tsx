@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CloseIcon } from "@/components/ui/Icons";
 import { withBasePath } from "@/lib/base-path";
+import { useDictionary } from "@/i18n/LocaleProvider";
 
 export interface GalleryItem {
   src: string;
@@ -17,6 +18,7 @@ export interface GalleryItem {
 }
 
 export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
+  const dict = useDictionary();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -87,7 +89,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="截图大图预览"
+          aria-label={dict.lightbox.dialogAria}
           data-testid="lightbox-dialog"
           className="lb-backdrop fixed inset-0 z-50 flex flex-col bg-[#0D1715]/92 backdrop-blur-sm"
           onClick={() => setActiveIndex(null)}
@@ -105,14 +107,14 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
                 onClick={() => setActiveIndex((prev) => (prev === null ? 0 : (prev - 1 + items.length) % items.length))}
                 className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20"
               >
-                上一张
+                {dict.lightbox.prev}
               </button>
               <button
                 type="button"
                 onClick={() => setActiveIndex((prev) => (prev === null ? 0 : (prev + 1) % items.length))}
                 className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20"
               >
-                下一张
+                {dict.lightbox.next}
               </button>
               <button
                 ref={closeRef}
@@ -120,7 +122,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
                 onClick={() => setActiveIndex(null)}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:bg-[#E6ECFC]"
               >
-                关闭 <CloseIcon className="h-3.5 w-3.5" />
+                {dict.lightbox.close} <CloseIcon className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>

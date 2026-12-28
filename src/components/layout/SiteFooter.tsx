@@ -1,18 +1,29 @@
-import { siteConfig } from "@/data/site";
+import { getSiteCopy } from "@/data/site";
 import { withBasePath } from "@/lib/base-path";
+import { getDictionary } from "@/i18n/dictionaries";
+import { localizePath, type Locale } from "@/i18n/locale";
 import { ContactSection } from "./ContactSection";
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const copy = getSiteCopy(locale);
+
   return (
     <footer>
-      <ContactSection />
+      <ContactSection locale={locale} />
       <div className="border-t border-white/10 bg-ink text-[#B4C4BF]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-7 lg:px-12">
-          <span>© {new Date().getFullYear()} {siteConfig.name} · 保留所有权利</span>
+          <span>
+            © {new Date().getFullYear()} {copy.displayName} · {dict.footer.rights}
+          </span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href={withBasePath("/#cases")} className="hover:text-white">交付案例</a>
-            <a href={withBasePath("/#services")} className="hover:text-white">服务场景</a>
-            <span>本页案例中的演示数据均已脱敏或为虚构模拟</span>
+            <a href={withBasePath(localizePath(locale, "/#cases"))} className="hover:text-white">
+              {dict.footer.cases}
+            </a>
+            <a href={withBasePath(localizePath(locale, "/#services"))} className="hover:text-white">
+              {dict.footer.services}
+            </a>
+            <span>{dict.footer.disclaimer}</span>
           </div>
         </div>
       </div>

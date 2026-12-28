@@ -3,16 +3,16 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ChevronDownIcon } from "@/components/ui/Icons";
 import {
-  PIPELINES,
   advanceBus,
   confirmBusCommit,
-  getPipelineDefinition,
   initialBusState,
   selectBusPipeline,
   type BusState,
+  type PipelineDefinition,
   type PipelineId,
-} from "./pipelines";
+} from "./pipeline-state";
 import { NodeInspector } from "./NodeInspector";
+import { useDictionary } from "@/i18n/LocaleProvider";
 
 function subscribeReducedMotion(onStoreChange: () => void) {
   const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,7 +28,8 @@ function getServerReducedMotionSnapshot() {
   return false;
 }
 
-export function DeliveryBus() {
+export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) {
+  const dict = useDictionary();
   const [state, setState] = useState<BusState>(() => initialBusState("schedule-agent"));
   const [selectedOverride, setSelectedOverride] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState<number | null>(null);
@@ -39,7 +40,7 @@ export function DeliveryBus() {
     getServerReducedMotionSnapshot,
   );
 
-  const pipeline = getPipelineDefinition(state.pipelineId);
+  const pipeline = pipelines.find((item) => item.id === state.pipelineId) ?? pipelines[0]!;
   const inspectorIndex = selectedOverride ?? Math.min(state.stepIndex, pipeline.nodes.length - 1);
   const isTyping = !reducedMotion && typedLen < pipeline.inputPreview.length;
   const shownInput = reducedMotion ? pipeline.inputPreview : pipeline.inputPreview.slice(0, typedLen);
@@ -87,9 +88,9 @@ export function DeliveryBus() {
   function handleTabKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const idx = PIPELINES.findIndex((p) => p.id === state.pipelineId);
-    const nextIdx = e.key === "ArrowRight" ? (idx + 1) % PIPELINES.length : (idx - 1 + PIPELINES.length) % PIPELINES.length;
-    const next = PIPELINES[nextIdx];
+    const idx = pipelines.findIndex((p) => p.id === state.pipelineId);
+    const nextIdx = e.key === "ArrowRight" ? (idx + 1) % pipelines.length : (idx - 1 + pipelines.length) % pipelines.length;
+    const next = pipelines[nextIdx];
     if (next) {
       handleSelectPipeline(next.id);
       document.getElementById(`bus-tab-${next.id}`)?.focus();
@@ -139,17 +140,17 @@ export function DeliveryBus() {
           </span>
           <span className="min-w-0 text-[13px] font-medium leading-snug text-[#D7E4E0] sm:text-sm">{pipeline.contextLabel}</span>
         </div>
-        <span className="pl-5 text-xs text-[#A8BCB7] sm:pl-0">本地交互演示 · 不连接线上业务库</span>
+        <span className="pl-5 text-xs text-[#A8BCB7] sm:pl-0">{dict.bus.localDemo}</span>
       </div>
 
       <div className="px-5 pt-5 sm:px-7">
         <div
           role="tablist"
-          aria-label="切换演示管线"
+          aria-label={dict.bus.tablistAria}
           onKeyDown={handleTabKeyDown}
           className="flex flex-wrap gap-2"
         >
-          {PIPELINES.map((item) => {
+          {pipelines.map((item) => {
             const active = item.id === state.pipelineId;
             return (
               <button
@@ -174,7 +175,7 @@ export function DeliveryBus() {
 
         <div className="mt-5 flex min-h-[46px] items-center rounded-xl border border-white/8 bg-black/20 px-4 py-3 text-sm text-[#D7E4E0]">
           <span className="sr-only">{pipeline.inputPreview}</span>
-          <span className="mr-3 shrink-0 text-xs text-[#8FA6A0]" aria-hidden="true">演示输入</span>
+          <span className="mr-3 shrink-0 text-xs text-[#8FA6A0]" aria-hidden="true">{dict.bus.demoInput}</span>
           <span className="font-medium" aria-hidden="true">
             {shownInput}
             {isTyping && <span className="typewriter-caret" />}
@@ -272,7 +273,13 @@ export function DeliveryBus() {
                               : "text-[#7E9690]"
                       }`}
                     >
-                      {st === "awaiting" ? "待人审" : st === "active" ? "进行中" : st === "done" ? "已完成" : "待执行"}
+                      {st === "awaiting"
+                        ? dict.bus.statusAwaiting
+                        : st === "active"
+                          ? dict.bus.statusActive
+                          : st === "done"
+                            ? dict.bus.statusDone
+                            : dict.bus.statusUpcoming}
                     </span>
                   </div>
                   <div className="mt-4 text-[15px] font-semibold leading-snug text-white">{node.title}</div>
@@ -293,7 +300,7 @@ export function DeliveryBus() {
         </div>
 
         {/* Mobile & tablet vertical step accordion */}
-        <div role="tabpanel" aria-label="移动端步骤流" className="mt-6 lg:hidden">
+        <div role="tabpanel" aria-label={dict.bus.mobileStepsAria} className="mt-6 lg:hidden">
           <ol className="relative space-y-3">
             {pipeline.nodes.map((node, i) => {
               const st = nodeStatus(i);
@@ -375,7 +382,7 @@ export function DeliveryBus() {
                 onClick={() => handleSelectPipeline(state.pipelineId)}
                 className="rounded-lg border border-white/20 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/10"
               >
-                再演示一次
+                {dict.bus.replayOnce}
               </button>
             </div>
           )}
@@ -384,8 +391,8 @@ export function DeliveryBus() {
             <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[#8FA6A0]">
               <span>
                 {reducedMotion
-                  ? "已按系统设置停用自动动画，可手动推进或点击节点查看"
-                  : `正在推进第 ${state.stepIndex + 1} / ${pipeline.nodes.length} 步 · 点击任意节点可查看该环节输入输出`}
+                  ? dict.bus.reducedMotionHint
+                  : `${dict.bus.runningHintPrefix}${state.stepIndex + 1}${dict.bus.runningHintMiddle}${pipeline.nodes.length}${dict.bus.runningHintSuffix}`}
               </span>
               <div className="flex items-center gap-2">
                 {reducedMotion && (
@@ -398,7 +405,7 @@ export function DeliveryBus() {
                     }}
                     className="rounded-md border border-white/20 px-3 py-1.5 text-white hover:bg-white/10"
                   >
-                    下一步
+                    {dict.bus.nextStep}
                   </button>
                 )}
                 <button
@@ -406,7 +413,7 @@ export function DeliveryBus() {
                   onClick={() => handleSelectPipeline(state.pipelineId)}
                   className="rounded-md border border-white/12 px-3 py-1.5 text-[#BCCBC7] hover:bg-white/10"
                 >
-                  重播
+                  {dict.bus.replay}
                 </button>
               </div>
             </div>
@@ -414,13 +421,13 @@ export function DeliveryBus() {
 
           {state.status === "done" && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-sm text-[#D7E4E0]">
-              <span>本轮链路演示已完成，可切换上方其他业务管线继续体验。</span>
+              <span>{dict.bus.doneHint}</span>
               <button
                 type="button"
                 onClick={() => handleSelectPipeline(state.pipelineId)}
                 className="rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-[#E6ECFC]"
               >
-                重新演示
+                {dict.bus.replayAgain}
               </button>
             </div>
           )}
