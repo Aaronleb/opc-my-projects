@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useDictionary } from "@/i18n/LocaleProvider";
 
 export interface ArchItem {
   name: string;
@@ -14,6 +15,7 @@ export interface ArchLayer {
 }
 
 export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
+  const dict = useDictionary();
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
   const W = 1040;
@@ -67,7 +69,7 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
           viewBox={`0 0 ${W} ${totalHeight}`}
           className="min-w-[780px] w-full"
           role="group"
-          aria-label="项目系统架构图，可聚焦或点击模块查看职责"
+          aria-label={dict.arch.aria}
         >
           <defs>
             <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -117,7 +119,7 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
                 key={b.key}
                 tabIndex={0}
                 role="button"
-                aria-label={`${b.item.name}，${b.item.detail}`}
+                aria-label={`${b.item.name}${dict.arch.itemAriaSeparator}${b.item.detail}`}
                 aria-pressed={isActive}
                 onMouseEnter={() => setActiveKey(b.key)}
                 onFocus={() => setActiveKey(b.key)}
@@ -142,10 +144,10 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
                 />
                 <rect x={b.x} y={b.y} width={4} height={boxH} rx={2} fill={isActive ? "#1F49E0" : "#152321"} fillOpacity={isActive ? 1 : 0.65} />
                 <text x={b.x + 16} y={b.y + 32} fontSize="14.5" fontWeight={600} fill="#152321">
-                  {b.item.name.length > 12 ? b.item.name.slice(0, 12) + "…" : b.item.name}
+                  {b.item.name.length > dict.arch.nameLimit ? b.item.name.slice(0, dict.arch.nameLimit) + "…" : b.item.name}
                 </text>
                 <text x={b.x + 16} y={b.y + 56} fontSize="11.5" fill={isActive ? "#1F49E0" : "#52605E"}>
-                  {tech.length > 24 ? tech.slice(0, 24) + "…" : tech}
+                  {tech.length > dict.arch.techLimit ? tech.slice(0, dict.arch.techLimit) + "…" : tech}
                 </text>
               </g>
             );
@@ -160,7 +162,7 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
           {activeBox.item.tech && <span className="font-mono text-xs text-muted">{activeBox.item.tech}</span>}
         </div>
         <p className="mt-3 text-sm leading-relaxed text-ink">{activeBox.item.detail}</p>
-        <p className="mt-2 text-xs text-muted">鼠标悬停、点击或使用 Tab 键聚焦任意模块，查看它的职责说明。</p>
+        <p className="mt-2 text-xs text-muted">{dict.arch.hint}</p>
       </div>
     </div>
   );

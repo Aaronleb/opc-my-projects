@@ -1,4 +1,5 @@
-import type { BusState, PipelineDefinition, PipelineNode } from "./pipelines";
+import { useDictionary } from "@/i18n/LocaleProvider";
+import type { BusState, PipelineDefinition, PipelineNode } from "./pipeline-state";
 
 interface NodeInspectorProps {
   pipeline: PipelineDefinition;
@@ -8,6 +9,7 @@ interface NodeInspectorProps {
 }
 
 export function NodeInspector({ pipeline, node, nodeIndex, state }: NodeInspectorProps) {
+  const dict = useDictionary();
   const isCommittedLast = state.status === "committed" && nodeIndex === pipeline.nodes.length - 1;
   const payload = isCommittedLast && pipeline.committedPayload ? pipeline.committedPayload : node.payload;
 
@@ -15,15 +17,15 @@ export function NodeInspector({ pipeline, node, nodeIndex, state }: NodeInspecto
     <div className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 lg:grid-cols-12 lg:items-start">
       <div key={`text-${node.id}`} className="reveal-panel lg:col-span-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#8FA6A0]">
-          <span>当前查看：第 {nodeIndex + 1} 步</span>
+          <span>{`${dict.bus.inspectorStepPrefix}${nodeIndex + 1}${dict.bus.inspectorStepSuffix}`}</span>
           {node.badge && (
             <span className="rounded-full bg-amber-400/15 px-2 py-0.5 font-medium text-amber-200">{node.badge}</span>
           )}
           {state.status === "awaiting-confirmation" && nodeIndex === pipeline.nodes.length - 1 && (
-            <span className="rounded-full bg-amber-400/20 px-2 py-0.5 font-medium text-amber-200">等待人审操作</span>
+            <span className="rounded-full bg-amber-400/20 px-2 py-0.5 font-medium text-amber-200">{dict.bus.awaitingBadge}</span>
           )}
           {state.status === "committed" && (
-            <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-medium text-emerald-300">已确认写回</span>
+            <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-medium text-emerald-300">{dict.bus.committedBadge}</span>
           )}
         </div>
         <p className="mt-2 text-lg font-semibold text-white">{node.title}</p>
@@ -43,7 +45,7 @@ export function NodeInspector({ pipeline, node, nodeIndex, state }: NodeInspecto
               <span className="h-2 w-2 rounded-full bg-white/15" />
               <span className={`h-2 w-2 rounded-full ${isCommittedLast ? "bg-emerald-400" : "bg-[#1F49E0]"}`} />
             </div>
-            <span className="truncate pl-3">{isCommittedLast ? "commit 写回成功结果 JSON" : node.payloadLabel}</span>
+            <span className="truncate pl-3">{isCommittedLast ? dict.bus.committedPayloadLabel : node.payloadLabel}</span>
           </div>
           <pre className="max-h-56 overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-[#D3E6E1]">
             <code>{payload}</code>

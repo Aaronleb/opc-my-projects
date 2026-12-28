@@ -1,3 +1,12 @@
+import type { Locale } from "@/i18n/locale";
+import {
+  deliveryMilestonesEn,
+  deliveryPrinciplesEn,
+  projectsEn,
+  secondaryPracticesEn,
+  serviceScenariosEn,
+} from "./projects.en";
+
 export type ProjectSlug = "atelier-mall" | "mingrui-edu" | "mr-harness" | "ad-platform";
 
 export interface ProjectMeta {
@@ -83,8 +92,12 @@ export const projects: ProjectMeta[] = [
   },
 ];
 
-export function getProjectBySlug(slug: string): ProjectMeta | undefined {
-  return projects.find((p) => p.slug === slug);
+export function getProjects(locale: Locale = "zh"): ProjectMeta[] {
+  return locale === "en" ? projectsEn : projects;
+}
+
+export function getProjectBySlug(slug: string, locale: Locale = "zh"): ProjectMeta | undefined {
+  return getProjects(locale).find((p) => p.slug === slug);
 }
 
 export interface SecondaryPractice {
@@ -111,7 +124,15 @@ export const secondaryPractices: SecondaryPractice[] = [
   },
 ];
 
-export const serviceScenarios = [
+export interface ServiceScenario {
+  title: string;
+  symptom: string;
+  approach: string;
+  projectSlug: ProjectSlug;
+  linkLabel: string;
+}
+
+export const serviceScenarios: ServiceScenario[] = [
   {
     title: "老系统升级重构",
     symptom: "PHP 或早期单体系统没人敢动、加需求慢、还不能停机迁移。",
@@ -142,7 +163,13 @@ export const serviceScenarios = [
   },
 ];
 
-export const deliveryPrinciples = [
+export interface DeliveryPrinciple {
+  title: string;
+  description: string;
+  evidenceLabel: string;
+}
+
+export const deliveryPrinciples: DeliveryPrinciple[] = [
   {
     title: "先出原型和 PRD，确认后再写码",
     description: "先把业务流程、字段口径和页面原型画清楚给你确认，再进入开发，减少返工和口头理解偏差。",
@@ -160,9 +187,31 @@ export const deliveryPrinciples = [
   },
 ];
 
-export const deliveryMilestones = [
+export interface DeliveryMilestone {
+  step: number;
+  title: string;
+  description: string;
+}
+
+export const deliveryMilestones: DeliveryMilestone[] = [
   { step: 1, title: "需求与原型确认", description: "梳理业务角色与流程，锁定首版范围与验收口径" },
   { step: 2, title: "核心链路跑通 Demo", description: "优先打通最值钱的主业务链路，尽早看到真东西" },
   { step: 3, title: "测试环境验收 UAT", description: "真实业务数据试跑，逐项核对边界与异常分支" },
   { step: 4, title: "上线部署与文档移交", description: "完成生产部署、操作培训材料与后续维护交接" },
 ];
+
+export function getSecondaryPractices(locale: Locale = "zh"): SecondaryPractice[] {
+  return locale === "en" ? secondaryPracticesEn : secondaryPractices;
+}
+
+export function getServiceScenarios(locale: Locale = "zh"): ServiceScenario[] {
+  return locale === "en" ? serviceScenariosEn : serviceScenarios;
+}
+
+export function getDeliveryPrinciples(locale: Locale = "zh"): DeliveryPrinciple[] {
+  return locale === "en" ? deliveryPrinciplesEn : deliveryPrinciples;
+}
+
+export function getDeliveryMilestones(locale: Locale = "zh"): DeliveryMilestone[] {
+  return locale === "en" ? deliveryMilestonesEn : deliveryMilestones;
+}

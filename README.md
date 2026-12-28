@@ -21,6 +21,8 @@ node scripts/audit-content.mjs   # 敏感信息、图片体积与首屏 JS gzip 
 python3 scripts/verify-site.py   # 对 out/ 跑完整 Playwright 端到端交互与响应式检查（需先 build）
 ```
 
+站点默认中文路由保持不变：`/` 与 `/projects/<slug>/`。英文版使用可直接分享的前缀路由：`/en/` 与 `/en/projects/<slug>/`。页头提供「中文 / EN」切换。生产环境英文首页地址为 `https://aaronleb.github.io/opc-my-projects/en/`。
+
 `pnpm dev` 仍挂在站点根路径 `http://localhost:3000`。生产构建 `pnpm build` 会把静态资源与路由前缀设为 `/opc-my-projects/`，用于 GitHub Pages 项目站。预览 `out/` 时需要把该目录挂到对应子路径，例如：
 
 ```bash

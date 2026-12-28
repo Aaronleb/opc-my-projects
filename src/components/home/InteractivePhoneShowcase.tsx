@@ -1,37 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useDictionary } from "@/i18n/LocaleProvider";
 import { PhoneMockup } from "./PhoneMockup";
-
-const PHONES = [
-  {
-    id: "home",
-    label: "品牌首页",
-    title: "品牌主题视觉与会员私域入口同屏",
-    desc: "云雾之湾主题 banner 拉高品牌调性，新品首发、礼赠甄选、会员中心与分类四个入口直达核心业务。",
-    bullets: ["品牌视觉与商品卡片同源配置", "礼赠入口直接放在首页核心位"],
-    src: "/projects/atelier-mall/images/phone-home.webp",
-    alt: "杯间酒里小程序品牌首页",
-  },
-  {
-    id: "detail",
-    label: "风土详情",
-    title: "讲清风味与产区的商品详情页",
-    desc: "价格与规格、风味短句描述和用户评价同屏呈现，帮助顾客快速判断一款酒适不适合自己。",
-    bullets: ["促销价对比与实时评价信任背书", "风味短句与产区信息降低选择门槛"],
-    src: "/projects/atelier-mall/images/phone-detail.webp",
-    alt: "酒款风土详情页",
-  },
-  {
-    id: "gift",
-    label: "杯间礼赠",
-    title: "送礼人支付留祝福，收礼人自己填址",
-    desc: "双方信息严格隔离，单笔分享链接唯一绑定，内置成年提示与超期未领取自动退款保障。",
-    bullets: ["送礼人订单与余额对收礼人不可见", "超期自动取消退款，状态双方透明"],
-    src: "/projects/atelier-mall/images/phone-gift.webp",
-    alt: "杯间礼赠规则与流程页",
-  },
-];
 
 function posClass(index: number, active: number): string {
   const diff = (index - active + 3) % 3;
@@ -41,13 +12,15 @@ function posClass(index: number, active: number): string {
 }
 
 export function InteractivePhoneShowcase() {
+  const dict = useDictionary();
+  const phones = dict.phones.items;
   const [active, setActive] = useState(0);
-  const current = PHONES[active]!;
+  const current = phones[active]!;
 
   return (
     <div data-testid="phone-showcase">
       <div className="phone-showcase-stage h-[430px] sm:h-[490px] lg:h-[540px]">
-        {PHONES.map((item, i) => {
+        {phones.map((item, i) => {
           const cls = posClass(i, active);
           const isCenter = i === active;
           return (
@@ -55,7 +28,7 @@ export function InteractivePhoneShowcase() {
               key={item.id}
               type="button"
               onClick={() => setActive(i)}
-              aria-label={`查看${item.label}界面`}
+              aria-label={`${dict.phones.viewAriaPrefix}${item.label}${dict.phones.viewAriaSuffix}`}
               aria-pressed={isCenter}
               className={`phone-coverflow-card rounded-[32px] text-left ${cls}`}
             >
@@ -66,8 +39,8 @@ export function InteractivePhoneShowcase() {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="切换手机界面焦点">
-          {PHONES.map((item, i) => (
+        <div className="flex flex-wrap gap-2" role="group" aria-label={dict.phones.groupAria}>
+          {phones.map((item, i) => (
             <button
               key={item.id}
               type="button"
@@ -83,7 +56,7 @@ export function InteractivePhoneShowcase() {
             </button>
           ))}
         </div>
-        <span className="text-xs text-muted">点击手机或标签切换</span>
+        <span className="text-xs text-muted">{dict.phones.hint}</span>
       </div>
 
       <div key={current.id} data-testid="phone-caption" className="phone-caption-in mt-4 rounded-2xl border border-line bg-surface p-5">

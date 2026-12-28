@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/locale";
+
 export interface ContactConfig {
   wechat: string;
   email: string;
@@ -32,21 +34,56 @@ export const siteConfig = {
   contact: contactConfig,
 } as const;
 
-export function resolveContactChannels(contact: ContactConfig): ContactChannel[] {
+export function getSiteCopy(locale: Locale = "zh") {
+  if (locale === "en") {
+    return {
+      displayName: "Aaron Lee",
+      secondaryName: "李朝阳",
+      tagline: "Turn vague requirements into systems that actually run.",
+      summary:
+        "10+ years of full-stack and system architecture experience, helping teams ship legacy rebuilds, production AI agents, branded mini-program stores, and complex reporting backends.",
+      adRoleLabel: "Enterprise collaboration product · campaign management and cross-channel reporting",
+      aboutBio:
+        "I have been building software since 2012, including roles as engineering lead and core system architect. Over 10+ years I have worked across Java backends, frontend, mini programs, and data systems. I have led or deeply contributed to CRM, education operations, branded commerce, and cross-channel advertising systems, and in the last two years I have focused on putting AI agents into real business workflows. Available for remote collaboration, fixed-scope delivery, and ongoing technical advisory.",
+    };
+  }
+  return {
+    displayName: siteConfig.name,
+    secondaryName: siteConfig.englishName,
+    tagline: siteConfig.tagline,
+    summary: siteConfig.summary,
+    adRoleLabel: siteConfig.adRoleLabel,
+    aboutBio: siteConfig.aboutBio,
+  };
+}
+
+export function resolveContactChannels(
+  contact: ContactConfig,
+  locale: Locale = "zh",
+): ContactChannel[] {
   const channels: ContactChannel[] = [];
   const wechat = contact.wechat.trim();
   if (wechat) {
-    channels.push({ type: "wechat", label: "微信号", value: wechat });
+    channels.push({
+      type: "wechat",
+      label: locale === "en" ? "WeChat ID" : "微信号",
+      value: wechat,
+    });
   }
   const email = contact.email.trim();
   if (email) {
-    channels.push({ type: "email", label: "商务邮箱", value: email, href: `mailto:${email}` });
+    channels.push({
+      type: "email",
+      label: locale === "en" ? "Email" : "商务邮箱",
+      value: email,
+      href: `mailto:${email}`,
+    });
   }
   return channels;
 }
 
-export function getActiveContactChannels(): ContactChannel[] {
-  return resolveContactChannels(contactConfig);
+export function getActiveContactChannels(locale: Locale = "zh"): ContactChannel[] {
+  return resolveContactChannels(contactConfig, locale);
 }
 
 export function hasQrCode(): boolean {

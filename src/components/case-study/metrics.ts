@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/locale";
+
 export type AdChannelKey = "meta" | "google" | "tiktok" | "apple";
 export type ChannelFilter = "all" | AdChannelKey;
 
@@ -15,7 +17,7 @@ export interface AdRow extends MetricBase {
   channel: AdChannelKey;
   channelLabel: string;
   campaign: string;
-  status: "投放中" | "学习期" | "已暂停";
+  status: string;
   postType: string;
   authDaysLeft: number;
 }
@@ -44,6 +46,14 @@ export const CHANNEL_OPTIONS: { key: ChannelFilter; label: string }[] = [
   { key: "apple", label: "Apple" },
 ];
 
+const CHANNEL_OPTIONS_EN: { key: ChannelFilter; label: string }[] = [
+  { key: "all", label: "All channels" },
+  { key: "meta", label: "Meta" },
+  { key: "google", label: "Google" },
+  { key: "tiktok", label: "TikTok" },
+  { key: "apple", label: "Apple" },
+];
+
 export const AD_COLUMNS: AdMetricColumn[] = [
   { key: "campaign", label: "Campaign / 对象名称", format: "text", summarize: false },
   { key: "channelLabel", label: "渠道", format: "text", summarize: false },
@@ -66,6 +76,38 @@ export const AD_COLUMNS: AdMetricColumn[] = [
   { key: "postType", label: "素材/帖子类型", format: "text", summarize: false },
   { key: "authDaysLeft", label: "授权剩余天数", format: "integer", summarize: false },
 ];
+
+const AD_COLUMN_LABELS_EN: Record<string, string> = {
+  campaign: "Campaign / object name",
+  channelLabel: "Channel",
+  status: "Status",
+  impressions: "Impressions",
+  clicks: "Clicks",
+  ctr: "CTR",
+  cost: "Spend (USD)",
+  cpm: "CPM (USD)",
+  cpc: "CPC (USD)",
+  conversions: "Conversions",
+  cvr: "CVR",
+  cpa: "CPA (USD)",
+  conversionValue: "Conversion value (USD)",
+  roas: "ROAS",
+  averageOrderValue: "AOV (USD)",
+  newUsers: "New-user conversions",
+  costPerNewUser: "Cost per new user (USD)",
+  newUserRate: "New-user share",
+  postType: "Creative / post type",
+  authDaysLeft: "Auth days left",
+};
+
+export function getChannelOptions(locale: Locale = "zh") {
+  return locale === "en" ? CHANNEL_OPTIONS_EN : CHANNEL_OPTIONS;
+}
+
+export function getAdColumns(locale: Locale = "zh"): AdMetricColumn[] {
+  if (locale !== "en") return AD_COLUMNS;
+  return AD_COLUMNS.map((col) => ({ ...col, label: AD_COLUMN_LABELS_EN[col.key] ?? col.label }));
+}
 
 function safeDiv(a: number, b: number): number {
   return b > 0 ? a / b : 0;
@@ -158,9 +200,14 @@ export function formatRowCell(row: AdRow, col: AdMetricColumn): string {
   return formatByType(metricValue(row, col.key), col.format);
 }
 
-export function formatSummaryCell(totals: AdTotals, col: AdMetricColumn): string {
+export function formatSummaryCell(
+  totals: AdTotals,
+  col: AdMetricColumn,
+  locale: Locale = "zh",
+): string {
   if (!col.summarize) {
-    return col.key === AD_COLUMNS[0]?.key ? "Summary 汇总" : "-";
+    if (col.key === AD_COLUMNS[0]?.key) return locale === "en" ? "Summary" : "Summary 汇总";
+    return "-";
   }
   return formatByType(metricValue(totals, col.key), col.format);
 }
@@ -191,3 +238,30 @@ export const AD_DEMO_ROWS: AdRow[] = [
   { id: "d8", channel: "apple", channelLabel: "Apple", campaign: "ASA_Brand_Exact_Search_CN", status: "投放中", impressions: 96000, clicks: 8640, cost: 12480, conversions: 620, conversionValue: 15200, newUsers: 470, postType: "App Store 搜索广告", authDaysLeft: 0 },
   { id: "d9", channel: "apple", channelLabel: "Apple", campaign: "ASA_Category_Generic_Retarget", status: "已暂停", impressions: 54000, clicks: 3240, cost: 5130.4, conversions: 145, conversionValue: 3600, newUsers: 96, postType: "App Store 品类词", authDaysLeft: 0 },
 ];
+
+const STATUS_EN: Record<string, string> = {
+  投放中: "Active",
+  学习期: "Learning",
+  已暂停: "Paused",
+};
+
+const POST_TYPE_EN: Record<string, string> = {
+  "Reels 达人授权帖": "Reels creator-authorized post",
+  "Stories 品牌素材": "Stories brand creative",
+  "KOL 授权视频": "KOL authorized video",
+  "Search RSA 广告": "Search RSA ad",
+  "PMax 购物组合素材": "PMax shopping asset group",
+  "Spark Ads 原生帖": "Spark Ads native post",
+  达人合作视频: "Creator collab video",
+  "App Store 搜索广告": "App Store search ad",
+  "App Store 品类词": "App Store category keyword",
+};
+
+export function getAdDemoRows(locale: Locale = "zh"): AdRow[] {
+  if (locale !== "en") return AD_DEMO_ROWS;
+  return AD_DEMO_ROWS.map((row) => ({
+    ...row,
+    status: STATUS_EN[row.status] ?? row.status,
+    postType: POST_TYPE_EN[row.postType] ?? row.postType,
+  }));
+}

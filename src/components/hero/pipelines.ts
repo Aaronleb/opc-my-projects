@@ -1,35 +1,20 @@
-export type PipelineId = "schedule-agent" | "ad-report" | "mall-crm";
-export type BusStatus = "idle" | "running" | "awaiting-confirmation" | "committed" | "done";
+import type { Locale } from "@/i18n/locale";
+import { PIPELINES_EN } from "./pipelines.en";
+import type { PipelineDefinition, PipelineId } from "./pipeline-state";
 
-export interface PipelineNode {
-  id: string;
-  title: string;
-  subtitle: string;
-  toolName?: string;
-  summary: string;
-  payloadLabel: string;
-  payload: string;
-  badge?: string;
-}
-
-export interface PipelineDefinition {
-  id: PipelineId;
-  tabLabel: string;
-  contextLabel: string;
-  inputPreview: string;
-  nodes: PipelineNode[];
-  approvalPrompt?: string;
-  confirmLabel?: string;
-  committedLabel?: string;
-  committedPayload?: string;
-}
-
-export interface BusState {
-  pipelineId: PipelineId;
-  stepIndex: number;
-  status: BusStatus;
-  committedCount: number;
-}
+export type {
+  BusState,
+  BusStatus,
+  PipelineDefinition,
+  PipelineId,
+  PipelineNode,
+} from "./pipeline-state";
+export {
+  advanceBus,
+  confirmBusCommit,
+  initialBusState,
+  selectBusPipeline,
+} from "./pipeline-state";
 
 export const PIPELINES: PipelineDefinition[] = [
   {
@@ -366,43 +351,14 @@ LIMIT :pageSize OFFSET :offset;`,
   },
 ];
 
-export function getPipelineDefinition(id: PipelineId): PipelineDefinition {
-  const found = PIPELINES.find((p) => p.id === id);
+export function getPipelines(locale: Locale = "zh"): PipelineDefinition[] {
+  return locale === "en" ? PIPELINES_EN : PIPELINES;
+}
+
+export function getPipelineDefinition(id: PipelineId, locale: Locale = "zh"): PipelineDefinition {
+  const found = getPipelines(locale).find((p) => p.id === id);
   if (!found) {
     throw new Error(`Unknown pipeline: ${id}`);
   }
   return found;
-}
-
-export function initialBusState(pipelineId: PipelineId): BusState {
-  return { pipelineId, stepIndex: 0, status: "running", committedCount: 0 };
-}
-
-export function advanceBus(state: BusState): BusState {
-  if (state.status !== "running") {
-    return state;
-  }
-  const def = getPipelineDefinition(state.pipelineId);
-  const lastIndex = def.nodes.length - 1;
-  const nextIndex = Math.min(state.stepIndex + 1, lastIndex);
-
-  if (nextIndex === lastIndex) {
-    if (def.approvalPrompt) {
-      return { ...state, stepIndex: nextIndex, status: "awaiting-confirmation" };
-    }
-    return { ...state, stepIndex: nextIndex, status: "done" };
-  }
-
-  return { ...state, stepIndex: nextIndex, status: "running" };
-}
-
-export function confirmBusCommit(state: BusState): BusState {
-  if (state.status !== "awaiting-confirmation") {
-    return state;
-  }
-  return { ...state, status: "committed", committedCount: state.committedCount + 1 };
-}
-
-export function selectBusPipeline(pipelineId: PipelineId): BusState {
-  return initialBusState(pipelineId);
 }
