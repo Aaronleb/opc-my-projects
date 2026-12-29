@@ -35,7 +35,7 @@ async function main() {
   await toWebp(path.join(work, "rendered/widget.png"), "projects/academic-ai/images/widget-inject.webp", 1600, 82);
 
   await toWebp(path.join(work, "rendered/ad-board-showcase.png"), "projects/ad-platform/images/ad-board-showcase.webp", 1600, 82);
-  await toWebp(path.join(work, "rendered/posts-masked.png"), "projects/ad-platform/images/posts-live-masked.webp", 1600, 80);
+  await toWebp(path.join(work, "rendered/facebook-dpa-masked.png"), "projects/ad-platform/images/facebook-dpa-masked.webp", 1600, 80);
 
 }
 

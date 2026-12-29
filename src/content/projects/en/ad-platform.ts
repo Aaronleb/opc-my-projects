@@ -148,14 +148,14 @@ export const adPlatformContentEn: CaseStudyContent = {
     },
   ],
   archNote:
-    "Note: this case study shows the real product complexity of an enterprise collaboration platform and the reporting-query architecture. Homepage and architecture skeletons are masked redraws. The live Posts screenshot has sensitive fields replaced. QueryCompiler is an independent technical replica in a local `refactor` repo.",
+    "Note: this case study shows the real product complexity of an enterprise collaboration platform and the reporting-query architecture. Homepage and architecture skeletons are masked redraws. The live Meta DPA screenshot has sensitive fields replaced. QueryCompiler is an independent technical replica in a local `refactor` repo.",
   metricsDemo: true,
   gallery: [
     {
-      src: "/projects/ad-platform/images/posts-live-masked.webp",
-      alt: "Masked screenshot of the ads platform Posts page",
+      src: "/projects/ad-platform/images/facebook-dpa-masked.webp",
+      alt: "Masked screenshot of the ads platform Meta DPA product page",
       caption:
-        "Masked live Posts (authorized creator posts) screenshot: original layout and headers kept; creator names, post IDs, links, and operator accounts replaced with synthetic demo values.",
+        "Masked live Meta → Product (DPA) screenshot: original layout and table headers kept; platform branding, account details, SKU / Ad IDs, product names, and metrics replaced with synthetic demo values.",
       width: 1600,
       height: 1000,
       wide: true,

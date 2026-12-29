@@ -78,13 +78,13 @@ export const adPlatformContent: CaseStudyContent = {
       ],
     },
   ],
-  archNote: "说明：本案例展示企业级协作平台的真实产品复杂度与报表查询架构思路。首页与上方的架构骨架图为脱敏演示重绘，真实 Posts 截图已完成敏感信息替换；QueryCompiler 为个人本地 `refactor` 仓库中的独立技术复刻。",
+  archNote: "说明：本案例展示企业级协作平台的真实产品复杂度与报表查询架构思路。首页与上方的架构骨架图为脱敏演示重绘，真实 Meta DPA 截图已完成敏感信息替换；QueryCompiler 为个人本地 `refactor` 仓库中的独立技术复刻。",
   metricsDemo: true,
   gallery: [
     {
-      src: "/projects/ad-platform/images/posts-live-masked.webp",
-      alt: "广告投放平台 Posts 管理页脱敏截图",
-      caption: "真实后台 Posts（达人授权帖子）页面脱敏截图：已保留原平台布局与表头结构，将达人姓名、帖子 ID、链接及运营人员账号全部替换为虚构演示值。",
+      src: "/projects/ad-platform/images/facebook-dpa-masked.webp",
+      alt: "广告投放平台 Meta DPA 商品投放页脱敏截图",
+      caption: "真实后台 Meta → Product（DPA）页面脱敏截图：已保留原平台布局与表头结构，将平台品牌、账号信息、SKU / Ad ID、商品名称及指标全部替换为虚构演示值。",
       width: 1600,
       height: 1000,
       wide: true,
