@@ -1,0 +1,23 @@
+src/content/projects/en/ad-platform.ts
+  s_7ae5663ce6f388::t_7ab577729d1322 151,155-156,158
+src/content/projects/ad-platform.ts
+  s_7ae5663ce6f388::t_7ab577729d1322 81,85-87
+scripts/prepare-assets.mjs
+  s_7ae5663ce6f388::t_7ab577729d1322 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d4eeb03f099e17788e3610def195a9b53f6695b8",
+  "prompts": {},
+  "sessions": {
+    "s_7ae5663ce6f388": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bffc-009d-7722-beb1-89510f976a5e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
