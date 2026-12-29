@@ -1,0 +1,66 @@
+src/components/layout/SiteHeader.tsx
+  s_7ae5663ce6f388::t_16694ec48c77f6 5,40,46-50,55-56,58-63,65-70,77,102,104,107,118,121
+  s_7ae5663ce6f388::t_a9164abc9ed841 42-43,57,74,85,100
+  s_7ae5663ce6f388::t_ef366048ff8607 64
+src/components/layout/ContactSection.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 20,23,26,30-31,42-43,50-51,55-56,61-62,76,79-80,88,91-92,94,117,122
+src/components/layout/LanguageSwitcher.tsx
+  s_7ae5663ce6f388::t_16694ec48c77f6 33,46-49,51
+  s_7ae5663ce6f388::t_a9164abc9ed841 32,50
+src/components/layout/SiteFooter.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 14,20,23
+color-preview.html
+  s_7ae5663ce6f388::t_95c61bf1c6d09d 1235,1394
+  s_7ae5663ce6f388::t_5584966b64ae36 1813-1916
+  s_7ae5663ce6f388::t_666ffcb4df7c38 1464-1467,1469
+  s_7ae5663ce6f388::t_2641c177eddf81 11,38,46,76,84,114,122,152,160,190,198,202,1156,1192-1193
+  s_7ae5663ce6f388::t_9872940487cf31 1986-2029,2188-2189,2191
+  s_7ae5663ce6f388::t_5ab23943ef3059 205-357
+  s_7ae5663ce6f388::t_a7895fc1f81d7f 2109,2112,2117,2121-2134
+  s_7ae5663ce6f388::t_ecb7796feba085 1-10,12-37,39-45,47-75,77-83,85-113,115-121,123-151,153-159,161-189,191-197,199-201,203-204,358-1155,1157-1191,1194-1234,1236-1393,1395-1463,1468,1470-1677,1679,1681-1711,1713-1737,1739-1763,1765-1789,1791-1812,1917-1985,2030-2108,2110-2111,2113-2116,2118-2120,2135-2187,2190,2192-2222
+  s_7ae5663ce6f388::t_3703a91567a122 1678,1680,1712,1738,1764,1790
+src/components/case-study/ArchDiagram.tsx
+  s_7ae5663ce6f388::t_d74459eef9708a 76,81,95,101,108,141-142,145-146,149,158
+src/components/case-study/ScreenshotLightbox.tsx
+  s_7ae5663ce6f388::t_d74459eef9708a 70,94,123,142
+src/components/home/FlagshipGallery.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 12,14,34,112-113,155,158-160,163,181,187-189,193
+src/app/globals.css
+  s_7ae5663ce6f388::t_cf0808136bc523 4,6-25,48,146,161-162,177,193,217-218,237,241,269,312,320,344-345,356,472
+src/components/case-study/AdMetricsDemo.tsx
+  s_7ae5663ce6f388::t_d74459eef9708a 62,81,120,124,128,132,142,159
+src/components/layout/WechatCopyButton.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 25
+src/components/home/WorkShowcase.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 50,79
+src/components/hero/NodeInspector.tsx
+  s_7ae5663ce6f388::t_a0fe62ec453173 19,31,33,37,41-42,46,50
+src/components/case-study/SegmentSimulator.tsx
+  s_7ae5663ce6f388::t_d74459eef9708a 53,59,72
+src/app/icon.svg
+  s_7ae5663ce6f388::t_d74459eef9708a 2-6
+src/components/home/DeliveryProof.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 11
+src/components/hero/DeliveryBus.tsx
+  s_7ae5663ce6f388::t_a0fe62ec453173 131,139,141,143,166-167,176,178,197,220,222,224-225,237,248,250,252-253,268,270,272-273,285-286,310,312,314-315,317,328-329,331,335-336,353,355,360,370,372-373,391,414,423,428
+src/components/case-study/CaseLayout.tsx
+  s_7ae5663ce6f388::t_d74459eef9708a 77,87,143,147,229,235
+src/components/home/PhoneMockup.tsx
+  s_7ae5663ce6f388::t_482472f756e3cb 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6af71dc40f6c7c7c7ce2b338e0cd028d28cff480",
+  "prompts": {},
+  "sessions": {
+    "s_7ae5663ce6f388": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bffc-009d-7722-beb1-89510f976a5e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
