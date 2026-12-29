@@ -134,13 +134,13 @@ export const en: UiDictionary = {
     eyebrow: "About · How we can work together",
     heading: "Need to modernize a legacy system, or put AI to work in a real workflow?",
     chips: ["Remote collaboration", "Fixed-scope delivery", "Ongoing technical advisory"],
+    cardEyebrow: "Start a conversation",
     cardTitle: "Tell me about the business problem",
     cardIntro:
       "Send a short note on the current system or what you want to build. I can first help judge the path and whether it is feasible.",
-    placeholderTitle: "Contact details not published yet",
+    placeholderTitle: "Direct contact details are not public yet",
     placeholderBody:
-      "Add a WeChat ID, email, and QR image path in contactConfig inside src/data/site.ts. Copy, mailto, and QR actions will appear here automatically.",
-    sendEmail: "Send email",
+      "WeChat, email, and QR contact are not published yet. You can explore projects and engineering notes on GitHub in the meantime.",
     qrAlt: "Aaron Lee WeChat QR code",
     qrHint: "Scan in WeChat and mention “project” in the request.",
     githubLabel: "Public GitHub profile",

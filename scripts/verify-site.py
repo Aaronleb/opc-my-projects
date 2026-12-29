@@ -88,8 +88,33 @@ def run_checks(base_url: str) -> list[str]:
             and max(f["h"] for f in gallery_frames) - min(f["h"] for f in gallery_frames) < 1
         )
         check(same_frame_size, f"home showcase uses four equal media frames ({gallery_frames})")
-        check(page.locator('a[href^="mailto:"]').count() == 0, "no fake mailto links when contact unconfigured")
-        check(page.get_by_test_id("contact-placeholder").is_visible(), "honest contact config placeholder visible")
+        contact_text = page.locator("#contact").inner_text()
+        check(
+            page.locator('#contact a[href="mailto:baoer.lee@foxmail.com"]').count() == 1,
+            "configured email contact link is present",
+        )
+        check(
+            page.locator('#contact a[href="tel:18514254573"]').count() == 1,
+            "configured phone contact link is present",
+        )
+        check(
+            "baoer.lee@foxmail.com" in contact_text and "185 1425 4573" in contact_text,
+            "configured email and phone are visible",
+        )
+        email_link_text = page.locator('#contact a[href="mailto:baoer.lee@foxmail.com"]').inner_text()
+        phone_link_text = page.locator('#contact a[href="tel:18514254573"]').inner_text()
+        check(
+            "发邮件" not in email_link_text and "拨打电话" not in phone_link_text,
+            "contact rows render without extra action buttons",
+        )
+        check(
+            page.locator('#contact a[href="https://github.com/Aaronleb"]').count() == 0,
+            "contact card does not link to the GitHub profile",
+        )
+        check(
+            page.get_by_test_id("contact-placeholder").count() == 0,
+            "contact placeholder hidden once channels are configured",
+        )
 
         page.get_by_test_id("bus-confirm").wait_for(state="visible", timeout=12000)
         page.screenshot(path=str(SHOT_DIR / "hero-bus-awaiting.png"))

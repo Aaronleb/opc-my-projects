@@ -86,11 +86,11 @@ export interface UiDictionary {
     eyebrow: string;
     heading: string;
     chips: [string, string, string];
+    cardEyebrow: string;
     cardTitle: string;
     cardIntro: string;
     placeholderTitle: string;
     placeholderBody: string;
-    sendEmail: string;
     qrAlt: string;
     qrHint: string;
     githubLabel: string;

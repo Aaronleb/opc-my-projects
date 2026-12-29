@@ -3,21 +3,23 @@ import type { Locale } from "@/i18n/locale";
 export interface ContactConfig {
   wechat: string;
   email: string;
+  phone: string;
   qrImage: string;
 }
 
 export interface ContactChannel {
-  type: "wechat" | "email";
+  type: "wechat" | "email" | "phone";
   label: string;
   value: string;
   href?: string;
 }
 
-// 上线前在这里填入真实微信号、个人邮箱与二维码路径（如 "/contact/qr.webp"）。
-// 保持空字符串时，页面不会展示任何虚假联系方式。
+// 上线前在这里填入真实微信号、个人邮箱、联系电话与二维码路径（如 "/contact/qr.webp"）。
+// 保持空字符串的项不会展示，页面也不会生成虚假的联系方式。
 export const contactConfig: ContactConfig = {
   wechat: "",
-  email: "",
+  email: "baoer.lee@foxmail.com",
+  phone: "18514254573",
   qrImage: "",
 };
 
@@ -77,6 +79,19 @@ export function resolveContactChannels(
       label: locale === "en" ? "Email" : "商务邮箱",
       value: email,
       href: `mailto:${email}`,
+    });
+  }
+  const phone = contact.phone.trim();
+  if (phone) {
+    const normalizedPhone = phone.replace(/[^\d+]/g, "");
+    const displayPhone = /^1\d{10}$/.test(normalizedPhone)
+      ? `${normalizedPhone.slice(0, 3)} ${normalizedPhone.slice(3, 7)} ${normalizedPhone.slice(7)}`
+      : phone;
+    channels.push({
+      type: "phone",
+      label: locale === "en" ? "Phone" : "联系电话",
+      value: displayPhone,
+      href: `tel:${normalizedPhone}`,
     });
   }
   return channels;

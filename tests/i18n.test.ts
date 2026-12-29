@@ -78,10 +78,16 @@ describe("localized content completeness", () => {
 
   it("localizes contact labels without inventing contact values", () => {
     const channels = resolveContactChannels(
-      { wechat: "real-wechat-id", email: "dev@example.com", qrImage: "" },
+      { wechat: "real-wechat-id", email: "dev@example.com", phone: "18514254573", qrImage: "" },
       "en",
     );
     expect(channels[0]).toMatchObject({ type: "wechat", label: "WeChat ID", value: "real-wechat-id" });
     expect(channels[1]).toMatchObject({ type: "email", label: "Email", href: "mailto:dev@example.com" });
+    expect(channels[2]).toMatchObject({
+      type: "phone",
+      label: "Phone",
+      value: "185 1425 4573",
+      href: "tel:18514254573",
+    });
   });
 });
