@@ -51,11 +51,11 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
   const ads = projects[3]!;
 
   return (
-    <section id="cases" aria-labelledby="cases-heading" className="mx-auto max-w-[1240px] px-5 pb-12 sm:px-7 lg:px-12">
+    <section id="flagship" aria-labelledby="flagship-heading" className="mx-auto max-w-[1240px] px-5 pb-12 sm:px-7 lg:px-12">
       <div className="pt-8 lg:pt-12">
         <div className="h-px bg-line scroll-line-grow" />
         <div className="mt-12 lg:mt-16">
-          <h2 id="cases-heading" className="text-[32px] font-semibold tracking-tight text-ink sm:text-4xl lg:text-[42px]">
+          <h2 id="flagship-heading" className="text-[32px] font-semibold tracking-tight text-ink sm:text-4xl lg:text-[42px]">
             {dict.cases.heading}
           </h2>
           <p className="mt-4 max-w-[38em] text-base leading-relaxed text-muted">{dict.cases.intro}</p>

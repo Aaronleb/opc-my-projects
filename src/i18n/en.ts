@@ -17,8 +17,6 @@ export const en: UiDictionary = {
     close: "Close",
   },
   hero: {
-    line1: "Turn vague requirements",
-    line2: "into systems that actually run.",
     summarySuffix: "Available for remote collaboration and fixed-scope project delivery.",
     ctaPrimary: "Discuss a project",
     ctaSecondary: "View case studies",
@@ -27,6 +25,13 @@ export const en: UiDictionary = {
       "From PRD and prototype through production launch",
       "Zero-downtime rebuilds and production AI agents",
     ],
+  },
+  workShowcase: {
+    role: "Independent full-stack engineer / systems architect",
+    galleryAria: "Flagship delivery projects",
+    demoHeading: "Delivery floor: click through a real workflow",
+    demoIntro:
+      "A local interactive demo with no live database. Click any node to inspect its input and output; every write-back requires human approval.",
   },
   cases: {
     heading: "Selected case studies",
@@ -263,7 +268,7 @@ export const en: UiDictionary = {
     exclusionTag: "Coupon in last 30 days",
   },
   metadata: {
-    titleDefault: "Aaron Lee · Turn vague requirements into systems that actually run",
+    titleDefault: "Aaron Lee · Selected work and delivery cases",
     titleTemplate: "%s | Aaron Lee Portfolio",
     description:
       "Aaron Lee's portfolio: 10+ years of full-stack engineering and system architecture. Remote collaboration and project delivery for legacy rebuilds, production AI agents, branded mini-program stores, and complex reporting systems.",

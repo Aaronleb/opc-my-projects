@@ -17,12 +17,16 @@ export interface UiDictionary {
     close: string;
   };
   hero: {
-    line1: string;
-    line2: string;
     summarySuffix: string;
     ctaPrimary: string;
     ctaSecondary: string;
     bullets: [string, string, string];
+  };
+  workShowcase: {
+    role: string;
+    galleryAria: string;
+    demoHeading: string;
+    demoIntro: string;
   };
   cases: {
     heading: string;

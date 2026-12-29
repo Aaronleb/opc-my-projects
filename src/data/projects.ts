@@ -17,6 +17,8 @@ export interface ProjectMeta {
   roleLabel: string;
   headline: string;
   summary: string;
+  cardLabel: string;
+  cardSummary: string;
   tags: string[];
   stack: string[];
   heroImage: string;
@@ -35,6 +37,8 @@ export const projects: ProjectMeta[] = [
     headline: "不止能下单的酒品牌商城：把来源追踪、客户画像与企微运营串成闭环",
     summary:
       "基于 Spring Boot 3 与 uni-app 一套代码输出微信小程序和 H5，配套品牌运营后台。覆盖礼赠购物流程、动态客户画像、标签组合筛选、积分兑券事务回滚与企微外部联系人同步。",
+    cardLabel: "品牌私域商城",
+    cardSummary: "礼赠隔离、标签圈选与企微运营闭环。",
     tags: ["uni-app 双端", "私域会员运营", "企微联动", "Spring Boot 3"],
     stack: ["Java 17", "Spring Boot 3.5", "uni-app (Vue 3)", "MySQL / Redis", "Vue 3 + Element Plus"],
     heroImage: "/projects/atelier-mall/images/phone-home.webp",
@@ -51,6 +55,8 @@ export const projects: ProjectMeta[] = [
     headline: "在老系统正常营业的同时，把 ThinkPHP 教务系统逐模块换成 Java 现代架构",
     summary:
       "不中断业务、新老系统共用同一数据库逐模块灰度替换 ThinkPHP 3.2，完成 Spring Boot 3 + Vue 3 教务管理端与微信小程序「蓝色海盐」升级，并用架构守护与自动化测试守住质量底线。",
+    cardLabel: "不停机重构",
+    cardSummary: "ThinkPHP 到 Java，业务零中断迁移。",
     tags: ["不停机重构", "新老共库切换", "微信小程序", "质量门禁"],
     stack: ["Java 17", "Spring Boot 3.3", "Vue 3 + Vben Admin", "MySQL 8", "uni-app 小程序"],
     heroImage: "/projects/mingrui-edu/images/web-admin-clean.webp",
@@ -67,6 +73,8 @@ export const projects: ProjectMeta[] = [
     headline: "嵌进教务系统里干活的 AI 助手：懂权限、会调工具，关键落库必须人审点头",
     summary:
       "自研轻量六概念 Agent Harness 运行时，把顾问、教师、教务场景封装成可插拔 Pack。支持自然语言单节与批量排课（单次上限 100 节），整批冲突复检后生成草稿，经教务本人确认才写入业务系统。",
+    cardLabel: "AI Agent 落地",
+    cardSummary: "批量排课冲突检测，人审确认才落库。",
     tags: ["Agent Harness", "人审写回", "防越权 Guard", "评测与反馈闭环"],
     stack: ["Node.js ESM", "SSE 流式交互", "自研 Harness Runtime", "Java 排课接口集成", "意图回归评测"],
     heroImage: "/projects/mr-harness/images/workbench-real.webp",
@@ -83,6 +91,8 @@ export const projects: ProjectMeta[] = [
     headline: "支撑四大海外渠道的多层级广告投放与高密度指标报表系统",
     summary:
       "覆盖广告账户、Campaign、Ad Set、Ad、素材与达人授权帖子的多层级管理，支持自定义指标列、维度拆分、跨币种消耗与转化成本分析，以及面向多源数据的参数化安全查询编译。",
+    cardLabel: "复杂数据后台",
+    cardSummary: "四渠道报表统一口径，筛选实时重算。",
     tags: ["四大海外渠道", "多维指标报表", "自定义列与导出", "查询编译重构"],
     stack: ["React / Vue 前端工程", "多维表格与虚拟滚动", "跨媒体指标口径", "参数化 SQL 编译"],
     heroImage: "/projects/ad-platform/images/ad-board-showcase.webp",

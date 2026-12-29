@@ -62,6 +62,8 @@ p {
 }
 
 #cases,
+#demo,
+#flagship,
 #services,
 #delivery,
 #about,
@@ -104,10 +106,6 @@ p {
 }
 
 /* ---------- Hero entrance (final state by default; motion opt-in) ---------- */
-@keyframes hero-line-up {
-  from { transform: translate3d(0, 112%, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
 @keyframes hero-fade-up {
   from { transform: translate3d(0, 16px, 0); }
   to { transform: none; }
@@ -121,24 +119,7 @@ p {
   to { transform: translateX(320%) skewX(-20deg); }
 }
 
-.hero-line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.hero-line-inner {
-  display: block;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .hero-line-1 { animation: hero-line-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both; }
-  .hero-line-2 { animation: hero-line-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
-  .hero-fade-up { animation: hero-fade-up 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .hero-fade-1 { animation-delay: 0.2s; }
-  .hero-fade-2 { animation-delay: 0.3s; }
-  .hero-fade-3 { animation-delay: 0.4s; }
   .bus-stage-enter { animation: bus-stage-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
 }
 
@@ -328,6 +309,18 @@ p {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
 }
 
+/* ---------- Work-first gallery ---------- */
+.work-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-card-media img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-card:hover { transform: translateY(-6px); }
+  .work-card:hover .work-card-media img { transform: scale(1.035); }
+}
+
 /* ---------- Interactive 3D phone coverflow ---------- */
 .phone-showcase-stage {
   position: relative;
@@ -472,6 +465,10 @@ p {
   .rail-comet { display: none; }
   .bus-node-card {
     transform: none !important;
+  }
+  .work-card,
+  .work-card-media img {
+    transition: none;
   }
   .spotlight-lift:hover {
     transform: none;

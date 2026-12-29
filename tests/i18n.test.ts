@@ -44,8 +44,10 @@ describe("locale routing helpers", () => {
 describe("localized content completeness", () => {
   it("exposes English metadata, name, and dictionaries", () => {
     expect(getSiteCopy("en").displayName).toBe("Aaron Lee");
-    expect(getDictionary("en").hero.line2).toMatch(/systems that actually run/i);
-    expect(getDictionary("zh").hero.line1).toContain("把模糊的需求");
+    expect(getDictionary("en").workShowcase.role).toMatch(/systems architect/i);
+    expect(getDictionary("zh").workShowcase.role).toContain("系统架构");
+    expect(getDictionary("zh").metadata.titleDefault).toContain("作品集");
+    expect(getDictionary("zh").metadata.titleDefault).not.toContain("把模糊的需求");
   });
 
   it("translates all four flagship projects and case studies", () => {
@@ -58,6 +60,8 @@ describe("localized content completeness", () => {
     ]);
     for (const project of english) {
       expect(project.name).toBeTruthy();
+      expect(project.cardLabel).toBeTruthy();
+      expect(project.cardSummary).toBeTruthy();
       expect(getCaseStudy(project.slug, "en")?.problems.length).toBeGreaterThan(0);
       expect(getCaseStudy(project.slug, "zh")?.slug).toBe(project.slug);
     }

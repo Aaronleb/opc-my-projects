@@ -68,7 +68,10 @@ def run_checks(base_url: str) -> list[str]:
         page.set_default_timeout(10000)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(f"{base_url}/", wait_until="networkidle")
-        check("把模糊的需求" in page.locator("h1").inner_text(), "hero headline renders")
+        check(
+            "李朝阳" in page.locator("h1").inner_text() and "把模糊的需求" not in page.content(),
+            "work-first identity heading renders and old hero tagline is removed",
+        )
         check(page.locator('a[href^="mailto:"]').count() == 0, "no fake mailto links when contact unconfigured")
         check(page.get_by_test_id("contact-placeholder").is_visible(), "honest contact config placeholder visible")
 
@@ -152,8 +155,8 @@ def run_checks(base_url: str) -> list[str]:
         rp.get_by_test_id("bus-step").wait_for(state="visible", timeout=5000)
         rp.wait_for_timeout(1500)
         check(rp.get_by_test_id("bus-step").is_visible(), "reduced motion pauses auto-timer and offers manual step")
-        hero_transform = rp.locator(".hero-line-inner").first.evaluate("el => getComputedStyle(el).transform")
-        check(hero_transform == "none", f"reduced motion keeps hero lines in final visible state ({hero_transform})")
+        media_transform = rp.locator(".work-card-media img").first.evaluate("el => getComputedStyle(el).transform")
+        check(media_transform == "none", f"reduced motion keeps work gallery media in final state ({media_transform})")
         rctx.close()
 
         # Detail pages deep interactions

@@ -24,7 +24,7 @@ export const contactConfig: ContactConfig = {
 export const siteConfig = {
   name: "李朝阳",
   englishName: "Zhaoyang Li",
-  tagline: "把模糊的需求，做成跑起来的系统。",
+  tagline: "独立全栈工程师 · 作品与交付案例",
   summary:
     "10+ 年全栈与系统架构经验，帮企业落地传统系统重构、AI Agent 业务应用、品牌小程序商城与复杂数据后台。",
   githubUrl: "https://github.com/Aaronleb",
@@ -39,7 +39,7 @@ export function getSiteCopy(locale: Locale = "zh") {
     return {
       displayName: "Aaron Lee",
       secondaryName: "李朝阳",
-      tagline: "Turn vague requirements into systems that actually run.",
+      tagline: "Independent full-stack engineer · selected work and delivery cases",
       summary:
         "10+ years of full-stack and system architecture experience, helping teams ship legacy rebuilds, production AI agents, branded mini-program stores, and complex reporting backends.",
       adRoleLabel: "Enterprise collaboration product · campaign management and cross-channel reporting",

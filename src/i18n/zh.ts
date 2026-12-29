@@ -17,8 +17,6 @@ export const zh: UiDictionary = {
     close: "关闭",
   },
   hero: {
-    line1: "把模糊的需求，",
-    line2: "做成跑起来的系统。",
     summarySuffix: "支持远程技术合作与项目制独立交付。",
     ctaPrimary: "直接聊需求",
     ctaSecondary: "看交付案例",
@@ -27,6 +25,13 @@ export const zh: UiDictionary = {
       "从 PRD 原型到部署上线全流程",
       "老系统不停机重构与 AI 业务落地",
     ],
+  },
+  workShowcase: {
+    role: "独立全栈工程师 / 系统架构",
+    galleryAria: "旗舰交付项目",
+    demoHeading: "交付现场：点一遍业务链路怎么跑起来",
+    demoIntro:
+      "本地交互演示，不连接线上业务库。点击任意节点可查看每一步的输入输出，涉及写回的操作必须经人审确认。",
   },
   cases: {
     heading: "精选交付案例",
@@ -252,7 +257,7 @@ export const zh: UiDictionary = {
     exclusionTag: "30天内已领券",
   },
   metadata: {
-    titleDefault: "李朝阳 · 把模糊的需求，做成跑起来的系统",
+    titleDefault: "李朝阳 · 作品集与交付案例",
     titleTemplate: "%s | 李朝阳作品集",
     description:
       "李朝阳个人作品集：10+ 年全栈与系统架构经验，提供老系统重构、AI Agent 业务落地、品牌小程序商城与复杂数据报表系统的远程技术合作与项目制交付。",

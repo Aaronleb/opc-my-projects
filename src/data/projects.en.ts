@@ -17,6 +17,8 @@ export const projectsEn: ProjectMeta[] = [
       "More than a checkout page: source tracking, customer profiles, and WeCom operations in one loop",
     summary:
       "One Spring Boot 3 and uni-app codebase ships both a WeChat mini program and H5 storefront, plus a brand operations console. Covers gift checkout, dynamic customer profiles, tag-combination filters, points-to-coupon transactions with rollback, and WeCom external-contact sync.",
+    cardLabel: "Brand commerce",
+    cardSummary: "Gifting privacy, tag segments, and WeCom operations in one loop.",
     tags: ["uni-app dual client", "Member operations", "WeCom sync", "Spring Boot 3"],
     stack: ["Java 17", "Spring Boot 3.5", "uni-app (Vue 3)", "MySQL / Redis", "Vue 3 + Element Plus"],
     heroImage: "/projects/atelier-mall/images/phone-home.webp",
@@ -34,6 +36,8 @@ export const projectsEn: ProjectMeta[] = [
       "Replace a ThinkPHP academic system module by module while the school keeps running",
     summary:
       "No business freeze: the PHP and Java systems share one database while ThinkPHP 3.2 is replaced module by module. Delivered a Spring Boot 3 + Vue 3 admin, upgraded the Sea Salt WeChat mini program, and held the quality line with architecture guards and automated tests.",
+    cardLabel: "Zero-downtime rebuild",
+    cardSummary: "ThinkPHP to Java without interrupting school operations.",
     tags: ["Zero-downtime rebuild", "Shared-database cutover", "WeChat mini program", "Quality gates"],
     stack: ["Java 17", "Spring Boot 3.3", "Vue 3 + Vben Admin", "MySQL 8", "uni-app mini program"],
     heroImage: "/projects/mingrui-edu/images/web-admin-clean.webp",
@@ -51,6 +55,8 @@ export const projectsEn: ProjectMeta[] = [
       "An AI assistant that works inside the academic system: it respects permissions, calls tools, and waits for a human before writing",
     summary:
       "A lightweight six-concept Agent Harness runtime that packages advisor, teacher, and academic-ops scenarios as pluggable packs. Supports natural-language single and batch scheduling (up to 100 lessons), rechecks the whole batch for conflicts, then writes only after the academic owner confirms.",
+    cardLabel: "Production AI agent",
+    cardSummary: "Batch conflict checks with human-approved writes.",
     tags: ["Agent Harness", "Human-reviewed writes", "Guard against privilege abuse", "Eval and feedback loop"],
     stack: ["Node.js ESM", "SSE streaming UI", "Custom Harness Runtime", "Java scheduling APIs", "Intent regression evals"],
     heroImage: "/projects/mr-harness/images/workbench-real.webp",
@@ -68,6 +74,8 @@ export const projectsEn: ProjectMeta[] = [
       "Multi-level campaign management and dense metric reporting across four overseas ad channels",
     summary:
       "Covers ad accounts, campaigns, ad sets, ads, creatives, and authorized creator posts. Supports custom metric columns, dimension breakdowns, cross-currency spend and conversion-cost analysis, and parameterized query compilation over multi-source data.",
+    cardLabel: "Complex reporting",
+    cardSummary: "One metric model across four channels with live recalculation.",
     tags: ["Four overseas channels", "Multi-metric reports", "Custom columns and export", "Query compiler rebuild"],
     stack: ["React / Vue frontend", "Dense tables and virtual scroll", "Cross-channel metric definitions", "Parameterized SQL compilation"],
     heroImage: "/projects/ad-platform/images/ad-board-showcase.webp",

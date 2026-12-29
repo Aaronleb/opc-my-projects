@@ -469,7 +469,7 @@ tr.sum td {{ background: #F1F5FB; font-weight: 700; color: #111827; }}
 """
 
 OG_ITEMS = [
-    ("default.png", "李朝阳的个人作品集", "把模糊的需求，做成跑起来的系统。", "系统重构 · AI Agent 落地 · 小程序商城 · 跨媒体报表"),
+    ("default.png", "李朝阳的个人作品集", "独立全栈工程师 · 四个真实项目的交付记录", "系统重构 · AI Agent 落地 · 小程序商城 · 跨媒体报表"),
     ("atelier-mall.png", "杯间酒里品牌直营商城", "一套代码出小程序与 H5，把私域会员与企微运营串成闭环", "Spring Boot 3 · uni-app Vue 3 · 会员画像 · 企微联动"),
     ("mingrui-edu.png", "明睿教育管理系统重构", "不停机、共数据库，把老教务系统逐模块升级为 Java 架构", "ThinkPHP → Spring Boot 3 · Vue 3 · 微信小程序"),
     ("mr-harness.png", "mr-harness 小睿教务 AI 助手", "懂权限、会调工具，关键业务写入必须人审通过才落库", "Agent Harness · 批量排课冲突检测 · 防越权与评测"),
