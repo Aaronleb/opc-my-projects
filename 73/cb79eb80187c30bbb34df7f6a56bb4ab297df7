@@ -1,0 +1,98 @@
+src/components/home/WorkShowcase.tsx
+  s_7ae5663ce6f388::t_1ce49729cb6f21 1,15,19-22,72,79
+  s_7ae5663ce6f388::t_911b48c64f4034 8-10,14
+src/content/projects/brand-mall.ts
+  s_7ae5663ce6f388::t_fc03962a6aa522 3-111
+src/components/case-study/CaseLayout.tsx
+  s_7ae5663ce6f388::t_911b48c64f4034 79-81
+src/data/projects.en.ts
+  s_7ae5663ce6f388::t_911b48c64f4034 11-13,24-27,30-32,38,43-46,49-51,62-65,84,116-117,125-126,134-135,153
+src/i18n/zh.ts
+  s_7ae5663ce6f388::t_8f4bfd72fdde51 47-48,50-51,53,61-62,64,70,88-89,97,102,106-107
+  s_7ae5663ce6f388::t_f70283eb2dad6a 86
+src/components/hero/pipelines.en.ts
+  s_7ae5663ce6f388::t_8f4bfd72fdde51 7,265,337
+src/content/projects/en/academic-ai.ts
+  s_7ae5663ce6f388::t_6d81d706e4c572 168
+  s_7ae5663ce6f388::t_fc03962a6aa522 3-139,171-210
+tests/i18n.test.ts
+  s_7ae5663ce6f388::t_f70283eb2dad6a 18,21,30-31,37-38,56-58
+docs/superpowers/specs/2026-12-23-portfolio-showcase-design.md
+  s_7ae5663ce6f388::t_10802bc4d9c7ba 45,85
+  s_7ae5663ce6f388::t_69fecf0379d690 220,227,232
+  s_7ae5663ce6f388::t_d3e4c3d8e05bae 22-25,97,103-104,121,124,130,145-147,157,160,163,166-167,169,172-173,175,183-185,189,211,219,221-222,231,256,288,295,305
+  s_7ae5663ce6f388::t_7247b189a0de94 226
+scripts/capture-live-shots.py
+  s_7ae5663ce6f388::t_2ace0009ca8f2f 19
+  s_7ae5663ce6f388::t_9b048e10019f3b 2,20-22,25,31,34,67,78,80,90,127-128,138,237,248-249,253
+scripts/verify-site.py
+  s_7ae5663ce6f388::t_1ce49729cb6f21 75-78,81-90
+  s_7ae5663ce6f388::t_3ce97b3d2322c6 130
+  s_7ae5663ce6f388::t_f70283eb2dad6a 15,79-80,112,146,184-200,235
+src/content/projects/index.ts
+  s_7ae5663ce6f388::t_911b48c64f4034 4-6,8-10,14-16,21-23
+tests/base-path.test.ts
+  s_7ae5663ce6f388::t_f70283eb2dad6a 17,25-26
+scripts/audit-content.mjs
+  s_7ae5663ce6f388::t_f70283eb2dad6a 37-47
+src/i18n/en.ts
+  s_7ae5663ce6f388::t_f70283eb2dad6a 95
+  s_7ae5663ce6f388::t_8f4bfd72fdde51 47-48,50-51,53,61-62,64,79,97-98,106,115
+README.md
+  s_7ae5663ce6f388::t_9b048e10019f3b 63-65,71-72,76
+  s_7ae5663ce6f388::t_d3e4c3d8e05bae 62
+scripts/prepare-assets.mjs
+  s_7ae5663ce6f388::t_a3c02a0364237b 26-29,31-32,34-35,38
+  s_7ae5663ce6f388::t_3aef1e4e8a9824 39
+src/content/projects/academic-admin.ts
+  s_7ae5663ce6f388::t_8f4bfd72fdde51 87
+  s_7ae5663ce6f388::t_fc03962a6aa522 3-60,90-110
+src/components/hero/pipelines.ts
+  s_7ae5663ce6f388::t_8f4bfd72fdde51 23,260,323
+docs/superpowers/plans/2026-12-23-portfolio-showcase.md
+  s_7ae5663ce6f388::t_69fecf0379d690 20,161,233
+  s_7ae5663ce6f388::t_d3e4c3d8e05bae 16,103,137,140,146,150-152,154-155,158,167-168,184,212,217-218
+  s_7ae5663ce6f388::t_7247b189a0de94 223
+  s_7ae5663ce6f388::t_10802bc4d9c7ba 15
+ui-preview.html
+  s_7ae5663ce6f388::t_28d4456baf58ac 1227,1348,1409-1410,1413-1419,1470,1484,1488,1491,1514,1520,1522,1592,1596,1598,1608,1610
+  s_7ae5663ce6f388::t_1ce49729cb6f21 1040,1047,1050-1052,1607,1609,1611
+  s_7ae5663ce6f388::t_d8dc660b4a5296 1053
+  s_7ae5663ce6f388::t_5f57fe1026da23 1276-1277,1280-1282,1287-1288,1291-1293,1394,1401-1404,1516,1519,1525,1530-1535,1590
+  s_7ae5663ce6f388::t_2205bf3c50fc7d 1405-1408
+  s_7ae5663ce6f388::t_8d482aea45c652 1612
+tests/site.test.ts
+  s_7ae5663ce6f388::t_f70283eb2dad6a 30-32,39
+src/components/home/FlagshipGallery.tsx
+  s_7ae5663ce6f388::t_911b48c64f4034 97,117,148
+src/content/projects/en/brand-mall.ts
+  s_7ae5663ce6f388::t_fc03962a6aa522 3-178
+src/content/projects/en/academic-admin.ts
+  s_7ae5663ce6f388::t_fc03962a6aa522 3-92,164-192
+  s_7ae5663ce6f388::t_8f4bfd72fdde51 161
+src/data/projects.ts
+  s_7ae5663ce6f388::t_911b48c64f4034 10,32-34,44-47,50-52,57,62-65,68-70,80-83,101,150-151,157-158,164-165,186
+scripts/render-static-shots.py
+  s_7ae5663ce6f388::t_8391afb02c4e43 85,94,111-113,135,147-148,162,176,224-230,238,250,309,408,435,811-813
+  s_7ae5663ce6f388::t_fc5055c37c6708 471-808
+  s_7ae5663ce6f388::t_a3c02a0364237b 852-854,858-860
+src/content/projects/academic-ai.ts
+  s_7ae5663ce6f388::t_fc03962a6aa522 3-76,91-113
+  s_7ae5663ce6f388::t_6d81d706e4c572 88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "73cb79eb80187c30bbb34df7f6a56bb4ab297df7",
+  "prompts": {},
+  "sessions": {
+    "s_7ae5663ce6f388": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bffc-009d-7722-beb1-89510f976a5e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
