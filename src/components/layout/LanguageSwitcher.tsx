@@ -29,8 +29,8 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     <div
       role="group"
       aria-label={locale === "en" ? "Language" : "语言"}
-      className={`inline-flex items-center rounded-lg border border-line bg-surface p-0.5 ${
-        compact ? "text-xs" : "text-sm"
+      className={`inline-flex items-center rounded-full bg-surface-muted p-0.5 ${
+        compact ? "text-[11px]" : "text-xs"
       }`}
     >
       {OPTIONS.map((option) => {
@@ -43,8 +43,12 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
             lang={option.hrefLang}
             aria-current={active ? "page" : undefined}
             onClick={(event) => handleClick(event, option.locale)}
-            className={`rounded-md px-2.5 py-1.5 font-semibold transition-colors ${
-              active ? "bg-ink text-white" : "text-muted hover:text-ink"
+            className={`inline-flex items-center justify-center rounded-full px-2.5 font-semibold transition-all duration-200 ${
+              compact ? "h-7" : "h-8"
+            } ${
+              active
+                ? "bg-surface text-ink shadow-[0_2px_8px_rgba(8,34,38,0.14)] ring-1 ring-ink/5"
+                : "text-muted hover:bg-white/55 hover:text-ink"
             }`}
           >
             {option.label}

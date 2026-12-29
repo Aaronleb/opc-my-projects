@@ -47,7 +47,7 @@ export function WorkShowcase({ locale }: { locale: Locale }) {
             <a
               href="#contact"
               data-magnetic
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#183DBF]"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
             >
               {dict.hero.ctaPrimary}
             </a>
@@ -76,7 +76,7 @@ export function WorkShowcase({ locale }: { locale: Locale }) {
               >
                 <div
                   data-spotlight
-                  className="work-card-media relative aspect-[4/3] overflow-hidden rounded-[20px] border border-ink/10 bg-surface shadow-[0_22px_45px_-30px_rgba(14,20,18,0.55)]"
+                  className="work-card-media relative aspect-[4/3] overflow-hidden rounded-[20px] border border-ink/10 bg-surface shadow-[0_22px_45px_-30px_rgba(8,34,38,0.55)]"
                 >
                   <img
                     src={withBasePath(project.heroImage)}

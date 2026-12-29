@@ -73,12 +73,12 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
         >
           <defs>
             <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#1F49E0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="var(--color-accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </marker>
           </defs>
 
           {layerLabels.map((lbl) => (
-            <text key={lbl.text} x={14} y={lbl.y + 5} fontSize="12.5" fontWeight={600} fill="#152321">
+            <text key={lbl.text} x={14} y={lbl.y + 5} fontSize="12.5" fontWeight={600} fill="var(--color-ink)">
               {lbl.text}
             </text>
           ))}
@@ -92,20 +92,20 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
             const midY = (y1 + y2) / 2;
             return (
               <g key={`conn-${li}`}>
-                <line x1={fromBoxes[0]!.x + fromBoxes[0]!.w / 2} y1={y1} x2={fromBoxes[0]!.x + fromBoxes[0]!.w / 2} y2={midY} stroke="#CBD5D1" strokeWidth={1.5} />
+                <line x1={fromBoxes[0]!.x + fromBoxes[0]!.w / 2} y1={y1} x2={fromBoxes[0]!.x + fromBoxes[0]!.w / 2} y2={midY} stroke="var(--color-line)" strokeWidth={1.5} />
                 <line
                   x1={fromBoxes[0]!.x + fromBoxes[0]!.w / 2}
                   y1={midY}
                   x2={toBoxes[toBoxes.length - 1]!.x + toBoxes[toBoxes.length - 1]!.w / 2}
                   y2={midY}
-                  stroke="#1F49E0"
+                  stroke="var(--color-accent)"
                   strokeOpacity={li === activeBox.layerIndex || li === activeBox.layerIndex - 1 ? 1 : 0.28}
                   strokeWidth={li === activeBox.layerIndex ? 2.2 : 1.4}
                   className={li === activeBox.layerIndex ? "arch-dash-active" : ""}
                   strokeDasharray="5 4"
                 />
                 {toBoxes.map((tb) => (
-                  <line key={`arr-${li}-${tb.key}`} x1={tb.x + tb.w / 2} y1={midY} x2={tb.x + tb.w / 2} y2={y2 - 4} stroke="#1F49E0" strokeWidth={1.6} markerEnd="url(#arch-arrow)" />
+                  <line key={`arr-${li}-${tb.key}`} x1={tb.x + tb.w / 2} y1={midY} x2={tb.x + tb.w / 2} y2={y2 - 4} stroke="var(--color-accent)" strokeWidth={1.6} markerEnd="url(#arch-arrow)" />
                 ))}
               </g>
             );
@@ -138,15 +138,15 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
                   width={b.w}
                   height={boxH}
                   rx={12}
-                  fill={isActive ? "#E6ECFC" : "#F6F8F7"}
-                  stroke={isActive ? "#1F49E0" : "#D5DBD8"}
+                  fill={isActive ? "var(--color-accent-soft)" : "var(--color-surface-soft)"}
+                  stroke={isActive ? "var(--color-accent)" : "var(--color-line)"}
                   strokeWidth={isActive ? 2.2 : 1.2}
                 />
-                <rect x={b.x} y={b.y} width={4} height={boxH} rx={2} fill={isActive ? "#1F49E0" : "#152321"} fillOpacity={isActive ? 1 : 0.65} />
-                <text x={b.x + 16} y={b.y + 32} fontSize="14.5" fontWeight={600} fill="#152321">
+                <rect x={b.x} y={b.y} width={4} height={boxH} rx={2} fill={isActive ? "var(--color-accent)" : "var(--color-ink)"} fillOpacity={isActive ? 1 : 0.65} />
+                <text x={b.x + 16} y={b.y + 32} fontSize="14.5" fontWeight={600} fill="var(--color-ink)">
                   {b.item.name.length > dict.arch.nameLimit ? b.item.name.slice(0, dict.arch.nameLimit) + "…" : b.item.name}
                 </text>
-                <text x={b.x + 16} y={b.y + 56} fontSize="11.5" fill={isActive ? "#1F49E0" : "#52605E"}>
+                <text x={b.x + 16} y={b.y + 56} fontSize="11.5" fill={isActive ? "var(--color-accent)" : "var(--color-muted)"}>
                   {tech.length > dict.arch.techLimit ? tech.slice(0, dict.arch.techLimit) + "…" : tech}
                 </text>
               </g>
@@ -155,7 +155,7 @@ export function ArchDiagram({ layers }: { layers: ArchLayer[] }) {
         </svg>
       </div>
 
-      <div aria-live="polite" className="mt-4 rounded-xl border border-line bg-[#F6F8F7] p-5">
+      <div aria-live="polite" className="mt-4 rounded-xl border border-line bg-surface-soft p-5">
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-md bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">{activeBox.layerTitle}</span>
           <h4 className="text-base font-bold text-ink">{activeBox.item.name}</h4>

@@ -11,16 +11,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer>
       <ContactSection locale={locale} />
-      <div className="border-t border-white/10 bg-ink text-[#B4C4BF]">
+      <div className="border-t border-white/10 bg-dark text-on-dark-muted">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-7 lg:px-12">
           <span>
             © {new Date().getFullYear()} {copy.displayName} · {dict.footer.rights}
           </span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href={withBasePath(localizePath(locale, "/#cases"))} className="hover:text-white">
+            <a href={withBasePath(localizePath(locale, "/#cases"))} className="hover:text-on-dark">
               {dict.footer.cases}
             </a>
-            <a href={withBasePath(localizePath(locale, "/#services"))} className="hover:text-white">
+            <a href={withBasePath(localizePath(locale, "/#services"))} className="hover:text-on-dark">
               {dict.footer.services}
             </a>
             <span>{dict.footer.disclaimer}</span>

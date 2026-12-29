@@ -59,7 +59,7 @@ export function AdMetricsDemo() {
       </div>
 
       {showPicker && (
-        <div className="mt-5 rounded-xl border border-line bg-[#F8FAF9] p-4">
+        <div className="mt-5 rounded-xl border border-line bg-surface-soft p-4">
           <div className="mb-3 flex items-center justify-between text-xs text-muted">
             <span>{dict.metricsDemo.pickerHint}</span>
             <button
@@ -78,7 +78,7 @@ export function AdMetricsDemo() {
                   checked={visibleCols.some((vc) => vc.key === col.key)}
                   disabled={idx === 0}
                   onChange={() => toggleColumn(col.key)}
-                  className="accent-[#1F49E0]"
+                  className="accent-accent"
                 />
                 <span className={idx === 0 ? "text-muted" : ""}>
                   {col.label}
@@ -117,19 +117,19 @@ export function AdMetricsDemo() {
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl bg-[#F4F7FB] p-4">
+        <div className="rounded-xl bg-base p-4">
           <div className="text-xs text-muted">{dict.metricsDemo.totalSpend}</div>
           <div className="mt-1 font-mono text-xl font-bold text-ink">${totals.cost.toLocaleString("en-US", { maximumFractionDigits: 2 })}</div>
         </div>
-        <div className="rounded-xl bg-[#F4F7FB] p-4">
+        <div className="rounded-xl bg-base p-4">
           <div className="text-xs text-muted">{dict.metricsDemo.blendedCtr}</div>
           <div className="mt-1 font-mono text-xl font-bold text-ink">{(totals.ctr * 100).toFixed(2)}%</div>
         </div>
-        <div className="rounded-xl bg-[#F4F7FB] p-4">
+        <div className="rounded-xl bg-base p-4">
           <div className="text-xs text-muted">{dict.metricsDemo.totalConversions}</div>
           <div className="mt-1 font-mono text-xl font-bold text-ink">{totals.conversions.toLocaleString("en-US")}</div>
         </div>
-        <div className="rounded-xl bg-[#F4F7FB] p-4">
+        <div className="rounded-xl bg-base p-4">
           <div className="text-xs text-muted">{dict.metricsDemo.costPerNewUser}</div>
           <div className="mt-1 font-mono text-xl font-bold text-accent">${totals.costPerNewUser.toFixed(2)}</div>
         </div>
@@ -139,7 +139,7 @@ export function AdMetricsDemo() {
         <table className="w-full min-w-max border-collapse text-left text-xs">
           <caption className="sr-only">{dict.metricsDemo.tableCaption}</caption>
           <thead>
-            <tr className="bg-[#F6F8F7] text-muted">
+            <tr className="bg-surface-soft text-muted">
               {visibleCols.map((col) => (
                 <th key={col.key} scope="col" className={`whitespace-nowrap px-4 py-3 font-medium ${col.format === "text" ? "text-left" : "text-right"}`}>
                   {col.label}
@@ -156,7 +156,7 @@ export function AdMetricsDemo() {
               ))}
             </tr>
             {rows.map((r) => (
-              <tr key={r.id} className="border-t border-line hover:bg-[#F8FAF9]">
+              <tr key={r.id} className="border-t border-line hover:bg-surface-soft">
                 {visibleCols.map((col) => (
                   <td
                     key={col.key}

@@ -8,7 +8,7 @@ export function DeliveryProof({ locale }: { locale: Locale }) {
   const principles = getDeliveryPrinciples(locale);
 
   return (
-    <section id="delivery" aria-labelledby="delivery-heading" className="border-y border-line bg-[#ECEFEE]/60">
+    <section id="delivery" aria-labelledby="delivery-heading" className="border-y border-line bg-surface-muted/60">
       <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-7 lg:px-12 lg:py-24">
         <h2 id="delivery-heading" className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           {dict.delivery.heading}

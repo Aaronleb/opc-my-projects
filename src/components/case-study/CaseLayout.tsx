@@ -74,7 +74,7 @@ export function CaseLayout({
 
         <div className="mt-10">
           {content.heroLayout === "mall-phones" ? (
-            <div className="rounded-[28px] bg-[#E8EEEC] px-6 pb-12 pt-10 sm:px-10 sm:pt-14">
+            <div className="rounded-[28px] bg-surface-muted px-6 pb-12 pt-10 sm:px-10 sm:pt-14">
               <div className="grid gap-8 sm:grid-cols-3 sm:items-center">
                 <PhoneMockup src="/projects/brand-mall/images/phone-home.webp" alt={dict.caseStudy.mallHomeAlt} priority />
                 <PhoneMockup src="/projects/brand-mall/images/phone-detail.webp" alt={dict.caseStudy.mallDetailAlt} className="sm:translate-y-6" />
@@ -84,7 +84,7 @@ export function CaseLayout({
             </div>
           ) : (
             <div>
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_-32px_rgba(21,35,33,0.3)]">
+              <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_-32px_rgba(8,34,38,0.3)]">
                 <Image
                   src={withBasePath(meta.heroImage)}
                   alt={meta.heroImageAlt}
@@ -140,11 +140,11 @@ export function CaseLayout({
             <article key={d.title} data-spotlight className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:p-10">
               <h3 className="text-xl font-semibold text-ink sm:text-2xl">{d.title}</h3>
               <div className="mt-7 grid gap-5 md:grid-cols-2 md:gap-6">
-                <div className="rounded-xl bg-[#F6F8F7] p-5">
+                <div className="rounded-xl bg-surface-soft p-5">
                   <div className="text-xs font-semibold text-muted">{dict.caseStudy.decisionProblem}</div>
                   <p className="mt-2 text-sm leading-[1.8] text-ink">{d.problem}</p>
                 </div>
-                <div className="rounded-xl bg-[#F6F8F7] p-5">
+                <div className="rounded-xl bg-surface-soft p-5">
                   <div className="text-xs font-semibold text-muted">{dict.caseStudy.decisionOptions}</div>
                   <p className="mt-2 text-sm leading-[1.8] text-muted">{d.options}</p>
                 </div>
@@ -226,13 +226,13 @@ export function CaseLayout({
       </section>
 
       <section className="mx-auto max-w-[1240px] px-5 pb-20 pt-10 sm:px-7 lg:px-12">
-        <div className="rounded-[28px] bg-[#E8EEEC] p-8 sm:p-12">
+        <div className="rounded-[28px] bg-surface-muted p-8 sm:p-12">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
               <h2 className="text-2xl font-semibold text-ink sm:text-3xl">{dict.caseStudy.ctaHeading}</h2>
               <p className="mt-2 text-sm text-muted">{dict.caseStudy.ctaBody}</p>
             </div>
-            <Link href={`${homePath(locale)}#contact`} data-magnetic className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#183DBF]">
+            <Link href={`${homePath(locale)}#contact`} data-magnetic className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong">
               {dict.caseStudy.ctaButton}
             </Link>
           </div>

@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #F2F4F2;
+  --color-base: #EEF7F6;
   --color-surface: #FFFFFF;
-  --color-ink: #152321;
-  --color-muted: #52605E;
-  --color-accent: #1F49E0;
-  --color-accent-soft: #E6ECFC;
-  --color-line: #D5DBD8;
-  --color-ok: #1E7A4C;
+  --color-surface-soft: #F6FBFA;
+  --color-surface-muted: #DDEFEE;
+  --color-ink: #0E272A;
+  --color-muted: #50696C;
+  --color-accent: #07767A;
+  --color-accent-strong: #055F63;
+  --color-accent-soft: #D9F0EF;
+  --color-accent-on-dark: #71DDD7;
+  --color-accent-2: #B96345;
+  --color-accent-2-on-dark: #F2A77F;
+  --color-dark: #082226;
+  --color-dark-2: #10343A;
+  --color-on-dark: #F0FAF9;
+  --color-on-dark-muted: #A7C2C1;
+  --color-line: #CEE2E1;
+  --color-ok: #257658;
+  --color-ok-on-dark: #72E0B2;
+  --color-warm: #BC733D;
+  --color-warm-soft: #F9EEE4;
+  --color-warm-strong: #9B4D23;
   --font-sans: "Space Grotesk Variable", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -31,7 +45,7 @@ p {
 }
 
 ::selection {
-  background: #1F49E0;
+  background: #07767A;
   color: #FFFFFF;
 }
 
@@ -129,7 +143,7 @@ p {
   to { background-position: 48px 0; }
 }
 .bus-rail-active {
-  background-image: linear-gradient(90deg, #1F49E0 0%, #6B93FF 50%, #1F49E0 100%);
+  background-image: linear-gradient(90deg, #71DDD7 0%, #B2F1ED 50%, #71DDD7 100%);
   background-size: 48px 2px;
 }
 
@@ -144,8 +158,8 @@ p {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(520px circle at var(--stage-x, 50%) var(--stage-y, 30%), rgba(59, 112, 255, 0.16), transparent 68%),
-    radial-gradient(rgba(141, 166, 255, 0.12) 1px, transparent 1px);
+    radial-gradient(520px circle at var(--stage-x, 50%) var(--stage-y, 30%), rgba(113, 221, 215, 0.16), transparent 68%),
+    radial-gradient(rgba(113, 221, 215, 0.12) 1px, transparent 1px);
   background-size: auto, 26px 26px;
 }
 
@@ -160,7 +174,7 @@ p {
     top: 0;
     bottom: 0;
     width: 34%;
-    background: linear-gradient(90deg, transparent, rgba(77, 124, 255, 0.28), transparent);
+    background: linear-gradient(90deg, transparent, rgba(113, 221, 215, 0.28), transparent);
     pointer-events: none;
     animation: stage-border-sheen 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
   }
@@ -176,7 +190,7 @@ p {
   height: 1em;
   margin-left: 5px;
   vertical-align: -0.15em;
-  background: #4D7CFF;
+  background: #71DDD7;
 }
 @media (prefers-reduced-motion: no-preference) {
   .typewriter-caret { animation: caret-blink 0.95s ease-in-out infinite; }
@@ -200,8 +214,8 @@ p {
   height: 8px;
   margin-left: -34px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(77, 124, 255, 0.45), #B9CBFF);
-  box-shadow: 0 0 14px rgba(77, 124, 255, 0.85);
+  background: linear-gradient(90deg, transparent, rgba(113, 221, 215, 0.45), #B6F1ED);
+  box-shadow: 0 0 14px rgba(113, 221, 215, 0.8);
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -220,11 +234,11 @@ p {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  border: 2px solid #4D7CFF;
+  border: 2px solid #71DDD7;
   pointer-events: none;
 }
 .node-ping-amber {
-  border-color: #FCD34D;
+  border-color: #F2A77F;
 }
 @media (prefers-reduced-motion: no-preference) {
   .node-ping-ring { animation: ping-ring 1.7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
@@ -252,7 +266,7 @@ p {
   bottom: -20%;
   left: 0;
   width: 36%;
-  background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.22), transparent);
+  background: linear-gradient(90deg, transparent, rgba(114, 224, 178, 0.22), transparent);
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -295,7 +309,7 @@ p {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(31, 73, 224, 0.08), transparent 72%);
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(7, 118, 122, 0.08), transparent 72%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -303,7 +317,7 @@ p {
   opacity: 1;
 }
 .spotlight-dark[data-spotlight]::after {
-  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(93, 138, 255, 0.2), transparent 72%);
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(113, 221, 215, 0.2), transparent 72%);
 }
 .spotlight-lift {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
@@ -327,8 +341,8 @@ p {
   overflow: hidden;
   border-radius: 28px;
   background:
-    radial-gradient(ellipse at 50% 84%, rgba(31, 73, 224, 0.13), transparent 55%),
-    linear-gradient(180deg, #EBF0EE 0%, #E4EAE8 100%);
+    radial-gradient(ellipse at 50% 84%, rgba(7, 118, 122, 0.13), transparent 55%),
+    linear-gradient(180deg, #EEF7F6 0%, #DDEFEE 100%);
 }
 .phone-showcase-stage::after {
   content: "";
@@ -339,7 +353,7 @@ p {
   height: 26px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(21, 35, 33, 0.22), transparent 70%);
+  background: radial-gradient(ellipse, rgba(8, 34, 38, 0.22), transparent 70%);
   filter: blur(6px);
   pointer-events: none;
 }
@@ -455,7 +469,7 @@ p {
   .bus-rail-active {
     animation: none;
     background-image: none;
-    background-color: rgba(77, 124, 255, 0.4);
+    background-color: rgba(113, 221, 215, 0.4);
   }
   .typewriter-caret,
   .rail-comet,

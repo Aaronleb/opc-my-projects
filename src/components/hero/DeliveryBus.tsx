@@ -128,7 +128,7 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
     <div
       data-testid="delivery-bus"
       data-stage-spot
-      className="bus-stage overflow-hidden rounded-[24px] border border-white/10 bg-ink text-white shadow-[0_28px_70px_-30px_rgba(21,35,33,0.45)]"
+      className="bus-stage overflow-hidden rounded-[24px] border border-white/10 bg-dark text-on-dark shadow-[0_28px_70px_-30px_rgba(8,34,38,0.55)]"
     >
       <div className="stage-top-sheen flex flex-col gap-2 border-b border-white/10 px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-7">
         <div className="flex min-w-0 items-start gap-3 sm:items-center">
@@ -136,11 +136,11 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
             {state.status === "running" && !reducedMotion && (
               <span className="node-ping-ring" />
             )}
-            <span className={`h-2.5 w-2.5 rounded-full ${state.status === "committed" ? "bg-emerald-400" : "bg-[#4D7CFF]"}`} />
+            <span className={`h-2.5 w-2.5 rounded-full ${state.status === "committed" ? "bg-ok-on-dark" : "bg-accent-on-dark"}`} />
           </span>
-          <span className="min-w-0 text-[13px] font-medium leading-snug text-[#D7E4E0] sm:text-sm">{pipeline.contextLabel}</span>
+          <span className="min-w-0 text-[13px] font-medium leading-snug text-on-dark sm:text-sm">{pipeline.contextLabel}</span>
         </div>
-        <span className="pl-5 text-xs text-[#A8BCB7] sm:pl-0">{dict.bus.localDemo}</span>
+        <span className="pl-5 text-xs text-on-dark-muted sm:pl-0">{dict.bus.localDemo}</span>
       </div>
 
       <div className="px-5 pt-5 sm:px-7">
@@ -163,8 +163,8 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                 onClick={() => handleSelectPipeline(item.id)}
                 className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#1F49E0] text-white shadow-[0_6px_20px_-6px_rgba(31,73,224,0.8)]"
-                    : "border border-white/12 bg-white/[0.04] text-[#BCCBC7] hover:bg-white/10 hover:text-white"
+                    ? "bg-accent text-white shadow-[0_6px_20px_-6px_rgba(7,118,122,0.8)]"
+                    : "border border-white/12 bg-white/[0.04] text-on-dark-muted hover:bg-white/10 hover:text-on-dark"
                 }`}
               >
                 {item.tabLabel}
@@ -173,9 +173,9 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
           })}
         </div>
 
-        <div className="mt-5 flex min-h-[46px] items-center rounded-xl border border-white/8 bg-black/20 px-4 py-3 text-sm text-[#D7E4E0]">
+        <div className="mt-5 flex min-h-[46px] items-center rounded-xl border border-white/8 bg-black/20 px-4 py-3 text-sm text-on-dark">
           <span className="sr-only">{pipeline.inputPreview}</span>
-          <span className="mr-3 shrink-0 text-xs text-[#8FA6A0]" aria-hidden="true">{dict.bus.demoInput}</span>
+          <span className="mr-3 shrink-0 text-xs text-on-dark-muted" aria-hidden="true">{dict.bus.demoInput}</span>
           <span className="font-medium" aria-hidden="true">
             {shownInput}
             {isTyping && <span className="typewriter-caret" />}
@@ -194,7 +194,7 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
           >
             <div className="relative h-full w-full overflow-hidden rounded-full bg-white/12">
               <div
-                className={`bus-rail-progress h-full w-full ${state.status === "committed" ? "bg-emerald-400/80" : "bg-[#3D6BFF]"}`}
+                className={`bus-rail-progress h-full w-full ${state.status === "committed" ? "bg-ok-on-dark/80" : "bg-accent-on-dark"}`}
                 style={{ transform: `scaleX(${progressRatio})` }}
               />
             </div>
@@ -217,12 +217,12 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
               const isLastCommitted = st === "done" && state.status === "committed" && i === pipeline.nodes.length - 1;
               const borderCls =
                 st === "awaiting"
-                  ? "border-amber-300/80 bg-[#2B2A1C]"
+                  ? "border-accent-2-on-dark/70 bg-accent-2-on-dark/10"
                   : st === "active"
-                    ? "border-[#4D7CFF] bg-[#1B322E] shadow-[0_10px_30px_-12px_rgba(59,112,255,0.55)]"
+                    ? "border-accent-on-dark bg-dark-2 shadow-[0_10px_30px_-12px_rgba(113,221,215,0.38)]"
                     : st === "done"
-                      ? "border-emerald-400/35 bg-[#18332A]"
-                      : "border-white/12 bg-[#192B28]";
+                      ? "border-ok-on-dark/35 bg-ok-on-dark/10"
+                      : "border-white/12 bg-dark-2";
 
               return (
                 <button
@@ -234,7 +234,7 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                   onPointerLeave={handleTiltLeave}
                   aria-pressed={isInspected}
                   className={`bus-node-card ${st === "done" ? "bus-node-committed" : ""} flex min-h-[164px] flex-col rounded-xl border p-4 text-left ${borderCls} ${
-                    isInspected ? "ring-2 ring-[#4D7CFF]/70 ring-offset-2 ring-offset-ink" : "hover:border-white/35"
+                    isInspected ? "ring-2 ring-accent-on-dark/70 ring-offset-2 ring-offset-dark" : "hover:border-white/35"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
@@ -245,12 +245,12 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                       <span
                         className={`flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-semibold ${
                           st === "done"
-                            ? "bg-emerald-400/20 text-emerald-300"
+                            ? "bg-ok-on-dark/20 text-ok-on-dark"
                             : st === "awaiting"
-                              ? "bg-amber-300 text-[#152321]"
+                              ? "bg-accent-2-on-dark text-ink"
                               : st === "active"
-                                ? "bg-[#1F49E0] text-white"
-                                : "bg-white/8 text-[#8FA6A0]"
+                                ? "bg-accent text-white"
+                                : "bg-white/8 text-on-dark-muted"
                         }`}
                       >
                         {st === "done" ? (
@@ -265,12 +265,12 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                     <span
                       className={`text-[11px] font-medium ${
                         st === "awaiting"
-                          ? "text-amber-200"
+                          ? "text-accent-2-on-dark"
                           : st === "active"
-                            ? "text-[#8DA6FF]"
+                            ? "text-accent-on-dark"
                             : st === "done"
-                              ? "text-emerald-300/90"
-                              : "text-[#7E9690]"
+                              ? "text-ok-on-dark/90"
+                              : "text-on-dark-muted/80"
                       }`}
                     >
                       {st === "awaiting"
@@ -282,8 +282,8 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                             : dict.bus.statusUpcoming}
                     </span>
                   </div>
-                  <div className="mt-4 text-[15px] font-semibold leading-snug text-white">{node.title}</div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A8BCB7]">{node.subtitle}</p>
+                  <div className="mt-4 text-[15px] font-semibold leading-snug text-on-dark">{node.title}</div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-on-dark-muted">{node.subtitle}</p>
                 </button>
               );
             })}
@@ -307,14 +307,14 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
               const isOpen = (mobileOpen ?? state.stepIndex) === i;
               const dotCls =
                 st === "done"
-                  ? "bg-emerald-500/25 text-emerald-300 border-emerald-400/40"
+                  ? "bg-ok-on-dark/20 text-ok-on-dark border-ok-on-dark/40"
                   : st === "awaiting"
-                    ? "bg-amber-300 text-ink border-amber-300"
+                    ? "bg-accent-2-on-dark text-ink border-accent-2-on-dark"
                     : st === "active"
-                      ? "bg-[#1F49E0] text-white border-[#1F49E0]"
-                      : "bg-white/5 text-[#8FA6A0] border-white/15";
+                      ? "bg-accent text-white border-accent"
+                      : "bg-white/5 text-on-dark-muted border-white/15";
               return (
-                <li key={node.id} className={`rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-300 ${st === "active" || st === "awaiting" ? "border-[#4D7CFF]/45" : ""}`}>
+                <li key={node.id} className={`rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-300 ${st === "active" || st === "awaiting" ? "border-accent-on-dark/45" : ""}`}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -325,15 +325,15 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                       {st === "done" ? "✓" : i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-white">{node.title}</span>
-                      <span className="mt-0.5 block truncate text-xs text-[#9EB3AD]">{node.subtitle}</span>
+                      <span className="block text-sm font-semibold text-on-dark">{node.title}</span>
+                      <span className="mt-0.5 block truncate text-xs text-on-dark-muted">{node.subtitle}</span>
                     </span>
-                    <ChevronDownIcon className={`h-4 w-4 shrink-0 text-[#8FA6A0] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                    <ChevronDownIcon className={`h-4 w-4 shrink-0 text-on-dark-muted transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
                   </button>
                   {isOpen && (
                     <div className="reveal-panel border-t border-white/8 px-4 pb-4 pt-3">
-                      <p className="text-sm leading-relaxed text-[#BCCBC7]">{node.summary}</p>
-                      <pre className="mt-3 max-h-44 overflow-auto rounded-lg bg-[#0D1715] p-3 font-mono text-[11.5px] leading-relaxed text-[#CFE3DE]">
+                      <p className="text-sm leading-relaxed text-on-dark-muted">{node.summary}</p>
+                      <pre className="mt-3 max-h-44 overflow-auto rounded-lg bg-dark p-3 font-mono text-[11.5px] leading-relaxed text-on-dark">
                         <code>{node.payload}</code>
                       </pre>
                     </div>
@@ -350,14 +350,14 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
           {state.status === "awaiting-confirmation" && (
             <div
               data-testid="bus-approval-bar"
-              className="flex flex-col justify-between gap-4 rounded-xl border border-amber-300/30 bg-amber-300/[0.08] p-4 sm:flex-row sm:items-center sm:px-5"
+              className="flex flex-col justify-between gap-4 rounded-xl border border-accent-2-on-dark/35 bg-accent-2-on-dark/[0.08] p-4 sm:flex-row sm:items-center sm:px-5"
             >
-              <p className="text-sm leading-relaxed text-[#F6E7B2]">{pipeline.approvalPrompt}</p>
+              <p className="text-sm leading-relaxed text-accent-2-on-dark">{pipeline.approvalPrompt}</p>
               <button
                 type="button"
                 data-testid="bus-confirm"
                 onClick={handleConfirm}
-                className="shrink-0 rounded-lg bg-[#1F49E0] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(31,73,224,0.9)] transition-all duration-200 hover:scale-[1.03] hover:bg-[#2E5CFF] active:scale-[0.98]"
+                className="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(7,118,122,0.9)] transition-all duration-200 hover:scale-[1.03] hover:bg-accent-strong active:scale-[0.98]"
               >
                 {pipeline.confirmLabel}
               </button>
@@ -367,10 +367,10 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
           {state.status === "committed" && (
             <div
               data-testid="bus-committed"
-              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-400/35 bg-emerald-400/10 px-5 py-4"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ok-on-dark/35 bg-ok-on-dark/10 px-5 py-4"
             >
-              <div className="flex items-center gap-3 text-sm font-medium text-emerald-200">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-ink shadow-[0_0_18px_rgba(52,211,153,0.55)]">
+              <div className="flex items-center gap-3 text-sm font-medium text-ok-on-dark">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ok-on-dark text-ink shadow-[0_0_18px_rgba(114,224,178,0.55)]">
                   <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="m4.5 10.5 3.5 3.5 7.5-8" className="check-draw" />
                   </svg>
@@ -388,7 +388,7 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
           )}
 
           {state.status === "running" && (
-            <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[#8FA6A0]">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-on-dark-muted">
               <span>
                 {reducedMotion
                   ? dict.bus.reducedMotionHint
@@ -411,7 +411,7 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
                 <button
                   type="button"
                   onClick={() => handleSelectPipeline(state.pipelineId)}
-                  className="rounded-md border border-white/12 px-3 py-1.5 text-[#BCCBC7] hover:bg-white/10"
+                  className="rounded-md border border-white/12 px-3 py-1.5 text-on-dark-muted hover:bg-white/10"
                 >
                   {dict.bus.replay}
                 </button>
@@ -420,12 +420,12 @@ export function DeliveryBus({ pipelines }: { pipelines: PipelineDefinition[] }) 
           )}
 
           {state.status === "done" && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-sm text-[#D7E4E0]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-sm text-on-dark">
               <span>{dict.bus.doneHint}</span>
               <button
                 type="button"
                 onClick={() => handleSelectPipeline(state.pipelineId)}
-                className="rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-[#E6ECFC]"
+                className="rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-accent-soft"
               >
                 {dict.bus.replayAgain}
               </button>

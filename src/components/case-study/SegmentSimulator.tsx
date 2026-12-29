@@ -50,13 +50,13 @@ export function SegmentSimulator() {
               type="checkbox"
               checked={useExclusion}
               onChange={(e) => setUseExclusion(e.target.checked)}
-              className="h-4 w-4 accent-[#1F49E0]"
+              className="h-4 w-4 accent-accent"
             />
             {copy.exclusionLabel}
           </label>
         </div>
 
-        <div className="rounded-xl bg-[#F6F8F7] p-5">
+        <div className="rounded-xl bg-surface-soft p-5">
           <div className="text-xs font-medium text-muted">{copy.rulesTitle}</div>
           <ul className="mt-3 space-y-2 text-sm text-ink">
             <li>{copy.ruleA}</li>
@@ -69,7 +69,7 @@ export function SegmentSimulator() {
           <div
             data-testid="segment-result"
             className={`mt-4 rounded-lg px-4 py-3 text-sm font-semibold ${
-              hit ? "bg-[#E6F6EE] text-[#1E7A4C]" : "bg-[#FFF3E0] text-[#B45B0D]"
+              hit ? "bg-ok/10 text-ok" : "bg-warm-soft text-warm-strong"
             }`}
           >
             {hit ? copy.hit : copy.miss}

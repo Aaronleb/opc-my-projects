@@ -67,7 +67,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
               item.wide ? "sm:col-span-2" : ""
             }`}
           >
-            <div className={`overflow-hidden bg-[#ECEFEE] ${item.portrait ? "aspect-[4/5]" : "aspect-[16/10]"}`}>
+            <div className={`overflow-hidden bg-surface-muted ${item.portrait ? "aspect-[4/5]" : "aspect-[16/10]"}`}>
               <Image
                 src={withBasePath(item.src)}
                 alt={item.alt}
@@ -91,7 +91,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
           aria-modal="true"
           aria-label={dict.lightbox.dialogAria}
           data-testid="lightbox-dialog"
-          className="lb-backdrop fixed inset-0 z-50 flex flex-col bg-[#0D1715]/92 backdrop-blur-sm"
+          className="lb-backdrop fixed inset-0 z-50 flex flex-col bg-dark/92 backdrop-blur-sm"
           onClick={() => setActiveIndex(null)}
         >
           <div
@@ -120,7 +120,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
                 ref={closeRef}
                 type="button"
                 onClick={() => setActiveIndex(null)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:bg-[#E6ECFC]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:bg-accent-soft"
               >
                 {dict.lightbox.close} <CloseIcon className="h-3.5 w-3.5" />
               </button>
@@ -139,7 +139,7 @@ export function ScreenshotLightbox({ items }: { items: GalleryItem[] }) {
             </div>
           </div>
           <p
-            className="mx-auto max-w-3xl px-5 pb-6 text-center text-sm leading-relaxed text-[#C6D5D1]"
+            className="mx-auto max-w-3xl px-5 pb-6 text-center text-sm leading-relaxed text-on-dark-muted"
             onClick={(e) => e.stopPropagation()}
           >
             {current.caption}

@@ -9,9 +9,9 @@ function BrowserFrame({ src, alt, label }: { src: string; alt: string; label: st
   return (
     <div
       data-spotlight
-      className="spotlight-lift overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-24px_rgba(21,35,33,0.25)]"
+      className="spotlight-lift overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-24px_rgba(8,34,38,0.25)]"
     >
-      <div className="flex items-center gap-3 border-b border-line bg-[#F8FAF9] px-4 py-2.5 text-xs text-muted">
+      <div className="flex items-center gap-3 border-b border-line bg-surface-soft px-4 py-2.5 text-xs text-muted">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
@@ -31,7 +31,7 @@ function TechChips({ items, dark = false }: { items: string[]; dark?: boolean })
         <li
           key={t}
           className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-            dark ? "bg-white/[0.08] text-[#C6D5D1]" : "border border-line bg-surface text-muted"
+            dark ? "bg-white/[0.08] text-on-dark-muted" : "border border-line bg-surface text-muted"
           }`}
         >
           {t}
@@ -109,8 +109,8 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
             alt={edu.heroImageAlt}
             label={dict.cases.eduFrameLabel}
           />
-          <div className="scroll-drift-reverse mt-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_14px_32px_-22px_rgba(21,35,33,0.25)]">
-            <div className="border-b border-line bg-[#F8FAF9] px-4 py-2.5 text-xs text-muted">
+          <div className="scroll-drift-reverse mt-6 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_14px_32px_-22px_rgba(8,34,38,0.25)]">
+            <div className="border-b border-line bg-surface-soft px-4 py-2.5 text-xs text-muted">
               {dict.cases.eduMiniLabel}
             </div>
             <img
@@ -152,15 +152,15 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
         </div>
       </article>
 
-      <article className="spotlight-dark my-16 overflow-hidden rounded-[28px] bg-ink text-white lg:my-24" data-spotlight>
+      <article className="spotlight-dark my-16 overflow-hidden rounded-[28px] bg-dark text-on-dark lg:my-24" data-spotlight>
         <div className="grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-end lg:p-12">
           <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-[#8DA6FF]">{harness.categoryLabel}</p>
-            <h3 className="mt-3 text-[28px] font-semibold tracking-tight text-white sm:text-[32px]">{harness.shortName}</h3>
-            <p className="mt-4 max-w-[30em] text-lg font-medium leading-relaxed text-[#E6EFEA]">{harness.headline}</p>
+            <p className="text-sm font-medium text-accent-2-on-dark">{harness.categoryLabel}</p>
+            <h3 className="mt-3 text-[28px] font-semibold tracking-tight text-on-dark sm:text-[32px]">{harness.shortName}</h3>
+            <p className="mt-4 max-w-[30em] text-lg font-medium leading-relaxed text-on-dark">{harness.headline}</p>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[15px] leading-[1.8] text-[#BCCBC7]">{harness.summary}</p>
+            <p className="text-[15px] leading-[1.8] text-on-dark-muted">{harness.summary}</p>
             <div className="mt-5"><TechChips items={harness.tags} dark /></div>
           </div>
         </div>
@@ -178,19 +178,19 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
                 className="h-auto w-full"
               />
             </div>
-            <p className="mt-3 text-xs text-[#8FA6A0]">{dict.cases.harnessCaption}</p>
+            <p className="mt-3 text-xs text-on-dark-muted">{dict.cases.harnessCaption}</p>
           </div>
 
           <div className="flex flex-col justify-between gap-4 lg:col-span-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {dict.cases.harnessMetrics.map((metric, index) => (
-                <div key={metric.value} className="rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-[#4D7CFF]/40">
-                  <div className={`font-mono text-2xl font-bold ${index === 1 ? "text-[#8DA6FF]" : "text-white"}`}>{metric.value}</div>
-                  <div className="mt-1 text-xs leading-relaxed text-[#A8BCB7]">{metric.label}</div>
+                <div key={metric.value} className="rounded-xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-accent-on-dark/40">
+                  <div className={`font-mono text-2xl font-bold ${index === 1 ? "text-accent-on-dark" : "text-on-dark"}`}>{metric.value}</div>
+                  <div className="mt-1 text-xs leading-relaxed text-on-dark-muted">{metric.label}</div>
                 </div>
               ))}
             </div>
-            <a href={withBasePath(projectPath(locale, harness.slug))} data-magnetic className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1F49E0] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#2E5CFF]">
+            <a href={withBasePath(projectPath(locale, harness.slug))} data-magnetic className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-accent-strong">
               {dict.cases.harnessCta}
             </a>
           </div>
