@@ -8,9 +8,9 @@ import type {
 
 export const projectsEn: ProjectMeta[] = [
   {
-    slug: "atelier-mall",
-    name: "ATELIER Direct-to-Consumer Wine Store",
-    shortName: "ATELIER wine store",
+    slug: "brand-mall",
+    name: "Direct-to-Consumer Brand Store",
+    shortName: "Brand commerce store",
     categoryLabel: "Private-domain commerce / mini program + H5 / WeCom CRM",
     roleLabel: "Independent full-stack design and delivery",
     headline:
@@ -21,34 +21,34 @@ export const projectsEn: ProjectMeta[] = [
     cardSummary: "Gifting privacy, tag segments, and WeCom operations in one loop.",
     tags: ["uni-app dual client", "Member operations", "WeCom sync", "Spring Boot 3"],
     stack: ["Java 17", "Spring Boot 3.5", "uni-app (Vue 3)", "MySQL / Redis", "Vue 3 + Element Plus"],
-    heroImage: "/projects/atelier-mall/images/phone-home.webp",
-    heroImageAlt: "ATELIER mini program homepage with the Misty Bay theme and featured wines",
-    href: "/projects/atelier-mall/",
-    relatedSlugs: ["mingrui-edu", "mr-harness"],
+    heroImage: "/projects/brand-mall/images/phone-home.webp",
+    heroImageAlt: "Brand mini program homepage with a coastal theme and featured products",
+    href: "/projects/brand-mall/",
+    relatedSlugs: ["academic-admin", "academic-ai"],
   },
   {
-    slug: "mingrui-edu",
-    name: "Mingrui Education System Rebuild",
-    shortName: "Mingrui Education",
+    slug: "academic-admin",
+    name: "Academic Management System Rebuild",
+    shortName: "Academic admin",
     categoryLabel: "Legacy rebuild / ThinkPHP to Java / academic WeChat mini program",
     roleLabel: "Core system rebuild and mini program delivery",
     headline:
       "Replace a ThinkPHP academic system module by module while the school keeps running",
     summary:
-      "No business freeze: the PHP and Java systems share one database while ThinkPHP 3.2 is replaced module by module. Delivered a Spring Boot 3 + Vue 3 admin, upgraded the Sea Salt WeChat mini program, and held the quality line with architecture guards and automated tests.",
+      "No business freeze: the PHP and Java systems share one database while ThinkPHP 3.2 is replaced module by module. Delivered a Spring Boot 3 + Vue 3 admin, upgraded the WeChat mini program for academic operations, and held the quality line with architecture guards and automated tests.",
     cardLabel: "Zero-downtime rebuild",
     cardSummary: "ThinkPHP to Java without interrupting school operations.",
     tags: ["Zero-downtime rebuild", "Shared-database cutover", "WeChat mini program", "Quality gates"],
     stack: ["Java 17", "Spring Boot 3.3", "Vue 3 + Vben Admin", "MySQL 8", "uni-app mini program"],
-    heroImage: "/projects/mingrui-edu/images/web-admin-clean.webp",
-    heroImageAlt: "Mingrui Education Java academic admin demo UI",
-    href: "/projects/mingrui-edu/",
-    relatedSlugs: ["mr-harness", "atelier-mall"],
+    heroImage: "/projects/academic-admin/images/web-admin-clean.webp",
+    heroImageAlt: "Academic admin Java interface demo UI",
+    href: "/projects/academic-admin/",
+    relatedSlugs: ["academic-ai", "brand-mall"],
   },
   {
-    slug: "mr-harness",
-    name: "mr-harness XiaoRui Academic AI Assistant",
-    shortName: "mr-harness XiaoRui",
+    slug: "academic-ai",
+    name: "Academic AI Assistant",
+    shortName: "Academic AI",
     categoryLabel: "Production AI agent / Agent Harness / human-reviewed writes and access control",
     roleLabel: "Agent runtime and business-integration design",
     headline:
@@ -59,10 +59,10 @@ export const projectsEn: ProjectMeta[] = [
     cardSummary: "Batch conflict checks with human-approved writes.",
     tags: ["Agent Harness", "Human-reviewed writes", "Guard against privilege abuse", "Eval and feedback loop"],
     stack: ["Node.js ESM", "SSE streaming UI", "Custom Harness Runtime", "Java scheduling APIs", "Intent regression evals"],
-    heroImage: "/projects/mr-harness/images/workbench-real.webp",
-    heroImageAlt: "mr-harness XiaoRui academic AI assistant workbench",
-    href: "/projects/mr-harness/",
-    relatedSlugs: ["mingrui-edu", "atelier-mall"],
+    heroImage: "/projects/academic-ai/images/workbench-real.webp",
+    heroImageAlt: "Academic AI assistant workbench",
+    href: "/projects/academic-ai/",
+    relatedSlugs: ["academic-admin", "brand-mall"],
   },
   {
     slug: "ad-platform",
@@ -81,7 +81,7 @@ export const projectsEn: ProjectMeta[] = [
     heroImage: "/projects/ad-platform/images/ad-board-showcase.webp",
     heroImageAlt: "Cross-channel ads platform multi-metric report skeleton demo",
     href: "/projects/ad-platform/",
-    relatedSlugs: ["atelier-mall", "mingrui-edu"],
+    relatedSlugs: ["brand-mall", "academic-admin"],
   },
 ];
 
@@ -113,8 +113,8 @@ export const serviceScenariosEn: ServiceScenario[] = [
       "A PHP or early monolith is too risky to touch, slow to change, and cannot go offline for a rewrite.",
     approach:
       "Run old and new systems in parallel on a shared database, cut traffic over module by module, and leave behind automated tests, architecture gates, and an operable handbook.",
-    projectSlug: "mingrui-edu",
-    linkLabel: "Read the Mingrui Education rebuild",
+    projectSlug: "academic-admin",
+    linkLabel: "Read the academic admin rebuild",
   },
   {
     title: "Add an AI agent to an existing workflow",
@@ -122,8 +122,8 @@ export const serviceScenariosEn: ServiceScenario[] = [
       "The team bought model access, but it never landed in the real process. People worry about unauthorized actions and runaway cost.",
     approach:
       "Tool allow-lists and Guard permission checks, human review on critical writes, quota and token-cost metering, plus intent regression evals.",
-    projectSlug: "mr-harness",
-    linkLabel: "Read the XiaoRui assistant case study",
+    projectSlug: "academic-ai",
+    linkLabel: "Read the academic AI assistant case study",
   },
   {
     title: "Brand store and private-domain operations",
@@ -131,8 +131,8 @@ export const serviceScenariosEn: ServiceScenario[] = [
       "The brand wants its own mini program to keep members and repeat purchases, without living entirely on marketplace fees and paid traffic.",
     approach:
       "One uni-app codebase for mini program and H5, wired to member profiles, tag-based segments, WeCom external-contact tags, and points campaigns.",
-    projectSlug: "atelier-mall",
-    linkLabel: "Read the ATELIER store case study",
+    projectSlug: "brand-mall",
+    linkLabel: "Read the brand commerce case study",
   },
   {
     title: "Complex admin tools and multi-metric reports",
@@ -150,7 +150,7 @@ export const deliveryPrinciplesEn: DeliveryPrinciple[] = [
     title: "Prototype and PRD first, code after sign-off",
     description:
       "I map the workflow, field definitions, and page prototypes for confirmation before development, which cuts rework and verbal misunderstandings.",
-    evidenceLabel: "Mingrui / store / XiaoRui repos all keep full PRDs and prototype files",
+    evidenceLabel: "Academic admin / store / academic AI repos all keep full PRDs and prototype files",
   },
   {
     title: "Quality is gated, not promised verbally",

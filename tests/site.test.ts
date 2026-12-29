@@ -27,16 +27,16 @@ describe("contact configuration", () => {
 describe("projects catalog", () => {
   it("lists the four flagship projects in the approved order", () => {
     expect(projects.map((p) => p.slug)).toEqual([
-      "atelier-mall",
-      "mingrui-edu",
-      "mr-harness",
+      "brand-mall",
+      "academic-admin",
+      "academic-ai",
       "ad-platform",
     ]);
     expect(secondaryPractices).toHaveLength(3);
   });
 
   it("finds projects by slug and returns undefined for unknown slugs", () => {
-    expect(getProjectBySlug("mr-harness")?.name).toBeTruthy();
+    expect(getProjectBySlug("academic-ai")?.name).toBeTruthy();
     expect(getProjectBySlug("missing")).toBeUndefined();
   });
 });

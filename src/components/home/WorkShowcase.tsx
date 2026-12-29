@@ -1,20 +1,25 @@
-import { getProjects, type ProjectSlug } from "@/data/projects";
+import { getProjectBySlug, type ProjectSlug } from "@/data/projects";
 import { getSiteCopy } from "@/data/site";
 import { withBasePath } from "@/lib/base-path";
 import { getDictionary } from "@/i18n/dictionaries";
 import { projectPath, type Locale } from "@/i18n/locale";
 
 const PROJECT_IMAGE_DIMENSIONS: Record<ProjectSlug, { width: number; height: number }> = {
-  "atelier-mall": { width: 780, height: 1688 },
-  "mingrui-edu": { width: 1600, height: 1000 },
-  "mr-harness": { width: 1600, height: 910 },
+  "brand-mall": { width: 780, height: 1688 },
+  "academic-admin": { width: 1600, height: 1000 },
+  "academic-ai": { width: 1600, height: 910 },
   "ad-platform": { width: 1600, height: 1000 },
 };
+
+const WORK_GALLERY_ORDER: ProjectSlug[] = ["academic-admin", "academic-ai", "ad-platform", "brand-mall"];
 
 export function WorkShowcase({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const copy = getSiteCopy(locale);
-  const projects = getProjects(locale);
+  const projects = WORK_GALLERY_ORDER.flatMap((slug) => {
+    const project = getProjectBySlug(slug, locale);
+    return project ? [project] : [];
+  });
 
   return (
     <section
@@ -64,16 +69,14 @@ export function WorkShowcase({ locale }: { locale: Locale }) {
         {projects.map((project, index) => {
           const dimensions = PROJECT_IMAGE_DIMENSIONS[project.slug];
           return (
-            <li key={project.slug} className={index % 2 === 1 ? "min-w-0 lg:mt-12" : "min-w-0"}>
+            <li key={project.slug} className={index % 2 === 1 ? "min-w-0 lg:mt-8" : "min-w-0"}>
               <a
                 href={withBasePath(projectPath(locale, project.slug))}
                 className="work-card group block rounded-[22px] focus-visible:outline-offset-4"
               >
                 <div
                   data-spotlight
-                  className={`work-card-media relative overflow-hidden rounded-[20px] border border-ink/10 bg-surface shadow-[0_22px_45px_-30px_rgba(14,20,18,0.55)] ${
-                    index === 0 ? "aspect-[3/4]" : "aspect-[4/3]"
-                  }`}
+                  className="work-card-media relative aspect-[4/3] overflow-hidden rounded-[20px] border border-ink/10 bg-surface shadow-[0_22px_45px_-30px_rgba(14,20,18,0.55)]"
                 >
                   <img
                     src={withBasePath(project.heroImage)}

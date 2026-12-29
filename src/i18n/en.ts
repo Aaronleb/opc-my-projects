@@ -44,13 +44,13 @@ export const en: UiDictionary = {
       "WeCom external-contact tag sync, with failure logs and retry",
     ],
     mallCta: "Read the full store case study",
-    mallAdminAlt: "ATELIER private-domain operations console demo",
-    mallAdminLabel: "ATELIER operations console · demo data",
+    mallAdminAlt: "Private-domain operations console demo",
+    mallAdminLabel: "Private-domain operations console · demo data",
     mallCaption:
-      "Phone screens are from real device acceptance testing. The admin dashboard is redrawn from the live modules; product and brand imagery is for functional demonstration only.",
-    eduFrameLabel: "Mingrui Education admin · student management (redrawn demo UI)",
+      "Phone screens and the admin dashboard are masked redraws; people, brands, and operational data are synthetic demo content.",
+    eduFrameLabel: "Academic admin · student management (masked demo UI)",
     eduMiniLabel: "Companion WeChat mini program · desk / timetable / student records (demo UI)",
-    eduMiniAlt: "Mingrui Education WeChat mini program, four-screen Sea Salt board",
+    eduMiniAlt: "Academic management WeChat mini program, four-screen board",
     eduTitleSuffix: "rebuild",
     eduQuestion: "The old system is still running the school. How do you replace it safely?",
     eduBullets: [
@@ -58,10 +58,10 @@ export const en: UiDictionary = {
       "JWT plus a Redis session allow-list for both API speed and account control",
       "ArchUnit architecture tests and unit tests to keep the codebase maintainable",
     ],
-    eduCta: "Read the Mingrui rebuild case study",
-    eduAiLink: "Related AI case study: XiaoRui Assistant",
+    eduCta: "Read the academic admin rebuild",
+    eduAiLink: "Related AI case study: Academic AI Assistant",
     harnessCaption:
-      "Screenshot from a local mr-harness mock workbench: a natural-language scheduling request, conflict checks, then a card waiting for confirmation.",
+      "Screenshot from a local demo workbench: a natural-language scheduling request, conflict checks, then a card waiting for confirmation.",
     harnessMetrics: [
       {
         value: "≤100 lessons",
@@ -76,7 +76,7 @@ export const en: UiDictionary = {
         label: "A lightweight runtime built around profile / preset / skill / tool / session / guard",
       },
     ],
-    harnessCta: "Break down the XiaoRui agent architecture",
+    harnessCta: "Break down the academic AI agent architecture",
     adsFrameLabel: "Cross-channel ads platform · multi-metric report skeleton (synthetic data)",
     adsCaption:
       "The homepage shows a redrawn layout skeleton with synthetic data. The full case study includes a masked screenshot of the live Posts page and an interactive report you can filter and customize.",
@@ -92,10 +92,10 @@ export const en: UiDictionary = {
         id: "home",
         label: "Brand home",
         title: "Brand storytelling and member entry points on one screen",
-        desc: "The Misty Bay hero sets the brand tone, with direct paths into new arrivals, gifting, the member hub, and catalog.",
+        desc: "The coastal terroir hero sets the brand tone, with direct paths into new arrivals, gifting, the member hub, and catalog.",
         bullets: ["Brand visuals and product cards share one config", "Gifting sits in a primary homepage slot"],
-        src: "/projects/atelier-mall/images/phone-home.webp",
-        alt: "ATELIER mini program brand homepage",
+        src: "/projects/brand-mall/images/phone-home.webp",
+        alt: "Brand commerce mini program homepage",
       },
       {
         id: "detail",
@@ -103,7 +103,7 @@ export const en: UiDictionary = {
         title: "A product page that actually explains flavor and origin",
         desc: "Price, specs, tasting notes, and reviews sit together so a shopper can decide quickly whether a bottle fits.",
         bullets: ["Promo pricing next to live reviews", "Flavor notes and origin lower the choice barrier"],
-        src: "/projects/atelier-mall/images/phone-detail.webp",
+        src: "/projects/brand-mall/images/phone-detail.webp",
         alt: "Wine product detail page with tasting notes",
       },
       {
@@ -112,7 +112,7 @@ export const en: UiDictionary = {
         title: "The buyer pays and leaves a note; the recipient enters the address",
         desc: "The two sides never see each other's private data. Each share link is bound to one order, with an age gate and automatic refund if the gift is never claimed.",
         bullets: ["Recipient cannot see the buyer's orders or balance", "Unclaimed gifts cancel and refund automatically"],
-        src: "/projects/atelier-mall/images/phone-gift.webp",
+        src: "/projects/brand-mall/images/phone-gift.webp",
         alt: "Gifting rules and flow page",
       },
     ],

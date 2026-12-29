@@ -14,7 +14,7 @@ describe("withBasePath", () => {
 
   it("leaves paths unchanged when no base path is configured", () => {
     delete process.env.NEXT_PUBLIC_BASE_PATH;
-    expect(withBasePath("/projects/atelier-mall/")).toBe("/projects/atelier-mall/");
+    expect(withBasePath("/projects/brand-mall/")).toBe("/projects/brand-mall/");
     expect(withBasePath("/#cases")).toBe("/#cases");
   });
 
@@ -22,8 +22,8 @@ describe("withBasePath", () => {
     process.env.NEXT_PUBLIC_BASE_PATH = "/opc-my-projects";
     expect(withBasePath("/")).toBe("/opc-my-projects/");
     expect(withBasePath("/#cases")).toBe("/opc-my-projects/#cases");
-    expect(withBasePath("/projects/mr-harness/images/workbench-real.webp")).toBe(
-      "/opc-my-projects/projects/mr-harness/images/workbench-real.webp",
+    expect(withBasePath("/projects/academic-ai/images/workbench-real.webp")).toBe(
+      "/opc-my-projects/projects/academic-ai/images/workbench-real.webp",
     );
   });
 

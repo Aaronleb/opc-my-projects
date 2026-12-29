@@ -20,7 +20,7 @@ export const PIPELINES: PipelineDefinition[] = [
   {
     id: "schedule-agent",
     tabLabel: "AI 排课 Agent",
-    contextLabel: "mr-harness 小睿助手 · 真实排课流程模拟",
+    contextLabel: "教务 AI 助手 · 排课流程模拟",
     inputPreview: "「给王同学排下周 3 节一对一英语，周三晚上有安排不排」",
     approvalPrompt: "AI 已生成 3 节排课草稿，整批冲突检测通过。落库前需要教务本人确认：",
     confirmLabel: "确认排课（3 节）",
@@ -257,7 +257,7 @@ LIMIT :pageSize OFFSET :offset;`,
   {
     id: "mall-crm",
     tabLabel: "商城私域转化",
-    contextLabel: "杯间酒里商城 · 私域客户运营流程模拟",
+    contextLabel: "品牌私域商城 · 客户运营流程模拟",
     inputPreview: "用户扫「秋季品鉴会」专属渠道码进入小程序并完成口味画像问卷",
     nodes: [
       {
@@ -320,7 +320,7 @@ LIMIT :pageSize OFFSET :offset;`,
         payload: JSON.stringify(
           {
             external_contact_linked: true,
-            synced_tags: ["秋季品鉴会-干白偏好", "杯间酒里会员"],
+            synced_tags: ["秋季品鉴会-干白偏好", "品牌商城会员"],
             sync_status: "SUCCESS",
             failed_log: 0,
           },

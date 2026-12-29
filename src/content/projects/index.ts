@@ -1,26 +1,26 @@
 import type { ProjectSlug } from "@/data/projects";
 import type { Locale } from "@/i18n/locale";
 import type { CaseStudyContent } from "./types";
-import { atelierMallContent } from "./atelier-mall";
-import { mingruiEduContent } from "./mingrui-edu";
-import { mrHarnessContent } from "./mr-harness";
+import { brandMallContent } from "./brand-mall";
+import { academicAdminContent } from "./academic-admin";
+import { academicAiContent } from "./academic-ai";
 import { adPlatformContent } from "./ad-platform";
-import { atelierMallContentEn } from "./en/atelier-mall";
-import { mingruiEduContentEn } from "./en/mingrui-edu";
-import { mrHarnessContentEn } from "./en/mr-harness";
+import { brandMallContentEn } from "./en/brand-mall";
+import { academicAdminContentEn } from "./en/academic-admin";
+import { academicAiContentEn } from "./en/academic-ai";
 import { adPlatformContentEn } from "./en/ad-platform";
 
 const zhMap: Record<ProjectSlug, CaseStudyContent> = {
-  "atelier-mall": atelierMallContent,
-  "mingrui-edu": mingruiEduContent,
-  "mr-harness": mrHarnessContent,
+  "brand-mall": brandMallContent,
+  "academic-admin": academicAdminContent,
+  "academic-ai": academicAiContent,
   "ad-platform": adPlatformContent,
 };
 
 const enMap: Record<ProjectSlug, CaseStudyContent> = {
-  "atelier-mall": atelierMallContentEn,
-  "mingrui-edu": mingruiEduContentEn,
-  "mr-harness": mrHarnessContentEn,
+  "brand-mall": brandMallContentEn,
+  "academic-admin": academicAdminContentEn,
+  "academic-ai": academicAiContentEn,
   "ad-platform": adPlatformContentEn,
 };
 

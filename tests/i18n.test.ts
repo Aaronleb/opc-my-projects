@@ -15,10 +15,10 @@ describe("locale routing helpers", () => {
   it("keeps Chinese routes unprefixed and prefixes English routes with /en", () => {
     expect(localizePath("zh", "/")).toBe("/");
     expect(localizePath("zh", "/#cases")).toBe("/#cases");
-    expect(localizePath("zh", "/projects/mr-harness/")).toBe("/projects/mr-harness/");
+    expect(localizePath("zh", "/projects/academic-ai/")).toBe("/projects/academic-ai/");
     expect(localizePath("en", "/")).toBe("/en/");
     expect(localizePath("en", "/#cases")).toBe("/en/#cases");
-    expect(projectPath("en", "atelier-mall")).toBe("/en/projects/atelier-mall/");
+    expect(projectPath("en", "brand-mall")).toBe("/en/projects/brand-mall/");
   });
 
   it("detects locale from pathnames with or without the GitHub Pages base path", () => {
@@ -27,15 +27,15 @@ describe("locale routing helpers", () => {
     expect(localeFromPathname("/projects/ad-platform/")).toBe("zh");
     expect(localeFromPathname("/en/")).toBe("en");
     process.env.NEXT_PUBLIC_BASE_PATH = "/opc-my-projects";
-    expect(localeFromPathname("/opc-my-projects/en/projects/mingrui-edu/")).toBe("en");
-    expect(localeFromPathname("/opc-my-projects/projects/mingrui-edu/")).toBe("zh");
+    expect(localeFromPathname("/opc-my-projects/en/projects/academic-admin/")).toBe("en");
+    expect(localeFromPathname("/opc-my-projects/projects/academic-admin/")).toBe("zh");
     if (original === undefined) delete process.env.NEXT_PUBLIC_BASE_PATH;
     else process.env.NEXT_PUBLIC_BASE_PATH = original;
   });
 
   it("switches between equivalent Chinese and English pages", () => {
-    expect(switchLocalePath("/projects/mr-harness/", "en")).toBe("/en/projects/mr-harness/");
-    expect(switchLocalePath("/en/projects/mr-harness/", "zh")).toBe("/projects/mr-harness/");
+    expect(switchLocalePath("/projects/academic-ai/", "en")).toBe("/en/projects/academic-ai/");
+    expect(switchLocalePath("/en/projects/academic-ai/", "zh")).toBe("/projects/academic-ai/");
     expect(switchLocalePath("/en/", "zh", "#contact")).toBe("/#contact");
     expect(switchLocalePath("/", "en", "#cases")).toBe("/en/#cases");
   });
@@ -53,9 +53,9 @@ describe("localized content completeness", () => {
   it("translates all four flagship projects and case studies", () => {
     const english = getProjects("en");
     expect(english.map((p) => p.slug)).toEqual([
-      "atelier-mall",
-      "mingrui-edu",
-      "mr-harness",
+      "brand-mall",
+      "academic-admin",
+      "academic-ai",
       "ad-platform",
     ]);
     for (const project of english) {

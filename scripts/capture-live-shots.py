@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture live mr-harness demo screenshots/video and optional masked ad-platform screenshots.
+"""Capture academic AI demo screenshots and optional masked ad-platform screenshots.
 
 Ad credentials are read ONLY from environment variables MKT_USER / MKT_PASSWORD and are never
 written to disk or committed. Raw screenshots go to git-ignored .asset-work/.
@@ -16,19 +16,22 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORK = ROOT / ".asset-work"
 WORK.mkdir(exist_ok=True)
-MR_DIR = pathlib.Path.home() / "Documents/project/mingrui/mr-harness"
+(WORK / "rendered").mkdir(exist_ok=True)
+AI_DIR = pathlib.Path(
+    os.environ.get("ACADEMIC_AI_DIR", pathlib.Path.home() / "Documents/project/academic/academic-ai")
+)
 
 
-def ensure_mr_server() -> None:
+def ensure_ai_server() -> None:
     try:
         urllib.request.urlopen("http://127.0.0.1:3080/index.html", timeout=2)
         return
     except Exception:
         pass
-    with open("/tmp/mr-harness-server.log", "a") as log:
+    with open("/tmp/academic-ai-server.log", "a") as log:
         subprocess.Popen(
             ["node", "apps/web-server/src/server.mjs"],
-            cwd=str(MR_DIR),
+            cwd=str(AI_DIR),
             stdout=log,
             stderr=subprocess.STDOUT,
             start_new_session=True,
@@ -61,7 +64,7 @@ def frame_answer(page) -> None:
     page.wait_for_timeout(500)
 
 
-def capture_mr(browser) -> None:
+def capture_ai(browser) -> None:
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2)
     page = ctx.new_page()
     login_demo(page)
@@ -72,9 +75,9 @@ def capture_mr(browser) -> None:
     page.keyboard.press("Enter")
     try:
         page.get_by_role("button", name="确认排课", exact=True).first.wait_for(timeout=20000)
-        print("MR pending card rendered")
+        print("AI pending card rendered")
     except Exception:
-        print("MR first prompt did not yield card, retrying proven prompt")
+        print("AI first prompt did not yield card, retrying proven prompt")
         ta2 = page.locator("textarea:visible").first
         ta2.fill("给学员张同学排下周3节一对一英语")
         page.keyboard.press("Enter")
@@ -84,7 +87,7 @@ def capture_mr(browser) -> None:
             pass
     page.wait_for_timeout(2000)
     frame_answer(page)
-    page.screenshot(path=str(WORK / "mr-workbench-real.png"))
+    page.screenshot(path=str(WORK / "rendered" / "workbench.png"))
     ctx.close()
 
     # Video recording (real UI interaction)
@@ -121,8 +124,8 @@ def capture_mr(browser) -> None:
     vpath = vp.video.path() if vp.video else None
     vctx.close()
     if vpath and pathlib.Path(vpath).exists():
-        shutil.copy(vpath, WORK / "mr-schedule-demo.webm")
-        print("MR video saved")
+        shutil.copy(vpath, WORK / "schedule-demo.webm")
+        print("AI demo recording saved")
 
     # Nginx zero-intrusion widget host page (open chat panel)
     wctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2)
@@ -132,7 +135,7 @@ def capture_mr(browser) -> None:
     wp.wait_for_timeout(2000)
     wp.mouse.click(1372, 847)
     wp.wait_for_timeout(3500)
-    wp.screenshot(path=str(WORK / "mr-widget-host.png"))
+    wp.screenshot(path=str(WORK / "rendered" / "widget.png"))
     wctx.close()
 
 
@@ -231,7 +234,7 @@ def capture_ad() -> None:
             }""")
             print("ad masking audit:", result)
             page.wait_for_timeout(600)
-            page.screenshot(path=str(WORK / "ad-posts-masked.png"))
+            page.screenshot(path=str(WORK / "rendered" / "posts-masked.png"))
             ctx.close()
         finally:
             local_browser.close()
@@ -242,12 +245,12 @@ if __name__ == "__main__":
         with sync_playwright() as p:
             b = p.chromium.launch(headless=True)
             try:
-                ensure_mr_server()
-                capture_mr(b)
+                ensure_ai_server()
+                capture_ai(b)
             finally:
                 b.close()
     except Exception as e:
-        print("capture_mr error:", repr(e))
+        print("capture_ai error:", repr(e))
     try:
         capture_ad()
     except Exception as e:

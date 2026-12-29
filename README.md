@@ -59,21 +59,21 @@ python3 -m http.server 8080 --directory /tmp/pages-preview
 
 | 路由 | 内容要点 | 页面专属交互 |
 | --- | --- | --- |
-| `/projects/atelier-mall/` | 杯间酒里 ATELIER 私域商城（礼赠隐私隔离、积分兑券事务、首次来源与企微同步） | 人群包标签组合筛选模拟器（`segment-simulator`） |
-| `/projects/mingrui-edu/` | ThinkPHP → Spring Boot 3 不停机共库重构、JWT+Redis 白名单、小程序与质量门禁 | SVG 架构图模块联动 + 灯箱画廊 |
-| `/projects/mr-harness/` | 小睿教务 AI Agent Harness、人审写回、Guard 防越权、Nginx 零侵入悬浮挂件 | 本地真实工作台操作录屏 + SVG 架构图 + 灯箱 |
-| `/projects/ad-platform/` | 四海外渠道投放平台、多维指标报表口径、参数化查询编译（含个人 refactor 复刻说明） | 多维报表（渠道筛选、搜索、20 列自定义列、实时汇总重算） |
+| `/projects/academic-admin/` | ThinkPHP → Spring Boot 3 不停机共库重构、JWT+Redis 白名单、小程序与质量门禁 | SVG 架构图模块联动 + 灯箱画廊 |
+| `/projects/academic-ai/` | 教务 AI Agent Harness、人审写回、Guard 防越权、Nginx 零侵入悬浮挂件 | 脱敏工作台界面 + SVG 架构图 + 灯箱 |
+| `/projects/ad-platform/` | 四大海外渠道投放平台、多维指标报表口径、参数化查询编译（含个人 refactor 复刻说明） | 多维报表（渠道筛选、搜索、20 列自定义列、实时汇总重算） |
+| `/projects/brand-mall/` | 品牌私域直营商城（礼赠隐私隔离、积分兑券事务、首次来源与企微同步） | 人群包标签组合筛选模拟器（`segment-simulator`） |
 
 ## 素材与再生成脚本
 
 `public/projects/` 内的 WebP 均为已脱敏成品，原始未脱敏截图只落在被 `.gitignore` 忽略的 `.asset-work/` 目录：
 
-- `scripts/render-static-shots.py`：渲染干净演示数据画板（明睿小程序四联屏、明睿 Web 演示图、ATELIER 后台演示图、广告报表骨架图）与 5 张 OG 分享图。
-- `scripts/capture-live-shots.py`：启动本地 mr-harness mock 服务（`~/Documents/project/mingrui/mr-harness`，端口 3080）登录本地演示账号截图、录制 webm 并截挂件注入页；广告平台真实脱敏截图需在运行时通过环境变量传入凭据和目标地址（**密码绝不写进脚本或落盘**）：
+- `scripts/render-static-shots.py`：渲染手机端三屏、教务小程序四联屏、教务 AI 工作台与挂件、商城运营后台、广告多维报表、授权帖子页面与 5 张 OG 分享图。
+- `scripts/capture-live-shots.py`：可启动本地教务 AI mock 服务（默认 `~/Documents/project/academic/academic-ai`，端口 3080）登录演示账号截图并截取挂件页面；广告后台脱敏截图只在运行时通过环境变量传入凭据与目标地址（**密码绝不写进脚本或落盘**）：
   ```bash
   MKT_USER='...' MKT_PASSWORD='...' MKT_BASE_URL='https://目标平台完整路径' python3 scripts/capture-live-shots.py
   ```
-- `scripts/prepare-assets.mjs`（即 `pnpm run assets`）：用 sharp 将手机实机截图、渲染图和实时截图裁剪/压缩为 WebP，并复制录屏到 `public/`。
+- `scripts/prepare-assets.mjs`（即 `pnpm run assets`）：用 sharp 将渲染图和真实后台脱敏截图压缩为 WebP；教务后台主图读取 `.asset-work/live/workbench-clean.png`。
 
 ## 设计文档与实施计划
 

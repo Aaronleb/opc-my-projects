@@ -1,7 +1,7 @@
 import type { CaseStudyContent } from "../types";
 
-export const mingruiEduContentEn: CaseStudyContent = {
-  slug: "mingrui-edu",
+export const academicAdminContentEn: CaseStudyContent = {
+  slug: "academic-admin",
   heroLayout: "single-image",
   heroImageSize: { width: 1600, height: 1000 },
   introFacts: [
@@ -89,7 +89,7 @@ export const mingruiEduContentEn: CaseStudyContent = {
           name: "Academic WeChat mini program",
           tech: "uni-app (Vue 3)",
           detail:
-            "Sea Salt visual language: mobile academic desk, daily timetable, student records and remaining hours, mobile attendance, and approval entry points.",
+            "A clean light-blue visual language across the mobile academic desk, daily timetable, student records, remaining hours, attendance, and approvals.",
         },
         {
           name: "Legacy ThinkPHP admin",
@@ -158,23 +158,23 @@ export const mingruiEduContentEn: CaseStudyContent = {
     },
   ],
   archNote:
-    "The project also produced an academic-ops handbook (Word/PDF/Markdown), a PRD library, and the test-environment deploy script `scripts/deploy_mr_test.sh`, so the school and a later engineering team can take over directly.",
+    "The project also produced an academic-ops handbook (Word/PDF/Markdown), a PRD library, and the test-environment deploy script `scripts/deploy_edu_test.sh`, so the school and a later engineering team can take over directly.",
   gallery: [
     {
-      src: "/projects/mingrui-edu/images/web-admin-clean.webp",
-      alt: "Mingrui Education redesigned student admin",
+      src: "/projects/academic-admin/images/web-admin-clean.webp",
+      alt: "Redesigned academic admin workbench",
       caption:
-        "New web admin student module (redrawn from real modules and menu metadata; names and IDs are synthetic demo data).",
+        "The new web admin workbench (based on a masked screenshot of the real system; company names, people, and operational data are synthetic demo content).",
       width: 1600,
       height: 1000,
       wide: true,
-      tag: "Redrawn UI demo",
+      tag: "Masked UI demo",
     },
     {
-      src: "/projects/mingrui-edu/images/miniprogram-board.webp",
-      alt: "Mingrui Education WeChat mini program four-screen board",
+      src: "/projects/academic-admin/images/miniprogram-board.webp",
+      alt: "Academic management WeChat mini program four-screen board",
       caption:
-        "Sea Salt mini program direction: workbench, timetable, student records, and profile (redrawn from WXML/WXSS design files; test names replaced).",
+        "Light-blue mini program direction: workbench, timetable, student records, and profile (masked redraw with synthetic people and data).",
       width: 1680,
       height: 1140,
       wide: true,
@@ -185,11 +185,11 @@ export const mingruiEduContentEn: CaseStudyContent = {
     {
       title: "Independently deployable Java backend",
       detail:
-        "`mr_server` Maven project with shared/system/student/contract/classinfo/timetable/workbench modules and local H2 test config.",
+        "`edu_server` Maven project with shared/system/student/contract/classinfo/timetable/workbench modules and local H2 test config.",
     },
     {
       title: "Web and mini program frontends",
-      detail: "`mr_web` pnpm/turbo monorepo (web-ele app) and the `mr_wxmp` WeChat mini program project.",
+      detail: "`edu_web` pnpm/turbo monorepo (web-ele app) and the `edu_wxmp` WeChat mini program project.",
     },
     {
       title: "Academic operations handbook, PDF / Word",

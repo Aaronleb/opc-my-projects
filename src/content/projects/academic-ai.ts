@@ -1,7 +1,7 @@
 import type { CaseStudyContent } from "./types";
 
-export const mrHarnessContent: CaseStudyContent = {
-  slug: "mr-harness",
+export const academicAiContent: CaseStudyContent = {
+  slug: "academic-ai",
   heroLayout: "single-image",
   heroImageSize: { width: 1600, height: 910 },
   introFacts: [
@@ -57,7 +57,7 @@ export const mrHarnessContent: CaseStudyContent = {
       title: "接入交互层",
       items: [
         { name: "独立 AI 工作台", tech: "原生 HTML/CSS/JS + SSE", detail: "类 chat-demo 可视化工作台，展示会话列表、可折叠思考过程时间线（理解问题→匹配技能→工具调用→冲突检测→草稿）、结构化卡片与质量数据面板。" },
-        { name: "小睿悬浮挂件", tech: "xiaorui-widget.js", detail: "只需在明睿教务后台 Nginx 增加 sub_filter 注入 1 行 script 即可上线，原教务前端代码零修改；猫头鹰宠物球可拖拽、点击展开浮窗或宽屏抽屉。" },
+        { name: "悬浮助手挂件", tech: "assistant-widget.js", detail: "只需在现有教务后台 Nginx 增加 sub_filter 注入 1 行 script 即可上线，原教务前端代码零修改；悬浮助手可拖拽、点击展开浮窗或宽屏抽屉。" },
         { name: "CLI 鉴权 POC", tech: "apps/cli", detail: "命令行形态验证后台 CLI 化与 RBAC / 数据域 / 审批闸门的可行性，复用同一套权限校验逻辑。" },
       ],
     },
@@ -73,7 +73,7 @@ export const mrHarnessContent: CaseStudyContent = {
       title: "Pack 与连接器层",
       items: [
         { name: "教务技能包", tech: "edu-schedule-* / guide", detail: "单节与批量排课技能、13 类教务操作指南知识库（排课/点名/改期/退费/课时对账等返回步骤卡）、课耗与营收趋势卡。" },
-        { name: "Guard 连接器", tech: "connector-mrp", detail: "MRP 连接器提供 mock 与真实 API 双模式；Guard 工具白名单 + RBAC + 数据域参数注入拦截一切越权工具调用。" },
+        { name: "Guard 连接器", tech: "connector-edu", detail: "教务连接器提供 mock 与真实 API 双模式；Guard 工具白名单 + RBAC + 数据域参数注入拦截一切越权工具调用。" },
         { name: "企微草稿审批出口", tech: "dry-run 默认", detail: "巡检 Worker 发现未考勤或续费风险后生成企微跟进草稿，默认 dry-run，只有人工点击「审批并发送」才外发。" },
       ],
     },
@@ -85,16 +85,11 @@ export const mrHarnessContent: CaseStudyContent = {
       ],
     },
   ],
-  archNote: "本地 mock 模式可完整演示登录、角色权限、排课冲突检测与人审写回全链路，下面的截图与录屏均来自本地启动的真实 mr-harness 工作台（未连接客户生产库）。",
-  videoDemo: {
-    src: "/projects/mr-harness/video/schedule-demo.webm",
-    poster: "/projects/mr-harness/images/workbench-real.webp",
-    caption: "真实工作台录屏：登录本地演示账号 → 输入排课诉求 → 工具校验生成排课方案与预览卡 → 点击确认触发审批写回。",
-  },
+  archNote: "本地 mock 模式可完整演示登录、角色权限、排课冲突检测与人审写回全链路，下面的界面来自本地演示工作台（未连接客户生产库）。",
   gallery: [
     {
-      src: "/projects/mr-harness/images/workbench-real.webp",
-      alt: "小睿助手生成待确认排课卡片",
+      src: "/projects/academic-ai/images/workbench-real.webp",
+      alt: "教务 AI 助手生成待确认排课卡片",
       caption: "真实本地工作台截图：排课请求经冲突检测通过后生成「一对一排课 · 待确认」卡片，明确标注“确认后经审批闸门写回 Java；未确认不落库”。",
       width: 1600,
       height: 910,
@@ -102,9 +97,9 @@ export const mrHarnessContent: CaseStudyContent = {
       tag: "本地真实工作台截图",
     },
     {
-      src: "/projects/mr-harness/images/widget-inject.webp",
-      alt: "小睿悬浮挂件嵌入教务宿主页面",
-      caption: "Nginx 零代码侵入注入演示：在模拟明睿教务后台页面右下角注入「小睿」猫头鹰挂件，展开后直接进入教务工作台与今日待办中枢。",
+      src: "/projects/academic-ai/images/widget-inject.webp",
+      alt: "悬浮助手挂件嵌入教务宿主页面",
+      caption: "Nginx 零代码侵入注入演示：在模拟教务后台页面右下角注入教务 AI 悬浮挂件，展开后直接进入教务工作台与今日待办中枢。",
       width: 1600,
       height: 1000,
       wide: true,
@@ -112,9 +107,9 @@ export const mrHarnessContent: CaseStudyContent = {
     },
   ],
   deliverables: [
-    { title: "完整 Agent 工程源码", detail: "packages/runtime 运行时、packs 顾问/教师/教务技能包、packages/connector-mrp 连接器与 apps/web-server 工作台。" },
+    { title: "完整 Agent 工程源码", detail: "packages/runtime 运行时、packs 顾问/教师/教务技能包、packages/connector-edu 连接器与 apps/web-server 工作台。" },
     { title: "M0–M2 验收与移交资产", detail: "验收标准文档、部署与运行手册、FDE 交付移交清单与 CHANGELOG 演进记录。" },
     { title: "权限与排课测试套件", detail: "`npm test` 覆盖排课解析、rows payload、批量 plan 与 commit mock 流程，另含意图回归 E2E 测试。" },
-    { title: "Nginx 注入上线配置", detail: "`ops/nginx-xiaorui-inject.conf` 现成配置规则，可直接指导客户运维在现有后台安全嵌入。" },
+    { title: "Nginx 注入上线配置", detail: "`ops/nginx-assistant-inject.conf` 现成配置规则，可直接指导客户运维在现有后台安全嵌入。" },
   ],
 };

@@ -76,9 +76,9 @@ export function CaseLayout({
           {content.heroLayout === "mall-phones" ? (
             <div className="rounded-[28px] bg-[#E8EEEC] px-6 pb-12 pt-10 sm:px-10 sm:pt-14">
               <div className="grid gap-8 sm:grid-cols-3 sm:items-center">
-                <PhoneMockup src="/projects/atelier-mall/images/phone-home.webp" alt={dict.caseStudy.mallHomeAlt} priority />
-                <PhoneMockup src="/projects/atelier-mall/images/phone-detail.webp" alt={dict.caseStudy.mallDetailAlt} className="sm:translate-y-6" />
-                <PhoneMockup src="/projects/atelier-mall/images/phone-gift.webp" alt={dict.caseStudy.mallGiftAlt} />
+                <PhoneMockup src="/projects/brand-mall/images/phone-home.webp" alt={dict.caseStudy.mallHomeAlt} priority />
+                <PhoneMockup src="/projects/brand-mall/images/phone-detail.webp" alt={dict.caseStudy.mallDetailAlt} className="sm:translate-y-6" />
+                <PhoneMockup src="/projects/brand-mall/images/phone-gift.webp" alt={dict.caseStudy.mallGiftAlt} />
               </div>
               <p className="mt-12 text-center text-xs text-muted">{dict.caseStudy.mallHeroCaption}</p>
             </div>

@@ -1,7 +1,7 @@
 import type { CaseStudyContent } from "../types";
 
-export const mrHarnessContentEn: CaseStudyContent = {
-  slug: "mr-harness",
+export const academicAiContentEn: CaseStudyContent = {
+  slug: "academic-ai",
   heroLayout: "single-image",
   heroImageSize: { width: 1600, height: 910 },
   introFacts: [
@@ -87,10 +87,10 @@ export const mrHarnessContentEn: CaseStudyContent = {
             "A chat-demo style workbench with conversation list, collapsible reasoning timeline (understand → match skill → tool call → conflict check → draft), structured cards, and a quality panel.",
         },
         {
-          name: "XiaoRui floating widget",
-          tech: "xiaorui-widget.js",
+          name: "Floating assistant widget",
+          tech: "assistant-widget.js",
           detail:
-            "Goes live by adding one Nginx sub_filter script line on the Mingrui admin. The original frontend stays unchanged. The owl pet ball can be dragged and opens a popover or wide drawer.",
+            "Goes live by adding one Nginx sub_filter script line on the existing academic admin. The original frontend stays unchanged. The floating assistant can be dragged and opens a popover or wide drawer.",
         },
         {
           name: "CLI auth POC",
@@ -134,9 +134,9 @@ export const mrHarnessContentEn: CaseStudyContent = {
         },
         {
           name: "Guard connector",
-          tech: "connector-mrp",
+          tech: "connector-edu",
           detail:
-            "The MRP connector supports mock and live API modes. Guard allow-lists, RBAC, and data-scope argument injection intercept unauthorized tool calls.",
+            "The academic connector supports mock and live API modes. Guard allow-lists, RBAC, and data-scope argument injection intercept unauthorized tool calls.",
         },
         {
           name: "WeCom draft approval exit",
@@ -165,17 +165,11 @@ export const mrHarnessContentEn: CaseStudyContent = {
     },
   ],
   archNote:
-    "Local mock mode can demo login, role permissions, scheduling conflict checks, and human-reviewed write-back end to end. Screenshots and the recording below come from a locally started real mr-harness workbench, not a customer production database.",
-  videoDemo: {
-    src: "/projects/mr-harness/video/schedule-demo.webm",
-    poster: "/projects/mr-harness/images/workbench-real.webp",
-    caption:
-      "Live workbench recording: sign in with a local demo account → enter a scheduling request → tools validate and produce a plan plus preview card → confirm to trigger approved write-back.",
-  },
+    "Local mock mode can demo login, role permissions, scheduling conflict checks, and human-reviewed write-back end to end. The screens below come from a local demo workbench, not a customer production database.",
   gallery: [
     {
-      src: "/projects/mr-harness/images/workbench-real.webp",
-      alt: "XiaoRui assistant generating a scheduling card pending confirmation",
+      src: "/projects/academic-ai/images/workbench-real.webp",
+      alt: "Academic AI assistant generating a scheduling card pending confirmation",
       caption:
         "Local workbench screenshot: after conflict checks pass, a “1:1 schedule · pending confirmation” card appears, stating that write-back to Java happens only after the approval gate and nothing is stored until then.",
       width: 1600,
@@ -184,10 +178,10 @@ export const mrHarnessContentEn: CaseStudyContent = {
       tag: "Local live workbench screenshot",
     },
     {
-      src: "/projects/mr-harness/images/widget-inject.webp",
-      alt: "XiaoRui floating widget injected into the academic host page",
+      src: "/projects/academic-ai/images/widget-inject.webp",
+      alt: "Floating assistant widget injected into the academic host page",
       caption:
-        "Zero-touch Nginx injection demo: the XiaoRui owl widget is injected at the bottom-right of a simulated Mingrui admin page and opens the academic workbench and today's to-do hub.",
+        "Zero-touch Nginx injection demo: the academic AI widget is injected at the bottom-right of a simulated admin page and opens the workbench and today's to-do hub.",
       width: 1600,
       height: 1000,
       wide: true,
@@ -198,7 +192,7 @@ export const mrHarnessContentEn: CaseStudyContent = {
     {
       title: "Full agent source",
       detail:
-        "packages/runtime, advisor/teacher/academic skill packs, packages/connector-mrp, and the apps/web-server workbench.",
+        "packages/runtime, advisor/teacher/academic skill packs, packages/connector-edu, and the apps/web-server workbench.",
     },
     {
       title: "M0–M2 acceptance and handover assets",
@@ -213,7 +207,7 @@ export const mrHarnessContentEn: CaseStudyContent = {
     {
       title: "Nginx injection config for launch",
       detail:
-        "`ops/nginx-xiaorui-inject.conf` is a ready rule set for safely embedding the assistant in the existing admin.",
+        "`ops/nginx-assistant-inject.conf` is a ready rule set for safely embedding the assistant in the existing admin.",
     },
   ],
 };

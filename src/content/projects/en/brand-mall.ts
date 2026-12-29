@@ -1,7 +1,7 @@
 import type { CaseStudyContent } from "../types";
 
-export const atelierMallContentEn: CaseStudyContent = {
-  slug: "atelier-mall",
+export const brandMallContentEn: CaseStudyContent = {
+  slug: "brand-mall",
   heroLayout: "mall-phones",
   introFacts: [
     { label: "My role", value: "Independent full-stack design and delivery" },
@@ -145,8 +145,8 @@ export const atelierMallContentEn: CaseStudyContent = {
   segmentDemo: true,
   gallery: [
     {
-      src: "/projects/atelier-mall/images/admin-showcase.webp",
-      alt: "ATELIER private-domain operations dashboard",
+      src: "/projects/brand-mall/images/admin-showcase.webp",
+      alt: "Private-domain operations dashboard",
       caption:
         "Operations dashboard: source mix, profile completion, tag-segment size, and points-to-coupon ledger (redrawn from real modules; figures are demo data).",
       width: 1600,
@@ -155,17 +155,17 @@ export const atelierMallContentEn: CaseStudyContent = {
       tag: "Brand admin demo",
     },
     {
-      src: "/projects/atelier-mall/images/phone-home.webp",
-      alt: "ATELIER mini program homepage",
+      src: "/projects/brand-mall/images/phone-home.webp",
+      alt: "Brand commerce mini program homepage",
       caption:
-        "Brand mini program home: Misty Bay hero and featured wine feed, keeping a premium wine-brand visual tone (device acceptance screenshot).",
+        "Brand mini program home: a coastal wine theme and featured product feed, keeping a premium retail visual tone (masked UI demo).",
       width: 780,
       height: 1688,
       portrait: true,
       tag: "Live UI screenshot",
     },
     {
-      src: "/projects/atelier-mall/images/phone-detail.webp",
+      src: "/projects/brand-mall/images/phone-detail.webp",
       alt: "Wine product detail and reviews page",
       caption:
         "Product detail: promo price comparison, tasting notes, spec selection, and reviews (brand imagery on the page is for functional demo only).",
@@ -175,7 +175,7 @@ export const atelierMallContentEn: CaseStudyContent = {
       tag: "Live UI screenshot",
     },
     {
-      src: "/projects/atelier-mall/images/phone-gift.webp",
+      src: "/projects/brand-mall/images/phone-gift.webp",
       alt: "Gifting rules and flow page",
       caption:
         "Gifting page: explains pay-then-share, recipient address capture, privacy isolation, and automatic refund if the gift is never claimed.",

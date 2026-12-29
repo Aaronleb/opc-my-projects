@@ -1,7 +1,7 @@
 import type { CaseStudyContent } from "./types";
 
-export const atelierMallContent: CaseStudyContent = {
-  slug: "atelier-mall",
+export const brandMallContent: CaseStudyContent = {
+  slug: "brand-mall",
   heroLayout: "mall-phones",
   introFacts: [
     { label: "我的角色", value: "全栈独立设计与交付" },
@@ -80,8 +80,8 @@ export const atelierMallContent: CaseStudyContent = {
   segmentDemo: true,
   gallery: [
     {
-      src: "/projects/atelier-mall/images/admin-showcase.webp",
-      alt: "ATELIER 私域运营后台看板",
+      src: "/projects/brand-mall/images/admin-showcase.webp",
+      alt: "品牌私域运营后台看板",
       caption: "私域运营看板：来源结构、画像完成率、标签分群规模与积分兑券事务流水（按真实模块重绘，数值为演示数据）。",
       width: 1600,
       height: 1000,
@@ -89,16 +89,16 @@ export const atelierMallContent: CaseStudyContent = {
       tag: "品牌后台演示",
     },
     {
-      src: "/projects/atelier-mall/images/phone-home.webp",
-      alt: "杯间酒里小程序首页",
-      caption: "品牌小程序首页：云雾之湾主题 banner 与酒款精选流，保持高级酒类品牌视觉调性（实机验收截图）。",
+      src: "/projects/brand-mall/images/phone-home.webp",
+      alt: "品牌私域小程序首页",
+      caption: "品牌小程序首页：海岸风土主题 banner 与精选商品流，保持当代酒类零售的视觉调性（脱敏界面演示）。",
       width: 780,
       height: 1688,
       portrait: true,
       tag: "真实界面截图",
     },
     {
-      src: "/projects/atelier-mall/images/phone-detail.webp",
+      src: "/projects/brand-mall/images/phone-detail.webp",
       alt: "酒款商品详情与评价页",
       caption: "商品详情页：价格促销对比、风味描述、规格选择与真实评价模块（页面中品牌图仅作功能演示用途）。",
       width: 780,
@@ -107,8 +107,8 @@ export const atelierMallContent: CaseStudyContent = {
       tag: "真实界面截图",
     },
     {
-      src: "/projects/atelier-mall/images/phone-gift.webp",
-      alt: "杯间礼赠规则与流程说明页",
+      src: "/projects/brand-mall/images/phone-gift.webp",
+      alt: "好友礼赠规则与流程说明页",
       caption: "礼赠专题页：清晰说明“支付后分享 → 好友填址直发”流程与双方隐私隔离规则，以及超期自动退款保障。",
       width: 780,
       height: 1688,

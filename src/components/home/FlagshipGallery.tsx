@@ -94,7 +94,7 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
 
         <div className="mt-12 lg:mt-14">
           <BrowserFrame
-            src="/projects/atelier-mall/images/admin-showcase.webp"
+            src="/projects/brand-mall/images/admin-showcase.webp"
             alt={dict.cases.mallAdminAlt}
             label={dict.cases.mallAdminLabel}
           />
@@ -114,7 +114,7 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
               {dict.cases.eduMiniLabel}
             </div>
             <img
-              src={withBasePath("/projects/mingrui-edu/images/miniprogram-board.webp")}
+              src={withBasePath("/projects/academic-admin/images/miniprogram-board.webp")}
               alt={dict.cases.eduMiniAlt}
               width={1680}
               height={1140}
@@ -145,7 +145,7 @@ export function FlagshipGallery({ locale }: { locale: Locale }) {
             <a href={withBasePath(projectPath(locale, edu.slug))} data-magnetic className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent">
               {dict.cases.eduCta}
             </a>
-            <a href={withBasePath(projectPath(locale, "mr-harness"))} className="text-sm font-medium text-accent underline-offset-4 hover:underline">
+            <a href={withBasePath(projectPath(locale, "academic-ai"))} className="text-sm font-medium text-accent underline-offset-4 hover:underline">
               {dict.cases.eduAiLink}
             </a>
           </div>

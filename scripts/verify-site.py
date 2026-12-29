@@ -12,7 +12,7 @@ OUT = ROOT / "out"
 SHOT_DIR = ROOT / ".asset-work" / "verify"
 SHOT_DIR.mkdir(parents=True, exist_ok=True)
 
-SLUGS = ["atelier-mall", "mingrui-edu", "mr-harness", "ad-platform"]
+SLUGS = ["brand-mall", "academic-admin", "academic-ai", "ad-platform"]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -72,6 +72,22 @@ def run_checks(base_url: str) -> list[str]:
             "李朝阳" in page.locator("h1").inner_text() and "把模糊的需求" not in page.content(),
             "work-first identity heading renders and old hero tagline is removed",
         )
+        gallery_slugs = page.locator(".work-card").evaluate_all(
+            "els => els.map(el => new URL(el.href).pathname.split('/').filter(Boolean).pop())"
+        )
+        check(
+            gallery_slugs == ["academic-admin", "academic-ai", "ad-platform", "brand-mall"],
+            f"home showcase puts brand mall last ({gallery_slugs})",
+        )
+        gallery_frames = page.locator(".work-card-media").evaluate_all(
+            "els => els.map(el => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; })"
+        )
+        same_frame_size = (
+            len(gallery_frames) == 4
+            and max(f["w"] for f in gallery_frames) - min(f["w"] for f in gallery_frames) < 1
+            and max(f["h"] for f in gallery_frames) - min(f["h"] for f in gallery_frames) < 1
+        )
+        check(same_frame_size, f"home showcase uses four equal media frames ({gallery_frames})")
         check(page.locator('a[href^="mailto:"]').count() == 0, "no fake mailto links when contact unconfigured")
         check(page.get_by_test_id("contact-placeholder").is_visible(), "honest contact config placeholder visible")
 
@@ -93,7 +109,7 @@ def run_checks(base_url: str) -> list[str]:
 
         showcase = page.get_by_test_id("phone-showcase")
         showcase.scroll_into_view_if_needed()
-        showcase.get_by_role("button", name="杯间礼赠", exact=True).click()
+        showcase.get_by_role("button", name="好友礼赠", exact=True).click()
         page.wait_for_timeout(500)
         cap_text = page.get_by_test_id("phone-caption").inner_text()
         check("送礼人支付留祝福" in cap_text, "interactive phone showcase switches caption on tab click")
@@ -111,7 +127,7 @@ def run_checks(base_url: str) -> list[str]:
         check(page.get_by_role("tab", selected=True).inner_text() == "商城私域转化", "rapid pipeline switching keeps latest selected tab")
 
         page.goto(f"{base_url}/", wait_until="networkidle")
-        page.locator('img[src*="ad-board-showcase"]').scroll_into_view_if_needed()
+        page.locator('img[src*="ad-board-showcase"]').first.scroll_into_view_if_needed()
         page.wait_for_load_state("networkidle")
         page.wait_for_timeout(800)
         page.screenshot(path=str(SHOT_DIR / "home-ad-section.png"))
@@ -127,7 +143,7 @@ def run_checks(base_url: str) -> list[str]:
         for width in [375, 768, 1280, 1440]:
             wctx = browser.new_context(viewport={"width": width, "height": 900})
             wp = wctx.new_page()
-            for path in ["/", "/projects/mingrui-edu/"]:
+            for path in ["/", "/projects/academic-admin/"]:
                 wp.set_default_timeout(10000)
                 wp.goto(f"{base_url}{path}", wait_until="networkidle")
                 no_overflow = wp.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
@@ -165,7 +181,23 @@ def run_checks(base_url: str) -> list[str]:
         detail_errors: list[str] = []
         dp.set_default_timeout(10000)
         dp.on("pageerror", lambda e: detail_errors.append(str(e)))
-        forbidden = ["mkt-beta", "Admin123", "李二豹", "芋道"]
+        forbidden = [
+            "mkt-beta",
+            "Admin123",
+            "李二豹",
+            "芋道",
+            "明睿",
+            "Mingrui",
+            "杯间酒里",
+            "ATELIER",
+            "小睿",
+            "Joywin",
+            "蓝色海盐",
+            "Sea Salt",
+            "mr-harness",
+            "mingrui-edu",
+            "atelier-mall",
+        ]
 
         for slug in SLUGS:
             resp = dp.goto(f"{base_url}/projects/{slug}/", wait_until="networkidle")
@@ -200,17 +232,13 @@ def run_checks(base_url: str) -> list[str]:
                 cost_after = demo.locator("tbody tr").first.inner_text()
                 check(cost_after != first_cost_before, "ad metrics Summary updates on channel filter change")
 
-            if slug == "atelier-mall":
+            if slug == "brand-mall":
                 sim = dp.get_by_test_id("segment-simulator")
                 check(sim.is_visible(), "mall segment simulator visible")
                 before_txt = dp.get_by_test_id("segment-result").inner_text()
                 sim.get_by_role("button", name="30天内已领券").click()
                 after_txt = dp.get_by_test_id("segment-result").inner_text()
                 check("未命中" in after_txt and before_txt != after_txt, "segment simulator applies exclusion rule live")
-
-            if slug == "mr-harness":
-                src = dp.locator("video").get_attribute("src") or ""
-                check("schedule-demo.webm" in src, "mr-harness real screen recording video embedded")
 
             dp.screenshot(path=str(SHOT_DIR / f"detail-{slug}-hero.png"))
             scroll_and_settle(dp)

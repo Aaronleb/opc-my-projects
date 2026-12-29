@@ -34,6 +34,17 @@ const forbiddenInOut = [
   { label: "真实测试人名", pattern: "李二豹" },
   { label: "开源底座名称", pattern: "芋道" },
   { label: "早期模板假邮箱", pattern: "li@chaoyang.dev" },
+  { label: "客户公司名称", pattern: "明睿" },
+  { label: "客户公司英文名", pattern: "Mingrui" },
+  { label: "商城旧品牌名", pattern: "杯间酒里" },
+  { label: "商城旧英文名", pattern: "ATELIER" },
+  { label: "助手旧名称", pattern: "小睿" },
+  { label: "广告平台旧名称", pattern: "Joywin" },
+  { label: "旧视觉方案名", pattern: "蓝色海盐" },
+  { label: "旧视觉方案英文名", pattern: "Sea Salt" },
+  { label: "旧项目路由", pattern: "mr-harness" },
+  { label: "旧教育项目路由", pattern: "mingrui-edu" },
+  { label: "旧商城项目路由", pattern: "atelier-mall" },
 ];
 
 const outFiles = walk(OUT, [".html", ".js", ".css", ".txt"]);

@@ -1,7 +1,7 @@
 import type { CaseStudyContent } from "./types";
 
-export const mingruiEduContent: CaseStudyContent = {
-  slug: "mingrui-edu",
+export const academicAdminContent: CaseStudyContent = {
+  slug: "academic-admin",
   heroLayout: "single-image",
   heroImageSize: { width: 1600, height: 1000 },
   introFacts: [
@@ -57,7 +57,7 @@ export const mingruiEduContent: CaseStudyContent = {
       title: "多端接入层",
       items: [
         { name: "教务 Web 管理端", tech: "Vben Admin 5 · Vue 3", detail: "基于 Vben monorepo 的 apps/web-ele，采用 Element Plus 与 Tailwind，覆盖学员、合同、班课、排课与系统管理。uni-app 小程序共用后端接口。" },
-        { name: "教务微信小程序", tech: "uni-app (Vue 3)", detail: "蓝色海盐视觉风格，提供移动教务工作台、日课表查看、学员档案与剩余课时查询、移动考勤与审批入口。" },
+        { name: "教务微信小程序", tech: "uni-app (Vue 3)", detail: "清爽浅蓝视觉风格，提供移动教务工作台、日课表查看、学员档案与剩余课时查询、移动考勤与审批入口。" },
         { name: "ThinkPHP 旧后台", tech: "过渡期并存", detail: "未完成重构的历史模块继续运行，与新后台通过菜单切换或路由分发对用户透明。" },
       ],
     },
@@ -84,21 +84,21 @@ export const mingruiEduContent: CaseStudyContent = {
       ],
     },
   ],
-  archNote: "项目同时沉淀了《教务管理模块操作使用手册》（Word/PDF/Markdown）、PRD 文档库与测试环境发布脚本 `scripts/deploy_mr_test.sh`，交付物可直接交接给学校教务与后续技术团队。",
+  archNote: "项目同时沉淀了《教务管理模块操作使用手册》（Word/PDF/Markdown）、PRD 文档库与测试环境发布脚本 `scripts/deploy_edu_test.sh`，交付物可直接交接给学校教务与后续技术团队。",
   gallery: [
     {
-      src: "/projects/mingrui-edu/images/web-admin-clean.webp",
-      alt: "明睿教育新版学员管理后台",
-      caption: "新版 Web 管理端学员管理模块（按真实业务模块与菜单元数据重绘演示，姓名学号均为虚构演示数据）。",
+      src: "/projects/academic-admin/images/web-admin-clean.webp",
+      alt: "教务管理系统新版学员管理后台",
+      caption: "新版 Web 管理端学员工作台（基于真实后台脱敏截图，企业名称、人员与运营数据均已替换为演示内容）。",
       width: 1600,
       height: 1000,
       wide: true,
-      tag: "界面重绘演示",
+      tag: "脱敏界面演示",
     },
     {
-      src: "/projects/mingrui-edu/images/miniprogram-board.webp",
-      alt: "明睿教育微信小程序四联屏",
-      caption: "微信小程序「蓝色海盐」设计方向：工作台、课表、学员档案、我的四个核心页面（依据 WXML/WXSS 设计稿重绘的演示界面，已替换测试人名）。",
+      src: "/projects/academic-admin/images/miniprogram-board.webp",
+      alt: "教务管理系统微信小程序四联屏",
+      caption: "微信小程序清爽浅蓝设计方向：工作台、课表、学员档案、我的四个核心页面（脱敏重绘界面，人员与数据均为演示内容）。",
       width: 1680,
       height: 1140,
       wide: true,
@@ -106,8 +106,8 @@ export const mingruiEduContent: CaseStudyContent = {
     },
   ],
   deliverables: [
-    { title: "可独立部署的 Java 后端", detail: "`mr_server` Maven 工程，含 shared/system/student/contract/classinfo/timetable/workbench 模块与本地 H2 测试配置。" },
-    { title: "Web 与小程序前端工程", detail: "`mr_web` pnpm/turbo monorepo（web-ele 应用）与 `mr_wxmp` 微信小程序工程。" },
+    { title: "可独立部署的 Java 后端", detail: "`edu_server` Maven 工程，含 shared/system/student/contract/classinfo/timetable/workbench 模块与本地 H2 测试配置。" },
+    { title: "Web 与小程序前端工程", detail: "`edu_web` pnpm/turbo monorepo（web-ele 应用）与 `edu_wxmp` 微信小程序工程。" },
     { title: "教务操作手册 PDF / Word", detail: "按真实页面编写的《教务管理模块操作使用手册》，带截图步骤说明，教务老师拿来就能学。" },
     { title: "发布脚本与测试用例库", detail: "一键测试环境发布脚本、测试用例文档与生产发布检查清单。" },
   ],

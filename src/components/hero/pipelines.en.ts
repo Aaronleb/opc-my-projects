@@ -4,7 +4,7 @@ export const PIPELINES_EN: PipelineDefinition[] = [
   {
     id: "schedule-agent",
     tabLabel: "AI scheduling agent",
-    contextLabel: "mr-harness XiaoRui · live scheduling-flow simulation",
+    contextLabel: "Academic AI assistant · scheduling-flow simulation",
     inputPreview:
       "“Schedule 3 one-on-one English lessons next week for Wang. Skip Wednesday evening.”",
     approvalPrompt:
@@ -262,7 +262,7 @@ LIMIT :pageSize OFFSET :offset;`,
   {
     id: "mall-crm",
     tabLabel: "Store private-domain conversion",
-    contextLabel: "ATELIER store · private-domain operations simulation",
+    contextLabel: "Brand commerce store · private-domain operations simulation",
     inputPreview:
       "A shopper scans the Autumn tasting-event channel code, opens the mini program, and completes the taste-profile quiz",
     nodes: [
@@ -334,7 +334,7 @@ LIMIT :pageSize OFFSET :offset;`,
         payload: JSON.stringify(
           {
             external_contact_linked: true,
-            synced_tags: ["Autumn tasting - dry white", "ATELIER member"],
+            synced_tags: ["Autumn tasting - dry white", "Brand store member"],
             sync_status: "SUCCESS",
             failed_log: 0,
           },
